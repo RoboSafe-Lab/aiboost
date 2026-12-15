@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Objective 3 · From logical scenarios to simulation | AI-BOOST</title>
+<meta name="description" content="Explore linked driving parameters, inspect OpenDRIVE and OpenSCENARIO structure and replay illustrative crash scenarios.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Public+Sans:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="style.css">
+<script defer src="app.js"></script>
+</head>
+<body>
+<nav aria-label="Sections"><b>Objective 3</b><a href="#method">Approach</a><a href="#logical">Distributions</a><a href="#files">File structure</a><a href="#replay">Replay</a><a href="#checks">Validation</a><a href="../objective2/">Objective 2 ↗</a></nav>
+<header class="hero band"><div class="wrap">
+<div>
+<h1>From logical scenarios to simulation</h1>
+<div class="tag">AI-BOOST Challenge 4, Component 2, Objective 3</div>
+<p>Which speeds and distances belong together? Follow one pair of cars from a joint distribution to first contact, then inspect how OpenDRIVE describes the road and OpenSCENARIO describes the drive.</p>
+<p class="herofoot"><strong>Design preview.</strong> All examples are synthetic. Simulator results and runnable files are pending.</p>
+</div>
+<div class="stage">
+<div class="between"><b id="heroName">Two vehicles</b><a href="#replay">View replay ↓</a></div>
+<svg id="heroRoad" viewBox="0 0 660 165" role="img" aria-label="Initial positions on a schematic road"></svg>
+<pre class="json"><span>OpenDRIVE     .xodr</span>   road &amp; lanes
+<span>OpenSCENARIO  .xosc</span>   actors &amp; actions
+<span>Value set          </span>   <b id="heroValues"></b></pre>
+</div>
+</div></header>
+<main>
+<section class="band" id="method"><div class="wrap">
+<h2>How a range becomes a drive</h2>
+<p class="lead">A logical scenario describes a family of possible encounters. A concrete scenario fixes the road, initial positions and actions for one encounter.</p>
+<div id="steps" class="steps"></div>
+<div id="explain" aria-live="polite"></div>
+</div></section>
+<div class="part" id="logical"><div class="wrap"><div class="ptag">Part 1 · Logical scenarios</div>
+<h2>Which combinations occur together?</h2>
+<p>Pick a crash type and a behaviour. Each dot represents one complete example. Choose a dot to carry its values through the rest of the page.</p></div></div>
+<section class="band"><div class="wrap">
+<div class="controls">
+<label>Functional scenario<select id="family"></select></label>
+<label>Logical scenario<select id="variant"></select></label>
+<label>Parameter group<select id="group"></select></label>
+</div>
+<p id="description"></p>
+<div class="split">
+<div>
+<div class="controls"><label>Horizontal axis<select id="x"></select></label><label>Vertical axis<select id="y"></select></label></div>
+<svg id="plot" viewBox="0 0 610 370" aria-label="Joint distribution with marginal counts"></svg>
+<small>Blue bars count examples in each interval. Overlapping points share the same position. Use the row selector to inspect each one.</small>
+</div>
+<aside>
+<div class="ptag" id="count"></div>
+<label>Selected example<select id="row"></select></label>
+<table class="tbl"><thead><tr><th>Parameter</th><th>Value</th><th>Example range</th></tr></thead><tbody id="values"></tbody></table>
+<p id="relation"></p>
+<a href="#replay">Replay this example ↓</a>
+</aside></div>
+</div></section>
+<section id="files" class="band alt"><div class="wrap">
+<h2>How the files fit together</h2>
+<p class="lead">The distribution references the scenario template. The template references the road. Keeping those relative paths intact lets a simulator resolve all three files.</p>
+<div class="split reverse"><div>
+<div id="tabs" class="tabs"></div>
+<p id="fileText"></p>
+<div id="logicalLinks"></div>
+</div>
+<div class="stage"><div class="between"><b id="filename"></b><small>Illustrative XML fragment</small></div><pre id="xml" class="json"></pre></div>
+</div></div></section>
+<div class="part" id="replay"><div class="wrap"><div class="ptag">Part 2 · Concrete scenarios</div>
+<h2>Follow the cars to first contact</h2>
+<p>Scrub through the selected example. The overhead view follows both cars on a straight road. Time starts at the initial state.</p></div></div>
+<section class="band"><div class="wrap">
+<div class="between"><h2 id="caseName"></h2><a href="#logical">Change scenario ↑</a></div>
+<div class="split">
+<div class="stage">
+<div class="between"><b id="clock"></b><small>Illustrative motion · fixed scale</small></div>
+<svg id="road" viewBox="0 0 660 225" role="img" aria-label="Top view of the two cars approaching contact"></svg>
+<input type="range" min="0" max="1000" value="0" id="seek" step="any" aria-label="Replay position">
+<div class="between"><button id="play">Play</button><button id="reset">Start</button><button id="end">Contact</button>
+<select id="rate" aria-label="Playback speed"><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select></div>
+</div>
+<div><div class="between"><button id="prev">← Previous</button><b id="position"></b><button id="next">Next →</button></div>
+<div id="details"></div>
+<h3>Export this instance</h3>
+<div id="concreteLinks"></div>
+<small>Keep the road and scenario together. The JSON preview contains all illustrative rows and their positions.</small>
+<a class="download" href="data/preview.json" download>Download preview JSON ↓</a></div>
+</div></div></section>
+<section id="checks" class="band alt"><div class="wrap">
+<h2>Does the simulator reproduce the encounter?</h2>
+<p class="lead">Load the exported pair in an external simulator. Compare its trajectory up to first contact with the reference model, using the same actor pair and time origin.</p>
+<h3 id="checkName"></h3>
+<div class="scroll"><table class="tbl"><thead><tr><th>Check</th><th>Reference</th><th>esmini</th><th>Independent simulator</th></tr></thead><tbody id="results"></tbody></table></div>
+<p>Pending means no run evidence is attached. A browser replay alone cannot establish compatibility.</p>
+</div></section>
+</main>
+<footer class="band"><div class="wrap"><h3>AI-BOOST · Challenge 4 · Component 2</h3><p><a href="../">Objective 1 · Camera observations</a> &nbsp; / &nbsp; <a href="../objective2/">Objective 2 · Logical scenarios</a></p>
+<small>Design preview using hand-authored examples. No recorded trajectories or measured validation results are included.</small></div></footer>
+</body></html>
+
