@@ -256,7 +256,7 @@ footer ul{padding-left:1.1rem;max-width:80ch}
   <div class="ds-head">
     <div>
       <h2>PREPER</h2>
-      <p class="intro">The accuracy test. Two cars drive staged pre-crash manoeuvres, both with GPS/IMU, so the target car's true position relative to the camera car is known in every frame. The pipeline uses the camera only; the truth is used for scoring, never as input.</p>
+      <p class="intro">The accuracy test. Two cars drive staged pre-crash manoeuvres on a test track. The dataset gives the target car's GPS/IMU position relative to the camera car in every frame, but not the camera car's own path, which the pipeline estimates from the video. The truth is used for scoring only, never as input.</p>
     </div>
     <ul class="facts">
       <li>160 sequences, 8 manoeuvres: straight, curve left and right, four junction crossings, turn</li>
