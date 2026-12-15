@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crash records to logical scenarios</title>
+<meta name="description" content="An interactive project page that explains how crash records become parameterised logical driving scenarios for simulation. Visitors step through a five-stage pipeline, drag sliders in a back-calculation simulator, explore 349 behaviour variants in a treemap, and replay concrete crash scenarios in a bird's-eye player. Asphalt-grey hero with dashed lane markings, light paper sections, road-marking yellow accent and condensed road-sign headings; similar to a research project landing page or an explorable explanation.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Public+Sans:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light;
+--bg:#F7F8F9;--ink:#1B1F23;--mute:#5A636B;--panel:#ECEEF0;--line:#D6DADE;
+--hero:#2E3236;--hero2:#3A3F44;--heroink:#EEF0F2;--heromute:#AEB5BB;
+--mark:#E8B422;--markink:#8A6400;--asph:#2E3236;--green:#2E7D57;--red:#C0392B;
+--car:#3B82C4;--car2:#1F5E99;--person:#D9473B;--bicycle:#2E9E6B;--truck:#E39A2B;
+--head:"Barlow Semi Condensed","Arial Narrow",sans-serif;--body:"Public Sans","Segoe UI",system-ui,sans-serif;
+--g1:#A3ACB6;--g2:#C9D0D7;--g3:#DFE4E9;--g4:#E6E9EC}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--body);overflow-x:clip}
+h1,h2,h3{font-family:var(--head);line-height:1.1;margin:0}
+h1{font-size:clamp(36px,5.2vw,58px);font-weight:700}
+h2{font-size:clamp(28px,3.4vw,38px);font-weight:700;margin-bottom:12px}
+h3{font-size:21px;font-weight:700}
+p{margin:0 0 12px;max-width:68ch}
+a{color:inherit}
+code,.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+.band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{font-size:18px;color:var(--mute);max-width:70ch}
+.alt{background:var(--panel)}
+section.band{border-bottom:1px solid var(--line)}
+nav{position:sticky;top:0;z-index:20;background:var(--asph);border-bottom:2px solid #000;color:#e9ecef;display:flex;gap:4px;align-items:center;padding:0 max(5vw,16px);height:52px;overflow-x:auto;scrollbar-width:none}
+nav b{font:600 17px var(--head);color:#fff;margin-right:auto;white-space:nowrap;padding-right:16px}
+nav a{text-decoration:none;font:600 16.5px var(--head);color:#e9ecef;padding:14px 10px;white-space:nowrap}
+nav a:hover{color:var(--mark)}
+/* hero */
+.hero{background:var(--hero);color:var(--heroink);color-scheme:dark;position:relative;padding-bottom:clamp(64px,7vw,96px)}
+.hero:before,.part:before,footer:before{content:"";position:absolute;left:0;right:0;bottom:22px;height:4px;background:repeating-linear-gradient(90deg,#ffffff2e 0 46px,transparent 46px 86px)}
+.part{background:var(--hero);color:var(--heroink);position:relative;padding:clamp(40px,5vw,60px) max(5vw,16px) clamp(64px,7vw,88px)}
+.part h2{color:#fff;font-size:clamp(32px,4.2vw,48px)}
+.part p{color:#d3d8dd;max-width:72ch;font-size:17.5px;margin-top:10px}
+.ptag{font:600 18px var(--head);color:var(--mark);margin-bottom:8px}
+.herofoot{font-size:14.5px!important;color:var(--heromute)!important;margin-top:16px}
+.scroll{overflow-x:auto}
+.tbl{width:100%;border-collapse:collapse;font-size:15px;margin-top:18px}
+.tbl th,.tbl td{padding:9px 10px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+.tbl thead th{font:600 17px var(--head);border-bottom:2px solid var(--ink)}
+.tbl td:first-child{font-weight:600}
+.tbl .num{font-family:"JetBrains Mono";white-space:nowrap}
+.st{display:inline-block;font:600 13px var(--body);padding:2px 8px;border-radius:2px;white-space:nowrap}
+.st.y{background:var(--green);color:#fff}.st.p{background:var(--mark);color:var(--ink)}.st.n{background:var(--red);color:#fff}
+.dist{display:grid;gap:10px;margin-top:14px}
+.drow{display:grid;grid-template-columns:8em minmax(0,1fr);gap:12px;align-items:center}
+.drow .nm{font-weight:600;font-size:15px}
+.dbar{display:flex;height:30px;overflow:hidden;background:var(--g4)}
+.dbar i{display:block;height:100%;font:600 12.5px/30px var(--body);font-style:normal;padding-left:6px;white-space:nowrap;overflow:hidden;border-right:1px solid var(--bg)}
+.minid{display:grid;gap:4px;margin-top:6px;font-size:13px}
+.minid>div{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:8px;align-items:center}
+.minid .dbar{height:18px}.minid .dbar i{font-size:11.5px;line-height:18px;padding-left:4px}
+.rlegend{display:flex;flex-wrap:wrap;gap:.9rem;margin-top:22px;font-size:15px;color:#c9ced3}
+.rlegend span:before{content:"";display:inline-block;width:.8em;height:.8em;margin-right:.35em;vertical-align:-.05em;background:var(--c)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero .tag{color:var(--heromute);font-size:15px;margin:14px 0 18px}
+.hero p{color:#fff;font-size:17.5px}
+.kpis{display:flex;flex-wrap:wrap;gap:22px 34px;margin-top:26px}
+.kpi b{display:block;font:700 clamp(30px,3.6vw,44px)/1 var(--head);color:#fff}
+.kpi span{font-size:14px;color:var(--heromute)}
+.kpi.big b{color:var(--mark)}
+.stage{background:var(--hero2);border:1px solid #000;border-radius:3px;padding:18px;box-shadow:0 20px 60px #0007}
+.road{position:relative;height:74px;border-radius:3px;background:#23272B;overflow:hidden;margin-bottom:14px}
+.road:before{content:"";position:absolute;left:0;right:0;top:50%;border-top:2px dashed #5d6670}
+.car{position:absolute;top:24px;width:52px;height:26px;border-radius:3px;font:700 13px/26px var(--body);text-align:center;color:#fff}
+.car.a{background:var(--car)}.car.b{background:var(--car2)}
+.boom{position:absolute;top:22px;width:30px;height:30px;border-radius:50%;background:var(--red);opacity:0;transform:scale(.4);transition:.25s}
+.json{font:13.5px/1.62 "JetBrains Mono",monospace;color:#c9d1d9;white-space:pre;overflow-x:auto;margin:0}
+.json .k{color:#8fb7d4}.json .v{color:var(--mark);transition:color .4s}.json .e{color:#ff8a7a}.json .c{color:#6e7781}
+.stagecap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--heromute);margin-top:12px}
+/* pipeline */
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:28px;position:relative}
+.steps:before{content:"";position:absolute;left:12px;right:12px;top:41px;height:3px;background:repeating-linear-gradient(90deg,var(--asph) 0 22px,transparent 22px 36px)}
+.step{background:transparent;border-radius:3px;padding:18px 12px 14px;position:relative;cursor:pointer;border:2px solid transparent;transition:border-color .2s,background .2s}
+.step:hover{border-color:var(--line)}.step.on{border-color:var(--ink);background:var(--panel)}
+
+.step .n{width:46px;height:46px;border-radius:50%;background:var(--asph);color:#fff;font:700 21px/46px var(--head);text-align:center;margin-bottom:12px;position:relative}
+.step.on .n{background:var(--mark);color:var(--ink)}
+
+.step .num{font:700 44px/1 var(--head);margin:14px 0 4px;color:var(--ink)}
+.step.last .num{color:var(--markink)}
+.step small{display:block;color:var(--mute);font-size:13.5px;line-height:1.4}
+.stepx{margin-top:16px;background:var(--panel);border-radius:3px;padding:18px 20px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
+.stepx pre{margin:0;background:#fff;border:1px solid var(--line);border-radius:3px;padding:12px 14px;font-size:13px;line-height:1.55;overflow-x:auto}
+.principle{margin-top:18px;font-size:17px}.principle b{color:var(--markink)}
+/* running example */
+.ex{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.2fr) minmax(0,1fr);gap:16px;margin-top:26px;align-items:stretch}
+.card{background:var(--panel);border-radius:3px;padding:18px}
+.alt .card{background:var(--bg)}
+.vbar{margin:12px 0;padding:12px;border-radius:3px;border:2px solid var(--line);cursor:pointer;background:var(--bg)}
+.vbar.on{border-color:var(--mark)}
+.vbar .t{font-weight:600;font-size:15px}
+.vbar .bar{height:10px;border-radius:5px;background:var(--g2);margin-top:8px;overflow:hidden}
+.vbar .bar i{display:block;height:100%;background:var(--mark);border-radius:5px}
+.vbar small{color:var(--mute)}
+.layer{background:var(--bg);border-radius:3px;padding:10px 12px;margin-top:10px}
+.layer h4{margin:0 0 4px;font-size:14px;color:var(--asph)}
+.unk{color:var(--mute);font-style:italic}
+/* back-calc */
+.bc{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:22px;margin-top:24px}
+.sim{background:var(--hero);border:1px solid #000;border-radius:3px;padding:16px;color:#e8eaed;color-scheme:dark}
+canvas{display:block;width:100%}
+.ctrl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+button,select,input[type=search]{font:600 15px var(--body);border-radius:3px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:10px 14px;min-height:44px;cursor:pointer}
+.sim button{background:var(--hero2);color:#fff;border-color:#50575e}
+button.pri{background:var(--mark);border-color:var(--mark);color:var(--ink)}
+button:focus-visible,select:focus-visible,input:focus-visible,.step:focus-visible,.vbar:focus-visible{outline:3px solid var(--mark);outline-offset:2px}
+input[type=range]{width:100%;accent-color:var(--mark);height:28px}
+.sl{margin-bottom:12px}
+.sl label{display:flex;justify-content:space-between;font-size:14.5px;font-weight:600}
+.sl label span{font-family:"JetBrains Mono";color:var(--markink)}
+.sl small{color:var(--mute);font-size:13px}
+.checks{display:grid;gap:6px;margin-top:12px;font-size:14.5px}
+.ok{color:var(--green);font-weight:700}.bad{color:var(--red);font-weight:700}
+.formula{font:14px/1.7 "JetBrains Mono";background:var(--panel);border-radius:3px;padding:12px 14px;margin-top:12px;overflow-wrap:anywhere}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:13.5px;color:var(--mute);margin-top:10px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:0;margin-right:6px;vertical-align:-1px}
+/* explorer */
+.xbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:20px 0 12px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:3px;overflow:hidden}
+.seg button{border:0;border-radius:0;background:transparent}
+.seg button.on{background:var(--ink);color:var(--bg)}
+.xgrid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:18px}
+#tm{position:relative;height:clamp(420px,60vw,620px);border-radius:3px;overflow:hidden;background:var(--g4)}
+#tm div.t{position:absolute;overflow:hidden;border:1px solid var(--bg);cursor:pointer;transition:filter .15s,opacity .2s}
+#tm div.t:hover{filter:brightness(1.15)}
+#tm div.t.sel{outline:3px solid var(--ink);outline-offset:-3px;z-index:2}
+#tm div.t.dim{opacity:.18}
+#tm div.g{position:absolute;pointer-events:none;font:700 12.5px/1.2 var(--body);color:#fff;padding:3px 6px;height:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 2px #0008;z-index:3}
+#tm .lbl{font:600 11.5px/1.2 var(--body);color:#fff;padding:3px 4px;text-shadow:0 1px 2px #0009;pointer-events:none}
+#tip{position:fixed;pointer-events:none;background:var(--asph);color:#fff;font-size:13px;padding:8px 10px;border-radius:3px;max-width:300px;z-index:50;opacity:0;transition:opacity .1s}
+#det{background:var(--panel);border-radius:3px;padding:18px;max-height:620px;overflow:auto}
+.alt #det{background:var(--bg)}
+.pill{display:inline-block;font-size:12.5px;font-weight:600;padding:3px 9px;border-radius:20px;margin:2px 4px 2px 0;color:#fff}
+.rtab{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:8px}
+.rtab td{padding:5px 4px;border-bottom:1px solid var(--line);vertical-align:top}
+.rtab td:last-child{font-family:"JetBrains Mono";text-align:right;white-space:nowrap}
+.rtab td:first-child{color:var(--mute);width:3.5em}
+.tsel{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tsel button{min-height:36px;padding:6px 10px;font-size:13px}
+.tsel button.on{border-color:var(--mark);box-shadow:inset 0 0 0 1px var(--mark)}
+/* replay */
+.rp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.9fr);gap:18px;margin-top:22px}
+.slist{display:grid;gap:14px;align-content:start;max-height:600px;overflow:auto;padding-right:4px}
+.slist h4{margin:0 0 6px;font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{min-height:38px;padding:6px 11px;font-size:13.5px}
+.chips button.on{background:var(--mark);border-color:var(--mark);color:var(--ink)}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:12px}
+.facts div{background:var(--hero2);border-radius:3px;padding:9px 11px;font-size:12.5px;color:#a7afb8}
+.facts b{display:block;font:700 18px var(--body);color:#fff;margin-top:2px}
+#scrub{margin-top:8px}
+.clock{font:600 14px "JetBrains Mono";color:#c9d1d9;margin-left:auto}
+/* sources */
+.fam{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px}
+.fam .card h3{display:flex;gap:10px;align-items:center}
+.fam .card h3 i{width:38px;height:38px;border-radius:50%;font:700 12px/38px var(--body);color:#fff;text-align:center;font-style:normal;flex:none}
+.src{margin-top:24px;display:grid;gap:10px}
+.srow{display:grid;grid-template-columns:12em minmax(0,1fr) 4.5em;gap:12px;align-items:center}
+.srow .nm{font-weight:600}.srow .nm small{display:block;font-weight:400;color:var(--mute);font-size:13px}
+.srow .tr{height:26px;background:var(--g4);border-radius:6px;overflow:hidden}
+.alt .srow .tr{background:var(--bg)}
+.srow .tr i{display:block;height:100%;border-radius:6px;transform-origin:left;animation:grow 1.2s ease-out both}
+.srow b{text-align:right;font-family:"JetBrains Mono"}
+.srow.extra .tr i{background:repeating-linear-gradient(135deg,var(--c) 0 6px,transparent 6px 11px);border:2px solid var(--c)}
+.srow.extra b{color:var(--mute)}
+@keyframes grow{from{transform:scaleX(0)}}
+/* checks */
+.ck{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:22px}
+.ck .card b.big{display:block;font:700 38px/1 var(--head);color:var(--ink);margin-bottom:8px}
+.ladder{margin-top:26px;display:grid;gap:8px}
+.rung{display:grid;grid-template-columns:16em minmax(0,1fr);gap:14px;align-items:center;padding:10px 14px;border-radius:3px;background:var(--panel)}
+.alt .rung{background:var(--bg)}
+.rung code{font-size:13.5px;font-weight:600}
+.rung .dots{display:flex;gap:4px}.rung .dots i{width:10px;height:10px;border-radius:50%;background:var(--asph)}
+.rung .dots i.o{background:var(--g2)}
+/* evt */
+.evt{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:22px;margin-top:34px;align-items:center}
+#evt{width:100%;height:300px}
+/* coverage */
+.cov{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:36px;margin-top:22px}
+.stack{display:flex;height:56px;border-radius:3px;overflow:hidden}
+.stack i{display:block;height:100%;transform-origin:left;animation:grow 1.4s ease-out both}
+.cl{display:grid;gap:8px;margin-top:16px}
+.cl div{display:grid;grid-template-columns:18px 4.2em minmax(0,1fr);gap:8px;align-items:center;font-size:15px}
+.cl i{width:14px;height:14px;border-radius:3px}
+.cl b{font-family:"JetBrains Mono"}
+.lim{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:22px}
+.lim .card{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px}
+.lim .card i{width:30px;height:30px;border-radius:50%;background:var(--mark);color:var(--ink);font:700 16px/30px var(--body);text-align:center;font-style:normal}
+.lim h3{font-size:16px;margin-bottom:2px}
+.lim p{font-size:14.5px;color:var(--mute);margin:0}
+footer{background:var(--hero);color:#c5ccd3;color-scheme:dark;position:relative;padding-bottom:clamp(64px,7vw,96px)}
+footer h3{color:#fff;margin-bottom:10px}
+.cred{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;font-size:14px}
+.cred p{max-width:none;color:#aab2ba}
+.note{font-size:13px;color:var(--mute)}
+.sim .legend{color:var(--heromute)}
+@media(max-width:980px){.hero .wrap,.bc,.xgrid,.rp,.evt,.cov,.stepx{grid-template-columns:minmax(0,1fr)}.ex{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.steps .step.last{grid-column:span 2}.ck,.fam,.cred,.lim{grid-template-columns:minmax(0,1fr)}.steps:before{display:none}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}#det{max-height:none}}
+@media(max-width:560px){.srow{grid-template-columns:7.5em minmax(0,1fr) 4em}.rung{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<nav aria-label="Sections">
+<b>Objective 2</b>
+<a href="#approach">Approach</a><a href="#pipeline">Pipeline</a><a href="#evidence">Evidence</a><a href="#results">Results</a><a href="#attributes">Attributes</a><a href="#checks">Checks</a><a href="#explorer">Explore</a><a href="#credits">Credits</a>
+</nav>
+
+<header class="hero band">
+<div class="wrap">
+<div>
+<h1>From crash records to simulation-ready scenarios</h1>
+<div class="tag">AI-BOOST Challenge 4, Component 2, Objective 2.</div>
+<p>A crash record says what kind of crash happened, but not where the road users were or how fast they were going. This page shows how functional scenarios from European crash records become logical scenarios, structured templates with value ranges a simulator can sample, and what came out. A language model proposes only structure; every number comes from data or a fitted model and carries its evidence label.</p>
+<div class="kpis">
+<div class="kpi big"><b>62.2%</b><span>of records in the 349 variants have value ranges</span></div>
+<div class="kpi"><b>34</b><span>of 349 variants filled</span></div>
+<div class="kpi"><b>4,328</b><span>concrete scenarios checked</span></div>
+</div>
+<p class="herofoot" id="herofoot">The 349 variants hold 329,918 of 891,034 crash records (37%), so the filled variants cover 23% of all records.</p>
+<div class="rlegend" aria-label="Colours used for road users"><span style="--c:var(--car)">car, van, bus</span><span style="--c:var(--person)">person</span><span style="--c:var(--bicycle)">bicycle</span><span style="--c:var(--truck)">truck</span></div>
+</div>
+<div class="stage" aria-label="Animated example: an empty template is filled with value ranges">
+<div class="road" id="hroad"><div class="car a" id="ha">A</div><div class="car b" id="hb">B</div><div class="boom" id="hboom"></div></div>
+<pre class="json" id="hjson"></pre>
+<div class="stagecap"><span id="hcap">Logical template: structure from the LLM, ranges empty</span><span>rear-end · non-junction · variant 1</span></div>
+</div>
+</div>
+</header>
+
+<section class="part" id="approach">
+<div class="wrap">
+<div class="ptag">Part 1 · Approach</div>
+<h2>How a functional scenario becomes a logical scenario</h2>
+<p>Five steps, each adding one layer of detail, followed through one running example. The structure comes from the crash records and a language model; the value ranges come from trajectory data, extreme-value models and real crashes.</p>
+</div>
+</section>
+
+<section class="band" id="pipeline">
+<div class="wrap">
+<h2>One pipeline, five steps</h2>
+<p class="lead">Select a step to see what goes in, what comes out and why it is done this way.</p>
+<div class="steps" id="steps"></div>
+<div class="stepx" id="stepx"></div>
+</div>
+</section>
+
+<section class="band alt" id="example">
+<div class="wrap">
+<h2>Steps 1–3: one crash type splits into behaviour variants</h2>
+<p class="lead">Running example: motor vehicle × motor vehicle, rear-end, away from junctions. 53,804 records (2020–2025) from UK STATS19, France BAAC, Belgium Statbel and the Barcelona Guàrdia Urbana.</p>
+<div class="ex">
+<div class="card">
+<h3>Functional scenario</h3>
+<p class="mono" style="color:var(--asph);margin-top:8px">motor+motor | rear_end | nojct</p>
+<div style="font:700 50px/1 var(--head);margin:12px 0 4px">53,804</div>
+<p>crash records, 6.0% of the 891,034 in all 135 crash types.</p>
+<p>Both road users' actions are recorded for <b>73%</b>. The three most common action pairs become variants and hold <b>37.7%</b>; rarer pairs (35%) and records without both actions (27%) are not modelled.</p>
+</div>
+<div class="card" id="exv"><h3>Behaviour variants</h3></div>
+<div class="card" id="exa"></div>
+</div>
+</div>
+</section>
+
+<section class="band" id="backcalc">
+<div class="wrap">
+<h2>Step 5: start from the dangerous moment and work backwards</h2>
+<p class="lead">The critical state comes from data: here an extreme-value model of highD car following gives the time to collision and both speeds. A start headway from normal driving fixes the start gap. With nobody reacting, the scenario must pass exactly through the critical state and end in contact. Try combinations: infeasible ones are rejected, as in the pipeline.</p>
+<div class="bc">
+<div class="sim">
+<canvas id="bcv" height="230" aria-label="Two cars on a lane, moving from the back-calculated start state to contact"></canvas>
+<div class="ctrl"><button class="pri" id="bcplay">Play</button><button id="bcreset">Reset</button><span class="clock" id="bcclock">t = 0.0 s</span></div>
+<div class="legend"><span><i style="background:var(--car)"></i>A, follower</span><span><i style="background:var(--car2)"></i>B, leader</span><span><i style="background:var(--mark)"></i>critical state t_c</span><span><i style="background:var(--red)"></i>contact</span></div>
+</div>
+<div>
+<div class="sl"><label for="s1">Critical TTC <span id="o1"></span></label><input type="range" id="s1" min="0.3" max="2.75" step="0.05" value="1.5"><small>drawn from the EVT model</small></div>
+<div class="sl"><label for="s2">Speed of A <span id="o2"></span></label><input type="range" id="s2" min="45" max="178" step="1" value="110"></div>
+<div class="sl"><label for="s3">Speed of B <span id="o3"></span></label><input type="range" id="s3" min="29" max="135" step="1" value="85"></div>
+<div class="sl"><label for="s4">Start headway THW₀ <span id="o4"></span></label><input type="range" id="s4" min="0.4" max="6" step="0.1" value="2.0"><small>process parameter from normal highD driving</small></div>
+<div class="formula" id="bcf"></div>
+<div class="checks" id="bcchk"></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band alt" id="evidence">
+<div class="wrap">
+<h2>Step 5: each motion pattern takes the evidence that can support it</h2>
+<p class="lead">One kinematic archetype per motion pattern. Where no crash data exist, the dangerous state is taken from normal traffic, either from its extreme-value tail or from a real encounter with the reaction removed.</p>
+<div class="fam">
+<div class="card"><h3><i style="background:var(--asph)">EVT</i>Extreme-value extrapolation</h3><p style="margin-top:10px">Fit the dangerous tail of normal driving and sample beyond it. Used where normal driving has a long, thin dangerous tail, such as motorway car following.</p></div>
+<div class="card"><h3><i style="background:var(--mark);color:var(--ink)">CF</i>Counterfactual near-misses</h3><p style="margin-top:10px">Take a real moment of an encounter, remove the yielding or braking, and let both continue at their speed and direction. Used at junctions and for vulnerable road users.</p></div>
+<div class="card"><h3><i style="background:var(--red)">REC</i>Crash replay</h3><p style="margin-top:10px">Replay real crashes with recorded pre-crash speeds. Each crash is direct evidence, so there is no minimum sample size.</p></div>
+</div>
+<div class="scroll"><table class="tbl" style="min-width:720px">
+<thead><tr><th>Dataset</th><th>What it records</th><th>Used as</th></tr></thead>
+<tbody>
+<tr><td>highD</td><td>German motorways, drone trajectories</td><td>EVT tail of car following, braking episodes, side-by-side driving</td></tr>
+<tr><td>inD, uniD</td><td>German junctions and a campus road, drone trajectories</td><td>Counterfactual encounters with cars, cyclists and pedestrians; derived statistics only</td></tr>
+<tr><td>CISS</td><td>US crash investigations with event data recorder speeds</td><td>Crash replay; cases split into fill and hold-out sets</td></tr>
+<tr><td>100-Car</td><td>US naturalistic driving study, 15 recorded crashes</td><td>Crash replay of single-vehicle crashes</td></tr>
+<tr><td>KITScenes-LongTail</td><td>Long-tail clips, trajectories from cameras and monocular depth</td><td>Counterfactual encounters for crash types the drone data lack</td></tr>
+<tr><td>PREPER</td><td>Staged pre-crash runs on a test track, GPS/IMU truth for the target</td><td>Extra tier on two head-on variants</td></tr>
+</tbody></table></div>
+<div class="evt">
+<div><svg id="evt" role="img" aria-label="TTC distribution of highD car following with three tiers"></svg></div>
+<div>
+<h3>Three tiers say how much a range relies on the model</h3>
+<p style="margin-top:8px">For motorway car following, the frozen Multi_EVT model joins a generalised Pareto tail for TTC with empirical speeds through a t-copula. Speeds never leave the observed range; only TTC is extrapolated.</p>
+<table class="rtab"><tbody>
+<tr><td style="width:auto;color:var(--ink)">TTC &lt; 2.76 s</td><td style="text-align:left;font-family:var(--body);color:var(--green)">empirical</td><td>0.83–2.75 s</td></tr>
+<tr><td style="width:auto;color:var(--ink)">TTC &lt; 1.0 s</td><td style="text-align:left;font-family:var(--body);color:var(--markink)">model_inferred</td><td>0.40–1.00 s</td></tr>
+<tr><td style="width:auto;color:var(--ink)">TTC &lt; 0.5 s</td><td style="text-align:left;font-family:var(--body);color:var(--red)">extrapolated</td><td>0.28–0.50 s</td></tr>
+</tbody></table>
+<p class="note" style="margin-top:8px">In the lowest tier about 18% of the probability mass lies below the smallest TTC ever observed (0.38 s). Rear-end, non-junction, variant 1.</p>
+</div>
+</div>
+<h3 style="margin-top:34px">Every range carries an evidence label</h3>
+<p class="note" style="margin-top:6px">Ordered by how directly the dangerous state was seen in real traffic. PREPER comes last because its runs are choreographed on a test track, not because its measurements are poor.</p>
+<div class="ladder" id="ladder"></div>
+</div>
+</section>
+
+<section class="part" id="results">
+<div class="wrap">
+<div class="ptag">Part 2 · Results</div>
+<h2>What the pipeline produced</h2>
+<p>Coverage of the crash records, the attributes each scenario now carries, the checks every range passed, and all 349 variants to explore.</p>
+</div>
+</section>
+
+<section class="band" id="coverage">
+<div class="wrap">
+<h2>62.2% of variant records now have value ranges</h2>
+<p class="lead" id="covlead">Shares are of the 329,918 records in the 349 behaviour variants. These hold 37% of the 891,034 crash records, so the filled variants cover 23% of all records.</p>
+<div class="cov">
+<div>
+<div class="stack" id="stack"></div>
+<div class="cl" id="cl"></div>
+<p class="note" id="borrownote" style="margin-top:10px"></p>
+<div class="card" style="margin-top:18px"><h3>Largest gap: two-wheelers</h3><p style="margin-top:6px">Unfilled two-wheeler variants hold 25.6% of the variant records. No open crash data give their trajectories or pre-crash speeds, and the trajectory datasets have few or no encounters for most of them. Trucks: 1.5%, because CISS lacks truck speed and size.</p></div>
+</div>
+<div>
+<h3>Which data filled which share</h3>
+<div class="src" id="src" style="margin-top:12px"></div>
+<p class="note" style="margin-top:14px" id="srcnote"></p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band alt" id="attributes">
+<div class="wrap">
+<h2>What each scenario describes, and how sure it is</h2>
+<p class="lead">The attributes Objective 2 asks for, with how they are estimated and what confidence information comes with them.</p>
+<div class="scroll"><table class="tbl" id="attr" style="min-width:860px"></table></div>
+<h3 style="margin-top:34px">Conditions across all variant records</h3>
+<p class="note" style="margin-top:6px" id="distlead"></p>
+<div class="dist" id="dist"></div>
+</div>
+</section>
+
+<section class="band" id="checks">
+<div class="wrap">
+<h2>Every range is checked</h2>
+<div class="ck">
+<div class="card"><b class="big">≥ 30</b><h3>Enough data</h3><p style="margin-top:6px">usable samples before a trajectory dataset may define a range; real crashes fill directly.</p></div>
+<div class="card"><b class="big">295,281</b><h3>Independent re-simulation</h3><p style="margin-top:6px">reachable samples re-integrated with separate formulas; all 53 variant tiers pass.</p></div>
+<div class="card"><b class="big">4,328</b><h3>Right type of collision</h3><p style="margin-top:6px">concrete scenarios run to first contact; all match the conflict type except two CISS groups (98.4%, 76.5%).</p></div>
+<div class="card"><b class="big" id="hobig">6</b><h3>Hold-out tests on crashes</h3><p style="margin-top:6px">CISS variants whose ranges were tested on held-out crashes; results below.</p></div>
+</div>
+<h3 style="margin-top:34px">Hold-out test: do the filled ranges cover unseen crashes?</h3>
+<p class="note" style="margin-top:6px">CISS cases of each variant are split into fill and hold-out sets. Ranges come from the fill cases; the share is of held-out crashes whose every parameter lies inside them.</p>
+<div class="scroll"><table class="tbl" id="hotab" style="min-width:640px"></table></div>
+</div>
+</section>
+
+<section class="band alt" id="explorer">
+<div class="wrap">
+<h2>All 349 variants, sized by crash records</h2>
+<p class="lead">Each tile is one behaviour variant; its area is its number of crash records. Groups are road-user pairs. Select a tile to see its conditions, label confidence, evidence tiers and filled value ranges, or why it is still empty.</p>
+<div class="xbar">
+<div class="seg" role="group" aria-label="Colour tiles by"><button id="mSrc" class="on">Data source</button><button id="mWhy">Why not filled</button></div>
+<input type="search" id="q" placeholder="Search, e.g. pedestrian, head_on, preper" aria-label="Search variants" style="flex:1;min-width:200px">
+</div>
+<div class="legend" id="tmleg"></div>
+<div class="xgrid" style="margin-top:12px">
+<div id="tm" role="img" aria-label="Treemap of behaviour variants"><div class="note" style="padding:20px">Loading variants…</div></div>
+<div id="det"></div>
+</div>
+</div>
+</section>
+
+<section class="band" id="replay">
+<div class="wrap">
+<h2>Replay concrete scenarios to first contact</h2>
+<p class="lead">EVT and counterfactual scenarios are joint samples from a logical scenario; crash replays are the recorded crashes themselves. Each runs forward with nobody reacting, and the collision check confirms that the contact matches the crash type. Bird's-eye view, metres, both road users to scale.</p>
+<div class="rp">
+<div class="slist" id="slist"></div>
+<div class="sim">
+<canvas id="rv" height="400" aria-label="Bird's-eye replay of the selected concrete scenario"></canvas>
+<input type="range" id="scrub" min="0" max="1000" value="0" aria-label="Replay time">
+<div class="ctrl"><button class="pri" id="rplay">Pause</button><select id="rspeed" aria-label="Replay speed"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select><span class="clock" id="rclock"></span></div>
+<div class="facts" id="rfacts"></div>
+<div class="legend"><span><i style="background:var(--car)"></i>car</span><span><i style="background:var(--car2)"></i>second car</span><span><i style="background:var(--bicycle)"></i>bicycle</span><span><i style="background:var(--person)"></i>person</span><span><i style="background:var(--red)"></i>contact</span></div>
+</div>
+</div>
+<p class="note" style="margin-top:12px">Shown: highD EVT model samples, CISS crash replays (US NHTSA), KITScenes-LongTail encounters (CC BY-NC 4.0) and PREPER staged test-track runs (ODC-By 1.0), the extra tier of the head-on variant. Encounters from inD and uniD are not shown, because their trajectory data may not be redistributed.</p>
+</div>
+</section>
+
+<section class="band alt" id="limits">
+<div class="wrap">
+<h2>What the results do not show</h2>
+<div class="lim">
+<div class="card"><i>!</i><div><h3>Nobody reacts</h3><p>The reference scenario removes real reactions; the system under test adds its own.</p></div></div>
+<div class="card"><i>!</i><div><h3>Data from elsewhere</h3><p>CISS and 100-Car are US data and inD is German right-hand traffic, while 66% of variant records come from left-hand traffic; geometry is mirrored for it.</p></div></div>
+<div class="card"><i>!</i><div><h3>Conditions are not conditioned on</h3><p>Speed ranges come mostly from daytime, dry-road data; they are not split by light, weather or surface.</p></div></div>
+<div class="card"><i>!</i><div><h3>Small crash samples</h3><p>The four 100-Car variants rest on 10 complete crashes; two CISS junction variants on 6 and 17. Ranges from so few cases are narrow.</p></div></div>
+<div class="card"><i>!</i><div><h3>Borrowed variants</h3><p>Two variants with one action unknown reuse the cases of the closest filled variant (unknown read as going straight or crossing).</p></div></div>
+<div class="card"><i>!</i><div><h3>Camera-based and staged data</h3><p>KITScenes-LongTail comes from monocular depth, its accuracy not assessed; PREPER is choreographed, so it is only an extra tier.</p></div></div>
+<div class="card"><i>!</i><div><h3>Road and infrastructure</h3><p>Lanes, alignment, traffic control and speed limit stay unknown: the raw police data that hold them were not available.</p></div></div>
+<div class="card"><i>!</i><div><h3>Incomplete templates</h3><p>Some upstream templates lack the road description; it stays empty rather than invented.</p></div></div>
+</div>
+</div>
+</section>
+
+<footer class="band" id="credits">
+<div class="wrap">
+<div class="cred">
+<div><h3>Crash records</h3><p>UK STATS19 (Department for Transport), France BAAC, Belgium Statbel, Barcelona Guàrdia Urbana; 135 crash types, 2020–2025.</p></div>
+<div><h3>Filling data</h3><p>highD, inD, uniD (drone trajectories; derived statistics only), CISS (US NHTSA crash investigations with EDR), 100-Car naturalistic driving study, KITScenes-LongTail (CC BY-NC 4.0), PREPER (ODC-By 1.0).</p></div>
+<div><h3>Project</h3><p>AI-BOOST Challenge 4, Component 2, Objective 2. Companion page for Objective 1: <a href="https://robosafe-lab.github.io/aiboost/">positions, speeds and interactions from camera video</a>.</p></div>
+</div>
+</div>
+</footer>
+<div id="tip"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<script>
+{
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const fmt = (x, d = 1) => Number(x).toLocaleString("en-GB", {minimumFractionDigits: d, maximumFractionDigits: d});
+const pct = x => fmt(100 * x, 1) + "%";
+
+/* ---------- hero ---------- */
+const H = [
+  ['"participants"', null], ['  A', null],
+  ['    "speed_range_mps"', "[12.4, 49.5]"],
+  ['  B', null],
+  ['    "s_range_m"', "[20.1, 297.2]"],
+  ['    "speed_range_mps"', "[8.2, 37.6]"],
+  ['"critical_state"', null],
+  ['    "ttc_range_s"', "[0.83, 2.75]"],
+  ['    "evidence_level"', '"empirical"']
+];
+let hfill = 0;
+function hdraw() {
+  let k = 0;
+  $("#hjson").innerHTML = H.map(([key, val]) => {
+    if (val === null) return `<span class="k">${esc(key)}</span>`;
+    k++;
+    const done = k <= hfill;
+    return `<span class="k">${esc(key)}</span>: ${done ? `<span class="v">${esc(val)}</span>` : '<span class="e">[ ]</span>'}`;
+  }).join("\n") + '\n<span class="c">// 1–99% of 19,970 samples</span>';
+  $("#hcap").textContent = hfill === 0 ? "Logical template: structure from the LLM, ranges empty" :
+    hfill < 5 ? "Filling ranges from data…" : "Parameterised logical scenario, tier TTC < 2.76 s";
+}
+let ht = 0;
+function hloop() {
+  const road = $("#hroad"), w = road.clientWidth, cyc = 7.5;
+  const p = (ht % cyc) / cyc;
+  const xa = 8 + p * (w * 0.75), xb = w * 0.42 + p * (w * 0.33);
+  const hit = xa + 52 >= xb;
+  $("#ha").style.left = Math.min(xa, xb - 52) + "px";
+  $("#hb").style.left = xb + "px";
+  const b = $("#hboom"); b.style.left = (xb - 15) + "px"; b.style.opacity = hit ? 1 : 0; b.style.transform = hit ? "scale(1)" : "scale(.4)";
+  const nf = Math.min(5, Math.floor(p * 9));
+  if (nf !== hfill) { hfill = nf; hdraw(); }
+  ht += 1 / 60;
+  requestAnimationFrame(hloop);
+}
+hfill = reduce ? 5 : 0; hdraw();
+if (!reduce) requestAnimationFrame(hloop);
+
+/* ---------- pipeline ---------- */
+const STEPS = [
+  {t: "Functional scenario", d: "Crash type: who × conflict × junction", n: "135", s: "crash types · 891,034 records from 4 European databases",
+   in: "Crash records coded by road users, conflict type and junction, grouped into crash types.",
+   why: "A crash type is what Euro NCAP coverage is judged on, so every later step keeps its identifier.",
+   out: `scenario_id: "motor+motor|rear_end|nojct"\nrecords: 53,804 (6.0% of 891,034)\nboth actions recorded: 73%`},
+  {t: "Behaviour variants", d: "What each road user did", n: "349", s: "variants · 329,918 records (37%)",
+   in: "The crash type's records split by the recorded action of each road user; the three most common pairs become variants.",
+   why: "Different actions need different motion models, so ranges are filled per action pair. Rare pairs and records without both actions are left out.",
+   out: `car:going_straight + car:going_straight   28.2%\ncar:going_straight + car:stopped          14.9%\ncar:going_straight + car:slowing_down      8.5%`},
+  {t: "Abstract scenario", d: "Environment, road users, road; evidence attached", n: "349", s: "one per variant, with condition distribution and confidence",
+   in: "The variant's own records. The most common condition becomes the nominal environment; the full distribution and the label confidence are kept beside it.",
+   why: "A template needs one nominal condition, but no condition is invented: missing fields stay \"unknown\" and the other conditions stay visible.",
+   out: `environment: clear · day · dry · non built-up\n  (3,325 of 11,080 records = 30%)\nlight in all records: day 66% · night 31%\nroad users: A car go_straight, B car go_straight\nroad: non-junction; lanes, alignment: unknown`},
+  {t: "Logical template", d: "Road elements, start positions, routes; values still empty", n: "333", s: "proposed by an LLM, validated by script",
+   in: "Python copies every known field; the LLM (DeepSeek) proposes road elements, start positions and routes; a script validates the result.",
+   why: "A language model is good at a plausible layout but not at numbers, so it gets no numbers to fill and its output is checked.",
+   out: `"A": { "position": {"element_id": "lane_1", "s_range_m": []},\n       "speed_range_mps": [] }\n"B": same lane, ahead of A\n\n333 pass · 10 incompatible · 3 insufficient · 3 invalid`},
+  {t: "Parameterised logical scenario", d: "Value ranges taken from data", n: "34", s: "variants filled · 62.2% of variant records", last: 1,
+   in: "A critical state from data, a process parameter from normal driving and a back-calculated start state, or a real crash replayed.",
+   why: "Crashes are too rare in trajectory data, so the dangerous state is taken where it is observed and the start is computed from it.",
+   out: `"A": { "speed_range_mps": [12.4, 49.5] }\n"B": { "s_range_m": [20.1, 297.2],\n       "speed_range_mps": [8.2, 37.6] }\n"critical_state": { "ttc_range_s": [0.83, 2.75] }\n"evidence_level": "empirical"`}
+];
+let cur = 4;
+function steps() {
+  $("#steps").innerHTML = STEPS.map((s, i) => `<div class="step${s.last ? " last" : ""}${i === cur ? " on" : ""}" tabindex="0" role="button" data-i="${i}" aria-pressed="${i === cur}">
+    <div class="n">${i + 1}</div><h3>${s.t}</h3><small style="margin-top:6px">${s.d}</small><div class="num">${s.n}</div><small>${s.s}</small></div>`).join("");
+  const s = STEPS[cur];
+  $("#stepx").innerHTML = `<div><h3>Step ${cur + 1}: ${s.t}</h3><p style="margin-top:8px">${s.in}</p><p><b>Why:</b> ${s.why}</p></div><pre>${esc(s.out)}</pre>`;
+}
+$("#steps").addEventListener("click", e => { const el = e.target.closest(".step"); if (el) { cur = +el.dataset.i; steps(); } });
+$("#steps").addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && e.target.classList.contains("step")) { e.preventDefault(); cur = +e.target.dataset.i; steps(); e.target.focus(); } });
+steps();
+
+/* ---------- running example ---------- */
+const EXV = [
+  {t: "car going straight + car going straight", p: 28.2, r: "11,080", env: "clear · day · dry · non built-up", envn: "3,325 of 11,080 records", b: "go straight", fill: "highD EVT"},
+  {t: "car going straight + car stopped", p: 14.9, r: "5,872", env: null, b: "stopped", fill: "CISS crash replay"},
+  {t: "car going straight + car slowing down", p: 8.5, r: "3,348", env: null, b: "slowing down", fill: "highD EVT + braking episodes"}
+];
+let ev = 0;
+function exdraw() {
+  $("#exv").innerHTML = `<h3>Behaviour variants</h3><p class="note">Share among records with a recorded behaviour. Select a variant.</p>` +
+    EXV.map((v, i) => `<div class="vbar${i === ev ? " on" : ""}" tabindex="0" role="button" data-i="${i}" aria-pressed="${i === ev}"><div class="t">${i + 1} · ${v.t}</div>
+    <div class="bar"><i style="width:${v.p / 30 * 100}%"></i></div><small>${v.p}% · ${v.r} records · filled by ${v.fill}</small></div>`).join("");
+  const v = EXV[ev], d = V.find(x => x.sid === "motor+motor|rear_end|nojct" && x.i === ev);
+  const nomenv = d ? Object.values(d.env).map(x => String(x).replace(/_/g, " ")).join(" · ") : "";
+  $("#exa").innerHTML = `<h3>Abstract scenario of variant ${ev + 1}</h3>
+    <div class="layer"><h4>Environment</h4>${d ? `${esc(nomenv)}<div class="note">nominal: the most common condition, ${pct(d.enr.nom)} of its records</div>${minid(d.enr)}` : '<span class="unk">most common condition of its own records</span>'}</div>
+    <div class="layer"><h4>Road users</h4>A: car, go straight<br>B: car, ${v.b}<div class="note">conflict type: rear-end</div></div>
+    <div class="layer"><h4>Road</h4>non-junction<div class="unk">lanes, alignment, control: unknown</div></div>
+    ${d ? `<div class="layer"><h4>Label confidence</h4><span class="note">share of records whose field was mapped with high confidence</span>${confline(d.enr.conf)}</div>` : ""}
+    <p class="note" style="margin-top:10px">Missing evidence stays "unknown"; nothing is invented.</p>`;
+}
+function minid(e, keys = ["light", "weather", "surface"]) {
+  return `<div class="minid">${keys.map(k => `<div><span>${k}</span>${dbar(e[k], true)}</div>`).join("")}</div>`;
+}
+const SHADE = ["#2E3236", "#5A636B", "#8C949B", "#B9C0C6", "#D6DADE", "#E6E9EC"];
+function dbar(dist, small) {
+  return `<div class="dbar">${Object.entries(dist || {}).map(([k, x], i) => `<i title="${esc(k.replace(/_/g, " "))} ${pct(x)}" style="width:${100 * x}%;background:${SHADE[Math.min(i, 5)]};color:${i < 2 ? "#fff" : "var(--ink)"}">${x > (small ? .16 : .09) ? esc(k.replace(/_/g, " ")) + " " + fmt(100 * x, 0) + "%" : ""}</i>`).join("")}</div>`;
+}
+const confline = c => `<div style="margin-top:4px;font-size:14px">${Object.entries(c).map(([k, x]) => `${k} <b>${fmt(100 * x, 0)}%</b>`).join(" · ")}</div>`;
+$("#exv").addEventListener("click", e => { const el = e.target.closest(".vbar"); if (el) { ev = +el.dataset.i; exdraw(); } });
+$("#exv").addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && e.target.classList.contains("vbar")) { e.preventDefault(); ev = +e.target.dataset.i; exdraw(); } });
+
+/* ---------- canvas helpers ---------- */
+function fit(cv) {
+  const r = devicePixelRatio || 1, w = cv.clientWidth, h = +cv.getAttribute("height");
+  if (cv.width !== Math.round(w * r)) { cv.width = Math.round(w * r); cv.height = Math.round(h * r); cv.style.height = h + "px"; }
+  const g = cv.getContext("2d"); g.setTransform(r, 0, 0, r, 0, 0); return [g, w, h];
+}
+function rrect(g, x, y, w, h, r) { g.beginPath(); g.roundRect ? g.roundRect(x, y, w, h, r) : g.rect(x, y, w, h); }
+
+/* ---------- back-calculation ---------- */
+const BC = {t: 0, play: false};
+function bcvals() {
+  const ttc = +$("#s1").value, va = +$("#s2").value / 3.6, vb = +$("#s3").value / 3.6, thw = +$("#s4").value;
+  const dv = va - vb, gc = ttc * dv, g0 = thw * va, ttc0 = dv > 0 ? g0 / dv : Infinity, tc = dv > 0 ? (g0 - gc) / dv : NaN;
+  return {ttc, va, vb, thw, dv, gc, g0, ttc0, tc, tcon: tc + ttc, ok: dv > 0 && g0 > gc && ttc0 >= 4};
+}
+function bcui() {
+  const v = bcvals();
+  $("#o1").textContent = fmt(v.ttc, 2) + " s"; $("#o2").textContent = Math.round(v.va * 3.6) + " km/h";
+  $("#o3").textContent = Math.round(v.vb * 3.6) + " km/h"; $("#o4").textContent = fmt(v.thw, 1) + " s";
+  $("#bcf").innerHTML = `g₀ = THW₀ · v_A = ${fmt(v.thw, 1)} · ${fmt(v.va, 1)} = <b>${fmt(v.g0, 1)} m</b><br>` +
+    (v.dv > 0 ? `t_c = (g₀ − TTC_c · Δv) / Δv = <b>${fmt(v.tc, 1)} s</b> · contact at <b>${fmt(v.tcon, 1)} s</b>` : `Δv = v_A − v_B ≤ 0: A never catches up`);
+  const c = [[v.dv > 0, "A is faster than B (closing speed " + fmt(v.dv * 3.6, 0) + " km/h)"],
+    [v.g0 > v.gc, "start gap larger than the gap at the critical state"],
+    [v.ttc0 >= 4, "start TTC ≥ 4 s (here " + (isFinite(v.ttc0) ? fmt(v.ttc0, 1) + " s" : "∞") + "): the start is not already dangerous"]];
+  $("#bcchk").innerHTML = c.map(([ok, t]) => `<div><span class="${ok ? "ok" : "bad"}">${ok ? "✓" : "✗"}</span> ${t}</div>`).join("") +
+    `<div style="margin-top:4px"><b>${v.ok ? "Feasible: kept as a sample" : "Infeasible: rejected and redrawn"}</b></div>`;
+  BC.t = 0; BC.play = false; $("#bcplay").textContent = "Play"; bcdraw();
+}
+function bcdraw() {
+  const cv = $("#bcv"), [g, w, h] = fit(cv), v = bcvals();
+  g.clearRect(0, 0, w, h);
+  g.fillStyle = "#23272B"; g.fillRect(0, 70, w, 70);
+  g.strokeStyle = "#5d6670"; g.setLineDash([14, 12]); g.lineWidth = 2;
+  [70, 140].forEach(y => { g.beginPath(); g.moveTo(0, y); g.lineTo(w, y); g.stroke(); });
+  g.setLineDash([]);
+  if (!(v.dv > 0)) { g.fillStyle = "#c9d1d9"; g.font = "600 15px 'Public Sans'"; g.fillText("A is not faster than B: no rear-end conflict", 16, 40); return; }
+  const span = v.g0 + 4.8 + 6, sc = (w - 40) / span, L = 4.8 * sc;
+  const t = Math.min(BC.t, v.tcon), xa = v.va * t, xb = v.g0 + 4.8 + v.vb * t;
+  const cam = Math.max(0, xa - 8);
+  const X = x => 20 + (x - cam) * sc * 0.999;
+  // markers at critical state
+  const xac = v.va * v.tc, xbc = v.g0 + 4.8 + v.vb * v.tc;
+  if (v.tc > 0 && X(xac) < w) { g.fillStyle = "#E8B42233"; g.fillRect(X(xac), 70, Math.max(2, X(xbc) - X(xac)), 70); }
+  const car = (x, col, lab) => { g.fillStyle = col; rrect(g, X(x), 92, Math.max(L, 18), 26, 6); g.fill(); g.fillStyle = "#fff"; g.font = "700 13px 'Public Sans'"; g.fillText(lab, X(x) + Math.max(L, 18) / 2 - 4, 110); };
+  car(xa, css("--car"), "A"); car(xb, css("--car2"), "B");
+  const gap = xb - xa - 4.8;
+  g.fillStyle = "#c9d1d9"; g.font = "600 13px 'Public Sans'";
+  g.fillText(`gap ${fmt(Math.max(gap, 0), 1)} m · TTC ${gap > 0 ? fmt(gap / v.dv, 2) + " s" : "0"}`, 16, 34);
+  if (BC.t >= v.tcon) { g.fillStyle = css("--red"); g.beginPath(); g.arc(X(xb), 105, 16, 0, 7); g.fill(); g.fillStyle = "#fff"; g.fillText("contact", X(xb) - 24, 170); }
+  // timeline
+  const T = v.tcon * 1.04, tx = x => 16 + (w - 32) * x / T;
+  g.fillStyle = "#50575e"; g.fillRect(16, 198, w - 32, 4);
+  g.fillStyle = css("--mark"); g.fillRect(tx(v.tc) - 2, 190, 4, 20);
+  g.fillStyle = css("--red"); g.fillRect(tx(v.tcon) - 2, 190, 4, 20);
+  g.fillStyle = "#fff"; g.beginPath(); g.arc(tx(t), 200, 7, 0, 7); g.fill();
+  g.fillStyle = "#a7afb8"; g.font = "12.5px 'Public Sans'"; g.fillText("t = 0 start", 16, 226);
+  g.fillText("t_c", Math.min(tx(v.tc) - 8, w - 90), 186); g.fillText("contact", Math.min(tx(v.tcon) - 20, w - 60), 226);
+  $("#bcclock").textContent = `t = ${fmt(t, 1)} s`;
+}
+let bclast = 0;
+function bctick(ts) {
+  const dt = Math.min(0.05, (ts - bclast) / 1000 || 0); bclast = ts;
+  if (BC.play) { const v = bcvals(); BC.t += dt * Math.max(1, v.tcon / 8); if (BC.t >= v.tcon) { BC.t = v.tcon; BC.play = false; $("#bcplay").textContent = "Replay"; } bcdraw(); }
+  requestAnimationFrame(bctick);
+}
+["s1", "s2", "s3", "s4"].forEach(id => $("#" + id).addEventListener("input", bcui));
+$("#bcplay").addEventListener("click", () => { const v = bcvals(); if (BC.t >= v.tcon) BC.t = 0; BC.play = !BC.play; $("#bcplay").textContent = BC.play ? "Pause" : "Play"; });
+$("#bcreset").addEventListener("click", () => { BC.t = 0; BC.play = false; $("#bcplay").textContent = "Play"; bcdraw(); });
+bcui(); requestAnimationFrame(bctick);
+const bcro = new ResizeObserver(bcdraw); bcro.observe($("#bcv"));
+
+/* ---------- labels ---------- */
+const WHO = {motor: "motor vehicle", cyc: "cyclist", ped: "pedestrian", ptw: "powered two-wheeler", oth: "other vehicle", none: "", multi: "three or more road users"};
+const CONF = {rear_end: "rear-end", head_on: "head-on", side_impact: "side impact", sideswipe: "sideswipe", chain_collision: "chain collision", pedestrian: "pedestrian", single_vehicle_obstacle: "hits an obstacle", single_vehicle_loss: "loss of control"};
+const pair = s => { const w = s.split("|")[0]; if (w === "multi") return WHO.multi; const [a, b] = w.split("+"); return b === "none" ? WHO[a] + " alone" : `${WHO[a] || a} × ${WHO[b] || b}`; };
+const conf = c => CONF[c] || c.replace(/_/g, " ");
+const sname = s => { const [w, c, j] = s.split("|"); return `${pair(s)} · ${conf(c)} · ${j === "jct" ? "junction" : "non-junction"}`; };
+const beh = b => b.split("+").map(x => x.replace(":", " ").replace(/_/g, " ")).join(" + ");
+const RK = k => k.replace(/_range/, "").replace(/_mps2$/, " (m/s²)").replace(/_mps$/, " (m/s)").replace(/_deg$/, " (°)").replace(/_m$/, " (m)").replace(/_s$/, " (s)").replace(/_/g, " ").replace(/^ttc/, "TTC").replace(/^s /, "start position s ").replace(/^time \(s\)$/, "critical state at t (s)");
+const SRC = {"highD": "#1f6f8b", "inD": "#e07b12", "CISS": "#b8322a", "100-Car": "#6b4fa0", "uniD": "#c9a227", "KITScenes-LongTail": "#2e8b6e", "PREPER": "#5b6770"};
+const CAUSE = {"Two-wheelers: no trajectory or speed data": "#d1495b", "Trucks and other vehicles: no speed or size data": "#edae49",
+  "Single-vehicle loss of control: no motion model": "#00798c", "Other car-to-car variants: no motion model or incompatible template": "#30638e",
+  "Chain collisions in towns: only motorway data": "#7a6c5d"};
+const EVID = [["empirical_crash_case", "a real crash, replayed", 6], ["empirical", "observed in normal driving", 5], ["empirical_counterfactual", "real encounter, reaction removed", 4],
+  ["model_inferred", "EVT model, sparsely observed region", 3], ["extrapolated", "EVT model, beyond the observed minimum", 2], ["staged_test_track_counterfactual", "staged run (PREPER), extra tier", 1]];
+$("#ladder").innerHTML = EVID.map(([c, t, n]) => `<div class="rung"><code>${c}</code><div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap"><span class="dots">${Array.from({length: 6}, (_, i) => `<i class="${i < n ? "" : "o"}"></i>`).join("")}</span><span>${t}</span></div></div>`).join("");
+
+/* ---------- explorer ---------- */
+let V = [], mode = "src", sel = null, q = "";
+const tip = $("#tip");
+function color(v) {
+  const extra = (v.tiers || []).some(t => t.source === "PREPER") ? `repeating-linear-gradient(135deg,${SRC.PREPER} 0 5px,transparent 5px 11px),` : "";
+  if (mode === "src") return v.status === "filled" ? extra + (SRC[v.source] || "#888") : css("--g2");
+  return v.status === "filled" ? css("--green") : CAUSE[v.cause] || "#999";
+}
+function legend() {
+  const items = mode === "src" ? [...Object.entries(SRC).map(([k, c]) => k === "PREPER" ? ["PREPER extra tier (hatched)", `repeating-linear-gradient(135deg,${c} 0 3px,transparent 3px 6px)`] : [k, c]), ["not filled", css("--g2")]] : [["filled", css("--green")], ...Object.entries(CAUSE)];
+  $("#tmleg").innerHTML = items.map(([k, c]) => `<span><i style="background:${c}"></i>${esc(k)}</span>`).join("");
+}
+function match(v) {
+  if (!q) return true;
+  const s = (v.sid + " " + v.beh + " " + sname(v.sid) + " " + (v.source || "") + " " + (v.tiers || []).map(t => t.source).join(" ")).toLowerCase();
+  return q.split(/\s+/).every(w => s.includes(w));
+}
+function treemap() {
+  const el = $("#tm"), w = el.clientWidth, h = el.clientHeight;
+  if (!V.length || !w) return;
+  const groups = d3.group(V, v => pair(v.sid));
+  const root = d3.hierarchy({children: [...groups].map(([k, vs]) => ({name: k, children: vs}))}).sum(d => d.records || 0).sort((a, b) => b.value - a.value);
+  d3.treemap().size([w, h]).paddingOuter(0).paddingTop(d => d.depth === 1 && (d.x1 - d.x0) > 70 && (d.y1 - d.y0) > 60 ? 18 : 0).paddingInner(1).round(true)(root);
+  let html = "";
+  for (const g of root.children) {
+    if (g.x1 - g.x0 > 70 && g.y1 - g.y0 > 60) html += `<div class="g" style="left:${g.x0}px;top:${g.y0}px;width:${g.x1 - g.x0}px;background:#0006">${esc(g.data.name)}</div>`;
+  }
+  root.leaves().forEach((l, i) => {
+    const v = l.data, tw = l.x1 - l.x0, th = l.y1 - l.y0;
+    v._k = i;
+    const lab = tw > 80 && th > 34 ? `<div class="lbl">${esc(conf(v.sid.split("|")[1]))}<br>${fmt(100 * v.share, 1)}%</div>` : "";
+    html += `<div class="t${sel === v ? " sel" : ""}${match(v) ? "" : " dim"}" data-k="${i}" style="left:${l.x0}px;top:${l.y0}px;width:${tw}px;height:${th}px;background:${color(v)}">${lab}</div>`;
+  });
+  el.innerHTML = html;
+  el._leaves = root.leaves().map(l => l.data);
+}
+function detail(v) {
+  if (!v) { $("#det").innerHTML = `<h3>Select a variant</h3><p class="note" style="margin-top:8px">Tip: search "pedestrian" or switch the colouring to see why variants are empty.</p>`; return; }
+  const st = v.status === "filled";
+  const env = v.env ? Object.entries(v.env).filter(([k]) => k !== "parameters").map(([k, x]) => esc(String(x).replace(/_/g, " "))).join(" · ") : "unknown";
+  const road = Object.entries(v.road || {}).map(([k, x]) => `${esc(k.replace(/_/g, " "))}: ${x === "unknown" ? '<span class="unk">unknown</span>' : esc(String(x).replace(/_/g, " "))}`).join("<br>");
+  let body = "";
+  const CRIT = {empirical_crash_case: "Values span the fill crashes [min, max]. 'Critical state at t' is the time from the scenario start to the recorded pre-crash moment.",
+    empirical_counterfactual: "Critical state: a real moment from which both road users, continuing without reacting, collide as in the crash type. The scenario starts 3 s earlier.",
+    staged_test_track_counterfactual: "Critical state: a moment of a staged run from which both, continuing without reacting, collide head-on. The scenario starts 3 s earlier.",
+    empirical: "Critical state: observed in normal driving; the start is back-calculated with a process parameter, so 'critical state at t' varies.",
+    model_inferred: "Critical state: drawn from the EVT model in a sparsely observed region; the start is back-calculated.",
+    extrapolated: "Critical state: drawn from the EVT model beyond the observed minimum; the start is back-calculated."};
+  if (st) {
+    const t = v.tiers[v._t || 0] || v.tiers[0];
+    body = `<div class="tsel">${v.tiers.map((x, i) => `<button data-t="${i}" class="${i === (v._t || 0) ? "on" : ""}">${esc(x.id.replace(/_/g, " "))}</button>`).join("")}</div>
+      <p style="margin:10px 0 0"><span class="pill" style="background:${SRC[t.source] || "#555"}">${esc(t.source)}</span><span class="pill" style="background:#555">${esc(t.evidence)}</span>${t.n ? `<span class="note"> ${Number(t.n).toLocaleString("en-GB")} samples</span>` : ""}</p>
+      ${t.holdout ? `<p class="note" style="margin:6px 0 0">Hold-out: ${t.holdout.cases} held-out crashes, ${pct(t.holdout.inside)} inside all ranges (${t.holdout.fill} fill cases).</p>` : ""}
+      ${v.borrowed ? `<p class="note" style="margin:6px 0 0"><b>Borrowed:</b> one action is unknown; the ranges reuse the closest filled variant.</p>` : ""}
+      <table class="rtab"><tbody>${t.ranges.map(([wh, k, a, b]) => `<tr><td>${esc(wh === "critical" ? "crit." : wh)}</td><td>${esc(RK(k))}</td><td>[${esc(a)}, ${esc(b)}]</td></tr>`).join("")}</tbody></table>
+      <p class="note" style="margin-top:6px">${esc(CRIT[t.evidence] || "")}</p>`;
+  } else {
+    body = `<div class="layer" style="background:var(--g4)"><h4>Why still empty</h4>${esc(v.cause || "")}${v.reason ? `<div class="note" style="margin-top:4px">${esc(v.reason)}</div>` : ""}${v.inference !== "candidate" ? `<div class="note">template: ${esc(v.inference.replace(/_/g, " "))}</div>` : ""}</div>`;
+  }
+  $("#det").innerHTML = `<p class="note" style="margin:0">${esc(v.sid)}</p><h3 style="margin:4px 0 6px">${esc(sname(v.sid))}</h3>
+    <p style="margin:0 0 6px"><b>${esc(beh(v.beh))}</b></p>
+    <p class="note">${Number(v.records).toLocaleString("en-GB")} records · ${pct(v.share)} of variant records · ${st ? `<b style="color:var(--green)">filled</b>` : "not filled"}</p>
+    <div class="layer" style="background:var(--g4)"><h4>Abstract scenario</h4>${env}<div class="note" style="margin-top:4px">${road}</div></div>
+    ${v.enr ? `<div class="layer" style="background:var(--g4)"><h4>Conditions in its records</h4><span class="note">the nominal condition above covers ${pct(v.enr.nom)}</span>${minid(v.enr)}</div>
+    <div class="layer" style="background:var(--g4)"><h4>Label confidence</h4><span class="note">share of records mapped with high confidence</span>${confline(v.enr.conf)}${v.enr.assumptions.length ? `<details style="margin-top:6px;font-size:13.5px"><summary>LLM assumptions in the template (${v.enr.assumptions.length})</summary>${v.enr.assumptions.map(x => `<div>${esc(x)}</div>`).join("")}</details>` : ""}</div>` : ""}${body}`;
+}
+$("#det").addEventListener("click", e => { const b = e.target.closest("button[data-t]"); if (b && sel) { sel._t = +b.dataset.t; detail(sel); } });
+$("#tm").addEventListener("click", e => { const t = e.target.closest(".t"); if (!t) return; sel = $("#tm")._leaves[+t.dataset.k]; sel._t = 0; treemap(); detail(sel); if (innerWidth < 980) $("#det").scrollIntoView({block: "nearest"}); });
+$("#tm").addEventListener("mousemove", e => {
+  const t = e.target.closest(".t"); if (!t) { tip.style.opacity = 0; return; }
+  const v = $("#tm")._leaves[+t.dataset.k];
+  tip.innerHTML = `<b>${esc(sname(v.sid))}</b><br>${esc(beh(v.beh))}<br>${Number(v.records).toLocaleString("en-GB")} records · ${pct(v.share)}<br>${v.status === "filled" ? "filled · " + esc(v.source) + (v.borrowed ? " (borrowed)" : "") + (v.tiers.some(t => t.source === "PREPER") ? " + PREPER tier" : "") : esc(v.cause)}`;
+  tip.style.opacity = 1; tip.style.left = Math.min(e.clientX + 14, innerWidth - 310) + "px"; tip.style.top = (e.clientY + 14) + "px";
+});
+$("#tm").addEventListener("mouseleave", () => tip.style.opacity = 0);
+$("#mSrc").addEventListener("click", () => { mode = "src"; $("#mSrc").classList.add("on"); $("#mWhy").classList.remove("on"); legend(); treemap(); });
+$("#mWhy").addEventListener("click", () => { mode = "why"; $("#mWhy").classList.add("on"); $("#mSrc").classList.remove("on"); legend(); treemap(); });
+$("#q").addEventListener("input", e => { q = e.target.value.trim().toLowerCase(); treemap(); });
+const tmro = new ResizeObserver(treemap); tmro.observe($("#tm"));
+legend(); detail(null);
+
+/* ---------- sources & coverage from data ---------- */
+function sources() {
+  const agg = {};
+  V.filter(v => v.status === "filled").forEach(v => { (agg[v.source] ||= [0, 0]); agg[v.source][0]++; agg[v.source][1] += v.share; });
+  const what = {"inD": "German junctions, drone", "CISS": "US crash investigations, EDR", "100-Car": "US naturalistic crashes", "uniD": "campus road, drone", "highD": "German motorways, drone", "KITScenes-LongTail": "long-tail clips, cameras"};
+  const rows = Object.entries(agg).sort((a, b) => b[1][1] - a[1][1]), mx = rows[0][1][1];
+  const pv = V.filter(v => (v.tiers || []).some(t => t.source === "PREPER")), ps = pv.reduce((a, v) => a + v.share, 0);
+  $("#src").innerHTML = rows.map(([k, [n, s]], i) => `<div class="srow"><div class="nm">${esc(k)}<small>${esc(what[k] || "")} · ${n} variants</small></div><div class="tr"><i style="width:${s / mx * 100}%;background:${SRC[k]};animation-delay:${i * .08}s"></i></div><b>${fmt(100 * s, 1)}%</b></div>`).join("") +
+    (pv.length ? `<div class="srow extra"><div class="nm">PREPER<small>staged test-track runs, GPS/IMU truth · extra tier on ${pv.length} variants</small></div><div class="tr"><i style="width:${ps / mx * 100}%;--c:${SRC.PREPER};animation-delay:${rows.length * .08}s"></i></div><b>${fmt(100 * ps, 1)}%<small style="display:block;font:12px var(--body)">+0% new</small></b></div>` : "");
+  $("#srcnote").textContent = pv.length ? `PREPER (hatched bar) adds a second, independent tier to ${pv.length} head-on variants holding ${fmt(100 * ps, 1)}% of records. CISS already fills them, so PREPER adds evidence but no new coverage (+0%). Shares are of the ${V.reduce((a, v) => a + v.records, 0).toLocaleString("en-GB")} variant records; counts are the cases behind the main tier of each variant.` : "";
+  const bv = V.filter(v => v.borrowed), bs = bv.reduce((a, v) => a + v.share, 0);
+  $("#borrownote").textContent = `Of the filled share, ${fmt(100 * bs, 1)}% are ${bv.length} borrowed variants: one action is unknown and they reuse the cases of the closest filled variant.`;
+  const fill = V.filter(v => v.status === "filled").reduce((a, v) => a + v.share, 0);
+  const by = c => V.filter(v => v.status !== "filled" && c.includes(v.cause)).reduce((a, v) => a + v.share, 0);
+  const C = Object.keys(CAUSE);
+  const parts = [["Filled", fill, css("--green")], ["Not filled: no trajectory or speed data", by([C[0], C[1]]), css("--g1")],
+    ["Not filled: no matching motion model", by([C[2], C[3]]), css("--g2")], ["Not filled: data from motorways only", by([C[4]]), css("--g3")]];
+  $("#stack").innerHTML = parts.map(([k, s, c], i) => `<i title="${esc(k)}" style="width:${100 * s}%;background:${c};animation-delay:${i * .15}s"></i>`).join("");
+  $("#cl").innerHTML = parts.map(([k, s, c]) => `<div><i style="background:${c}"></i><b>${fmt(100 * s, 1)}%</b><span>${esc(k)}</span></div>`).join("");
+}
+
+/* ---------- Objective 2 attributes, conditions, hold-out ---------- */
+function attrs(meta) {
+  const sm = meta.summary.dist, f = (k, v) => fmt(100 * (sm[k][v] || 0), 1) + "%";
+  const filled = V.filter(v => v.status === "filled"), fs = filled.reduce((a, v) => a + v.share, 0);
+  const tpl = V.filter(v => v.inference === "candidate").length;
+  const rows = [
+    ["Actor roles", "y", "All 349", "Road-user type and recorded action for each participant, from the crash records.", `Participant label high confidence for ${f("confidence_participants", "high")} of records.`],
+    ["Motion relations", "y", `${tpl} of 349`, "Conflict type from the records; start elements and routes proposed by the LLM and validated by script; first contact verified for 4,328 concrete scenarios.", "Template status per variant; LLM assumptions listed; collision-type check."],
+    ["Road geometry", "p", "Partial", `Junction type for all, with its roundabout share (${f("junction", "roundabout")} of records); layout and routes for ${tpl}; turn radius, turn angle and distances for filled junction variants. Alignment and lanes unknown.`, "Road label high confidence for 100% of records; unknown fields stay \"unknown\"."],
+    ["Speed ranges", "p", `${filled.length} variants, ${fmt(100 * fs, 1)}%`, "From EVT models, counterfactual encounters or recorded crash speeds; the others stay empty.", "Evidence label and sample size per tier; hold-out test for CISS variants."],
+    ["Lighting and weather", "y", "All 349, categorical", `Nominal condition plus the full distribution: night ${f("light", "night")}, rain ${f("weather", "rain")}, wet or icy ${fmt(100 * ((sm.surface.wet || 0) + (sm.surface.icy_or_snow || 0)), 1)}% of records. Illuminance and friction not set (no measurements).`, `Environment label high confidence for ${f("confidence_environment", "high")}; nominal condition matches ${pct(meta.summary.nominal_share)} of records.`],
+    ["Infrastructure", "n", "Junction type only", "Traffic control, speed limit, crossings and lanes exist in the unified crash format, but the raw police data were not available, so they stay unknown.", "Listed as unavailable with the reason."],
+    ["Confidence information", "y", "All 349", "Per attribute (label confidence), per template (status, LLM assumptions) and per range (evidence label, samples, hold-out).", "—"]];
+  $("#attr").innerHTML = `<thead><tr><th>Attribute</th><th>Status</th><th>How it is estimated</th><th>Confidence information</th></tr></thead><tbody>` +
+    rows.map(([a, c, st, how, cf]) => `<tr><td>${a}</td><td><span class="st ${c}">${st}</span></td><td>${how}</td><td>${cf}</td></tr>`).join("") + `</tbody>`;
+  $("#distlead").textContent = `Record-weighted over the 349 variants. Only ${pct(meta.summary.nominal_share)} of records match their variant's nominal condition; the rest are kept in the enrichment table.`;
+  const D = [["light", "light"], ["weather", "weather"], ["surface", "road surface"], ["area", "area"], ["junction", "junction"], ["traffic_side", "traffic side"]];
+  $("#dist").innerHTML = D.map(([k, lab]) => `<div class="drow"><span class="nm">${lab}</span>${dbar(sm[k])}</div>`).join("");
+}
+function holdouts() {
+  const H = [];
+  V.filter(v => !v.borrowed).forEach(v => v.tiers.forEach(t => { if (t.holdout) H.push([v, t.holdout]); }));
+  H.sort((a, b) => b[1].inside - a[1].inside);
+  $("#hobig").textContent = H.length;
+  $("#hotab").innerHTML = `<thead><tr><th>Variant</th><th>Fill cases</th><th>Held out</th><th>Inside all ranges</th></tr></thead><tbody>` +
+    H.map(([v, h]) => `<tr><td>${esc(conf(v.sid.split("|")[1]))} · ${v.sid.endsWith("|jct") ? "junction" : "non-junction"}<div class="note" style="font-weight:400">${esc(beh(v.beh))}</div></td><td class="num">${h.fill}</td><td class="num">${h.cases}</td><td class="num"><b>${fmt(100 * h.inside, 1)}%</b> (${Math.round(h.inside * h.cases)} / ${h.cases})</td></tr>`).join("") + `</tbody>`;
+}
+
+/* ---------- EVT sketch ---------- */
+function evt() {
+  const svg = $("#evt"), w = svg.clientWidth, h = 300, m = {l: 40, r: 14, t: 16, b: 40};
+  const x = t => m.l + (w - m.l - m.r) * t / 6, y = p => h - m.b - (h - m.t - m.b) * p;
+  const f = t => Math.exp(-((t - 3.6) ** 2) / 1.3) * 0.92 + 0.08 * Math.exp(-(t - 0.3) * 0.9) * (t > 0.25 ? 1 : 0);
+  let d = `M${x(0.25)},${y(0)}`;
+  for (let t = 0.25; t <= 6; t += 0.05) d += `L${x(t)},${y(f(t))}`;
+  d += `L${x(6)},${y(0)}Z`;
+  const band = (a, b, c, o) => `<rect x="${x(a)}" y="${m.t}" width="${x(b) - x(a)}" height="${h - m.t - m.b}" fill="${c}" opacity="${o}"/>`;
+  svg.setAttribute("viewBox", `0 0 ${w} ${h}`);
+  svg.innerHTML = band(0.25, 2.76, "var(--green)", .14) + band(0.25, 1, "var(--mark)", .2) + band(0.25, 0.5, "var(--red)", .28) +
+    `<path d="${d}" fill="var(--asph)" opacity=".85"/>` +
+    `<line x1="${x(0.38)}" x2="${x(0.38)}" y1="${m.t}" y2="${h - m.b}" stroke="var(--ink)" stroke-dasharray="4 4"/>` +
+    [0.5, 1, 2.76].map(t => `<text x="${x(t) + 4}" y="${m.t + 14}" font-size="12.5" fill="var(--ink)">${t} s</text>`).join("") +
+    `<text x="${x(0.38) + 4}" y="${h - m.b - 8}" font-size="12" fill="var(--mute)">smallest observed 0.38 s</text>` +
+    `<text x="${x(3.6)}" y="${y(0.5)}" font-size="13" fill="#fff" text-anchor="middle">normal driving</text>` +
+    `<line x1="${m.l}" x2="${w - m.r}" y1="${h - m.b}" y2="${h - m.b}" stroke="var(--mute)"/>` +
+    [0, 1, 2, 3, 4, 5, 6].map(t => `<text x="${x(t)}" y="${h - m.b + 18}" font-size="12" fill="var(--mute)" text-anchor="middle">${t}</text>`).join("") +
+    `<text x="${(w + m.l) / 2}" y="${h - 6}" font-size="13" fill="var(--mute)" text-anchor="middle">TTC (s) · schematic shape, tier bounds to scale</text>`;
+}
+const evtro = new ResizeObserver(evt); evtro.observe($("#evt"));
+
+/* ---------- replay ---------- */
+let S = [], si = 0, rt = 0, rplay = true, rlast = 0;
+function slist() {
+  const groups = d3.group(S.map((s, i) => ({...s, i})), s => s.group);
+  $("#slist").innerHTML = [...groups].map(([g, ss]) => `<div><h4>${esc(g)}</h4><div class="chips">${ss.map(s => `<button data-i="${s.i}" class="${s.i === si ? "on" : ""}">${esc(s.label)} #${esc(s.id)}</button>`).join("")}</div></div>`).join("");
+}
+function rsel(i) { si = i; rt = 0; rplay = true; $("#rplay").textContent = "Pause"; slist(); rfacts(); }
+function rfacts() {
+  const s = S[si];
+  $("#rfacts").innerHTML = Object.entries(s.facts).map(([k, v]) => `<div>${esc(k)}<b>${esc(v)}</b></div>`).join("");
+}
+function rdraw() {
+  const s = S[si]; if (!s) return;
+  const cv = $("#rv"), [g, w, h] = fit(cv), F = s.frames, dur = (F.length - 1) * s.dt;
+  const t = Math.min(rt, dur), k = Math.min(F.length - 1, Math.floor(t / s.dt)), u = t / s.dt - k, k2 = Math.min(F.length - 1, k + 1);
+  const P = F[k].map((x, j) => x + (F[k2][j] - x) * u);
+  // follow camera: frame both road users now, at least 24 m across, so it zooms in as they close
+  const cx = (P[0] + P[3]) / 2, cy = (P[1] + P[4]) / 2;
+  const half = Math.max(12, Math.abs(P[0] - P[3]) / 2 + 7, (Math.abs(P[1] - P[4]) / 2 + 7) * w / h);
+  let x0 = cx - half, x1 = cx + half, y0 = cy - half * h / w, y1 = cy + half * h / w;
+  const sc = Math.min(w / (x1 - x0), h / (y1 - y0)), ox = (w - (x1 - x0) * sc) / 2, oy = (h - (y1 - y0) * sc) / 2;
+  const X = x => ox + (x - x0) * sc, Y = y => h - (oy + (y - y0) * sc);
+  g.fillStyle = css("--hero"); g.fillRect(0, 0, w, h);
+  // grid every 10 m
+  g.strokeStyle = "#3A3F44"; g.lineWidth = 1;
+  for (let gx = Math.ceil(x0 / 10) * 10; gx < x1; gx += 10) { g.beginPath(); g.moveTo(X(gx), 0); g.lineTo(X(gx), h); g.stroke(); }
+  for (let gy = Math.ceil(y0 / 10) * 10; gy < y1; gy += 10) { g.beginPath(); g.moveTo(0, Y(gy)); g.lineTo(w, Y(gy)); g.stroke(); }
+  // paths
+  const TC = {car: "--car", van: "--car", bus: "--car", truck: "--truck", bicycle: "--bicycle", pedestrian: "--person"};
+  const ca = css(TC[s.a[0]] || "--car"), cb = s.b[0] === s.a[0] ? css("--car2") : css(TC[s.b[0]] || "--car");
+  [[0, 1, ca], [3, 4, cb]].forEach(([a, b, c]) => { g.strokeStyle = c + "66"; g.lineWidth = 2; g.setLineDash([6, 6]); g.beginPath(); F.forEach((f, i) => i ? g.lineTo(X(f[a]), Y(f[b])) : g.moveTo(X(f[a]), Y(f[b]))); g.stroke(); g.setLineDash([]); });
+  const veh = (x, y, hd, dims, c, lab) => {
+    const [type, L, W] = dims; g.save(); g.translate(X(x), Y(y)); g.rotate(-hd);
+    const l = Math.max(L * sc, 8), ww = Math.max(W * sc, type === "bicycle" || type === "pedestrian" ? 5 : 7);
+    g.fillStyle = c; rrect(g, -l / 2, -ww / 2, l, ww, Math.min(4, ww / 3)); g.fill();
+    g.fillStyle = "#ffffffcc"; g.fillRect(l / 2 - Math.max(2, l * 0.12), -ww / 2 + 1, Math.max(2, l * 0.12), ww - 2);
+    g.restore(); g.fillStyle = "#fff"; g.font = "600 12.5px 'Public Sans'"; g.fillText(lab, X(x) + 6, Y(y) - 10);
+  };
+  veh(P[0], P[1], P[2], s.a, ca, "A · " + s.a[0]); veh(P[3], P[4], P[5], s.b, cb, "B · " + s.b[0]);
+  const tabs = s.t0 + t;
+  if (tabs >= s.tcontact - 0.001 || t >= dur - 1e-6) { g.strokeStyle = css("--red"); g.lineWidth = 3; g.beginPath(); g.arc((X(P[0]) + X(P[3])) / 2, (Y(P[1]) + Y(P[4])) / 2, 22, 0, 7); g.stroke();
+    g.fillStyle = "#fff"; g.font = "700 14px 'Public Sans'"; g.fillText("first contact: " + s.contact.replace(/_/g, " "), 14, 26); }
+  else if (Math.abs(tabs - s.tc) < 0.35 && s.tc < s.tcontact - 0.1) { g.fillStyle = css("--mark"); g.font = "700 14px 'Public Sans'"; g.fillText("critical state", 14, 26); }
+  g.fillStyle = "#6e7781"; g.font = "12px 'Public Sans'"; g.fillText("10 m grid · camera follows", w - 150, h - 10);
+  $("#rclock").textContent = `t = ${fmt(tabs, 1)} s · contact at ${fmt(s.tcontact, 1)} s`;
+  $("#scrub").value = Math.round(1000 * t / dur);
+}
+function rtick(ts) {
+  const dt = Math.min(0.05, (ts - rlast) / 1000 || 0); rlast = ts;
+  const s = S[si];
+  if (s && rplay) {
+    const dur = (s.frames.length - 1) * s.dt; rt += dt * +$("#rspeed").value;
+    if (rt > dur + 1.2) rt = 0;
+    rdraw();
+  }
+  requestAnimationFrame(rtick);
+}
+$("#slist").addEventListener("click", e => { const b = e.target.closest("button[data-i]"); if (b) rsel(+b.dataset.i); });
+$("#rplay").addEventListener("click", () => { rplay = !rplay; $("#rplay").textContent = rplay ? "Pause" : "Play"; });
+$("#scrub").addEventListener("input", e => { const s = S[si]; rplay = false; $("#rplay").textContent = "Play"; rt = (s.frames.length - 1) * s.dt * e.target.value / 1000; rdraw(); });
+const rro = new ResizeObserver(rdraw); rro.observe($("#rv"));
+
+/* ---------- load ---------- */
+Promise.all([fetch("data/variants.json").then(r => r.json()), fetch("data/scenes.json").then(r => r.json())]).then(([vd, sd]) => {
+  V = vd.variants; S = sd;
+  treemap(); sources(); attrs(vd); holdouts(); exdraw();
+  sel = V.find(v => v.sid === "motor+motor|rear_end|nojct" && v.i === 0); if (sel) { sel._t = 0; treemap(); detail(sel); }
+  si = S.findIndex(s => s.group.startsWith("Straight crossing")); if (si < 0) si = 0;
+  slist(); rfacts(); if (reduce) rplay = false; requestAnimationFrame(rtick);
+}).catch(err => { $("#tm").innerHTML = `<div class="note" style="padding:20px">Could not load the data files (${esc(err.message)}).</div>`; });
+}
+</script>
+</body>
+</html>
