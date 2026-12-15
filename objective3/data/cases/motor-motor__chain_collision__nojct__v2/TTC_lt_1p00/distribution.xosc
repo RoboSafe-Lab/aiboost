@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<OpenSCENARIO>
+  <FileHeader revMajor="1" revMinor="1" date="2026-12-15T21:49:12" description="Planned instances of motor+motor__chain_collision__nojct__v2 / TTC_lt_1p00" author="CrashScenarioReconstruction export_site_data"/>
+  <ParameterValueDistribution>
+    <ScenarioFile filepath="template.xosc"/>
+    <Deterministic><DeterministicMultiParameterDistribution><ValueSetDistribution>
+      <ParameterValueSet>
+        <ParameterAssignment parameterRef="Instance" value="01"/>
+        <ParameterAssignment parameterRef="A_length_m" value="4.55"/>
+        <ParameterAssignment parameterRef="A_v0_mps" value="18.22128863219786"/>
+        <ParameterAssignment parameterRef="A_path00_x_m" value="-144.52859978351717"/>
+        <ParameterAssignment parameterRef="A_path01_x_m" value="205.7703090575829"/>
+        <ParameterAssignment parameterRef="A_seg00_v_mps" value="18.22128863219786"/>
+        <ParameterAssignment parameterRef="A_seg00_dur_s" value="7.673913882052972"/>
+        <ParameterAssignment parameterRef="B_length_m" value="4.85"/>
+        <ParameterAssignment parameterRef="B_v0_mps" value="10.097084986064585"/>
+        <ParameterAssignment parameterRef="B_path00_x_m" value="-77.48416064282966"/>
+        <ParameterAssignment parameterRef="B_path01_x_m" value="205.77030905758286"/>
+        <ParameterAssignment parameterRef="B_seg00_v_mps" value="10.097084986064585"/>
+        <ParameterAssignment parameterRef="B_seg00_dur_s" value="7.673913882052972"/>
+        <ParameterAssignment parameterRef="Scn_contact1_t_s" value="7.6739139556883575"/>
+        <ParameterAssignment parameterRef="Scn_t_end_s" value="10.673913955688358"/>
+      </ParameterValueSet>
+      <ParameterValueSet>
+        <ParameterAssignment parameterRef="Instance" value="02"/>
+        <ParameterAssignment parameterRef="A_length_m" value="4.85"/>
+        <ParameterAssignment parameterRef="A_v0_mps" value="34.94005655824206"/>
+        <ParameterAssignment parameterRef="A_path00_x_m" value="-224.20553307757385"/>
+        <ParameterAssignment parameterRef="A_path01_x_m" value="339.5204524659365"/>
+        <ParameterAssignment parameterRef="A_seg00_v_mps" value="34.94005655824206"/>
+        <ParameterAssignment parameterRef="A_seg00_dur_s" value="6.291075479834117"/>
+        <ParameterAssignment parameterRef="B_length_m" value="3.94"/>
+        <ParameterAssignment parameterRef="B_v0_mps" value="31.050056558242066"/>
+        <ParameterAssignment parameterRef="B_path00_x_m" value="-195.33824946101916"/>
+        <ParameterAssignment parameterRef="B_path01_x_m" value="339.5204524659365"/>
+        <ParameterAssignment parameterRef="B_seg00_v_mps" value="31.050056558242066"/>
+        <ParameterAssignment parameterRef="B_seg00_dur_s" value="6.291075479834117"/>
+        <ParameterAssignment parameterRef="Scn_contact1_t_s" value="6.291075515746979"/>
+        <ParameterAssignment parameterRef="Scn_t_end_s" value="9.291075515746979"/>
+      </ParameterValueSet>
+      <ParameterValueSet>
+        <ParameterAssignment parameterRef="Instance" value="03"/>
+        <ParameterAssignment parameterRef="A_length_m" value="4.24"/>
+        <ParameterAssignment parameterRef="A_v0_mps" value="33.21"/>
+        <ParameterAssignment parameterRef="A_path00_x_m" value="-502.545"/>
+        <ParameterAssignment parameterRef="A_path01_x_m" value="325.68"/>
+        <ParameterAssignment parameterRef="A_seg00_v_mps" value="33.21"/>
+        <ParameterAssignment parameterRef="A_seg00_dur_s" value="15.0"/>
+        <ParameterAssignment parameterRef="B_length_m" value="4.55"/>
+        <ParameterAssignment parameterRef="B_v0_mps" value="25.84"/>
+        <ParameterAssignment parameterRef="B_path00_x_m" value="-387.6"/>
+        <ParameterAssignment parameterRef="B_path01_x_m" value="325.67999999999995"/>
+        <ParameterAssignment parameterRef="B_seg00_v_mps" value="25.84"/>
+        <ParameterAssignment parameterRef="B_seg00_dur_s" value="15.0"/>
+        <ParameterAssignment parameterRef="Scn_contact1_t_s" value="15.00000007629367"/>
+        <ParameterAssignment parameterRef="Scn_t_end_s" value="18.00000007629367"/>
+      </ParameterValueSet>
+      <ParameterValueSet>
+        <ParameterAssignment parameterRef="Instance" value="04"/>
+        <ParameterAssignment parameterRef="A_length_m" value="5.05"/>
+        <ParameterAssignment parameterRef="A_v0_mps" value="27.59"/>
+        <ParameterAssignment parameterRef="A_path00_x_m" value="-319.9237799722041"/>
+        <ParameterAssignment parameterRef="A_path01_x_m" value="280.72"/>
+        <ParameterAssignment parameterRef="A_seg00_v_mps" value="27.59"/>
+        <ParameterAssignment parameterRef="A_seg00_dur_s" value="11.41260529076492"/>
+        <ParameterAssignment parameterRef="B_length_m" value="5.05"/>
+        <ParameterAssignment parameterRef="B_v0_mps" value="24.45"/>
+        <ParameterAssignment parameterRef="B_path00_x_m" value="-279.0381993592023"/>
+        <ParameterAssignment parameterRef="B_path01_x_m" value="280.72"/>
+        <ParameterAssignment parameterRef="B_seg00_v_mps" value="24.45"/>
+        <ParameterAssignment parameterRef="B_seg00_dur_s" value="11.41260529076492"/>
+        <ParameterAssignment parameterRef="Scn_contact1_t_s" value="11.412605361938278"/>
+        <ParameterAssignment parameterRef="Scn_t_end_s" value="14.412605361938278"/>
+      </ParameterValueSet>
+      <ParameterValueSet>
+        <ParameterAssignment parameterRef="Instance" value="05"/>
+        <ParameterAssignment parameterRef="A_length_m" value="5.36"/>
+        <ParameterAssignment parameterRef="A_v0_mps" value="29.075287550333883"/>
+        <ParameterAssignment parameterRef="A_path00_x_m" value="-185.696895445037"/>
+        <ParameterAssignment parameterRef="A_path01_x_m" value="292.60230040267106"/>
+        <ParameterAssignment parameterRef="A_seg00_v_mps" value="29.075287550333883"/>
+        <ParameterAssignment parameterRef="A_seg00_dur_s" value="6.202411416665977"/>
+        <ParameterAssignment parameterRef="B_length_m" value="5.36"/>
+        <ParameterAssignment parameterRef="B_v0_mps" value="23.465287550333883"/>
+        <ParameterAssignment parameterRef="B_path00_x_m" value="-145.54136739754088"/>
+        <ParameterAssignment parameterRef="B_path01_x_m" value="292.60230040267106"/>
+        <ParameterAssignment parameterRef="B_seg00_v_mps" value="23.465287550333883"/>
+        <ParameterAssignment parameterRef="B_seg00_dur_s" value="6.202411416665977"/>
+        <ParameterAssignment parameterRef="Scn_contact1_t_s" value="6.202411422729403"/>
+        <ParameterAssignment parameterRef="Scn_t_end_s" value="9.202411422729403"/>
+      </ParameterValueSet>
+      <ParameterValueSet>
+        <ParameterAssignment parameterRef="Instance" value="06"/>
+        <ParameterAssignment parameterRef="A_length_m" value="3.94"/>
+        <ParameterAssignment parameterRef="A_v0_mps" value="27.15972396284353"/>
+        <ParameterAssignment parameterRef="A_path00_x_m" value="-411.5908594426529"/>
+        <ParameterAssignment parameterRef="A_path01_x_m" value="277.27779170274823"/>
+        <ParameterAssignment parameterRef="A_seg00_v_mps" value="27.15972396284353"/>
+        <ParameterAssignment parameterRef="A_seg00_dur_s" value="15.0"/>
+        <ParameterAssignment parameterRef="B_length_m" value="4.45"/>
+        <ParameterAssignment parameterRef="B_v0_mps" value="25.49"/>
+        <ParameterAssignment parameterRef="B_path00_x_m" value="-382.34999999999997"/>
+        <ParameterAssignment parameterRef="B_path01_x_m" value="277.2777917027483"/>
+        <ParameterAssignment parameterRef="B_seg00_v_mps" value="25.49"/>
+        <ParameterAssignment parameterRef="B_seg00_dur_s" value="15.0"/>
+        <ParameterAssignment parameterRef="Scn_contact1_t_s" value="15.00000007629367"/>
+        <ParameterAssignment parameterRef="Scn_t_end_s" value="18.00000007629367"/>
+      </ParameterValueSet>
+      <ParameterValueSet>
+        <ParameterAssignment parameterRef="Instance" value="07"/>
+        <ParameterAssignment parameterRef="A_length_m" value="4.75"/>
+        <ParameterAssignment parameterRef="A_v0_mps" value="45.46111420018235"/>
+        <ParameterAssignment parameterRef="A_path00_x_m" value="-284.49016302256854"/>
+        <ParameterAssignment parameterRef="A_path01_x_m" value="423.68891360145886"/>
+        <ParameterAssignment parameterRef="A_seg00_v_mps" value="45.46111420018235"/>
+        <ParameterAssignment parameterRef="A_seg00_dur_s" value="6.15900353408948"/>
+        <ParameterAssignment parameterRef="B_length_m" value="4.24"/>
+        <ParameterAssignment parameterRef="B_v0_mps" value="33.26734757111408"/>
+        <ParameterAssignment parameterRef="B_path00_x_m" value="-204.8937112602747"/>
+        <ParameterAssignment parameterRef="B_path01_x_m" value="423.6889136014588"/>
+        <ParameterAssignment parameterRef="B_seg00_v_mps" value="33.26734757111408"/>
+        <ParameterAssignment parameterRef="B_seg00_dur_s" value="6.15900353408948"/>
+        <ParameterAssignment parameterRef="Scn_contact1_t_s" value="6.159003601074133"/>
+        <ParameterAssignment parameterRef="Scn_t_end_s" value="9.159003601074133"/>
+      </ParameterValueSet>
+      <ParameterValueSet>
+        <ParameterAssignment parameterRef="Instance" value="08"/>
+        <ParameterAssignment parameterRef="A_length_m" value="4.65"/>
+        <ParameterAssignment parameterRef="A_v0_mps" value="27.441282722493632"/>
+        <ParameterAssignment parameterRef="A_path00_x_m" value="-416.3192408374045"/>
+        <ParameterAssignment parameterRef="A_path01_x_m" value="279.53026177994906"/>
+        <ParameterAssignment parameterRef="A_seg00_v_mps" value="27.441282722493632"/>
+        <ParameterAssignment parameterRef="A_seg00_dur_s" value="15.0"/>
+        <ParameterAssignment parameterRef="B_length_m" value="4.75"/>
+        <ParameterAssignment parameterRef="B_v0_mps" value="23.23128272249363"/>
+        <ParameterAssignment parameterRef="B_path00_x_m" value="-348.46924083740447"/>
+        <ParameterAssignment parameterRef="B_path01_x_m" value="279.53026177994906"/>
+        <ParameterAssignment parameterRef="B_seg00_v_mps" value="23.23128272249363"/>
+        <ParameterAssignment parameterRef="B_seg00_dur_s" value="15.0"/>
+        <ParameterAssignment parameterRef="Scn_contact1_t_s" value="15.00000007629367"/>
+        <ParameterAssignment parameterRef="Scn_t_end_s" value="18.00000007629367"/>
+      </ParameterValueSet>
+    </ValueSetDistribution></DeterministicMultiParameterDistribution></Deterministic>
+  </ParameterValueDistribution>
+</OpenSCENARIO>

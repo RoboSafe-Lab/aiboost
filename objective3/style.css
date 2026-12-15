@@ -22,6 +22,7 @@ code,.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
 section.band{border-bottom:1px solid var(--line)}
 nav{position:sticky;top:0;z-index:20;background:var(--asph);border-bottom:2px solid #000;color:#e9ecef;display:flex;gap:4px;align-items:center;padding:0 max(5vw,16px);height:52px;overflow-x:auto;scrollbar-width:none}
 nav b{font:600 17px var(--head);color:#fff;margin-right:auto;white-space:nowrap;padding-right:16px}
+nav>*{flex-shrink:0}
 nav a{text-decoration:none;font:600 16.5px var(--head);color:#e9ecef;padding:14px 10px;white-space:nowrap}
 nav a:hover{color:var(--mark)}
 /* hero */
@@ -59,13 +60,26 @@ label{font-weight:600;font-size:14px;display:block}
 label select{width:100%;display:block;margin-top:6px;font-weight:400}
 .split{grid-template-columns:1.6fr 1fr;gap:clamp(20px,4vw,60px);align-items:center}
 .reverse{grid-template-columns:1fr 1.3fr}
+.even{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:start}
+.even .stage{margin-top:18px}
+#howMany{margin-top:26px}
+#matrix{border-collapse:separate;border-spacing:3px;margin-top:14px;font-size:14px}
+#matrix th{font-weight:400;text-align:left;padding-right:6px}
+#matrix th:first-child{min-width:130px}
+#matrix tr:first-child th{text-align:center;font-weight:700}
+#matrix button{width:50px;padding:7px 0;border:2px solid transparent;font:13px "JetBrains Mono",monospace}
+#matrix [aria-pressed=true]{border-color:var(--ink);font-weight:700}
+#exXml{max-height:430px;overflow:auto;position:relative}
+.chart circle{stroke:white;stroke-width:1.5}
 aside .ptag,#details b{color:var(--markink)}
+.notice{margin:18px 0;padding:12px 16px;border-left:4px solid #e8b422;background:#fff8e1}
+.notice[hidden]{display:none}
 small{color:var(--mute);display:block;font-size:14px}
 .stage small,footer small{color:var(--heromute)}
 .tabs{justify-content:flex-start;margin-bottom:20px}
 .stage{box-shadow:0 10px 28px #0002;background:var(--hero2);color:white}
 #xml{margin-top:16px;min-height:12em;color:#ffd56a}
-#plot{font:14px var(--body);fill:var(--mute)}
+#plot,.chart{font:14px var(--body);fill:var(--mute)}
 #plot circle{cursor:pointer;stroke:white;stroke-width:1.5}
 #plot circle:hover,#plot circle:focus{stroke:var(--ink);stroke-width:3}
 #seek{width:100%;accent-color:var(--mark);margin:0 0 20px;cursor:pointer}
@@ -74,7 +88,7 @@ small{color:var(--mute);display:block;font-size:14px}
 button:disabled{background:var(--panel);color:var(--mute);cursor:default}
 footer{background:var(--hero);color:white;position:relative;padding-bottom:72px!important}
 @media(max-width:850px){
-.hero .wrap,.split{grid-template-columns:1fr}
+.hero .wrap,.split{grid-template-columns:minmax(0,1fr)}
 .steps{display:flex;flex-wrap:wrap;background:none;gap:8px}
 .steps button{font-size:17px;border:1px solid var(--line);padding:6px}
 .steps b{display:inline-block;width:28px;line-height:28px;margin:0 5px 0 0}
@@ -82,3 +96,19 @@ aside,.stage{padding:12px}
 .tbl td,.tbl th{padding:8px 4px;font-size:14px}
 .json{font-size:12px}
 }
+
+input[type=search]{width:100%;display:block;margin-top:6px;font:400 15px var(--body);padding:10px 13px;border:1px solid var(--line);border-radius:3px;background:white}
+details{margin-top:8px}
+summary{font-weight:600;cursor:pointer;padding:8px 0}
+[hidden]{display:none!important}
+.inline,.inline select{display:inline-block;width:auto;margin:0}
+.inline select{margin-left:8px;padding:6px 10px}
+#road,#heroRoad{background:#8f9a8c;border-radius:3px;overflow:hidden}
+#road{touch-action:none;cursor:grab}
+#readout{font:600 14px "JetBrains Mono",monospace;white-space:pre-wrap}
+.cmd{font:13px/1.6 "JetBrains Mono",monospace;background:var(--panel);padding:10px;overflow-x:auto;margin:8px 0 0}
+#xml{max-height:30em;overflow:auto}
+.pass{color:var(--green);font-weight:600}
+.fail{color:var(--red);font-weight:600}
+#filled .split{align-items:start}
+#values .num{white-space:normal}

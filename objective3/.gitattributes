@@ -1,0 +1,2 @@
+# exported files are listed with their hashes, so Git must not change line endings
+data/** -text

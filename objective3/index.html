@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Objective 3 · From logical scenarios to simulation | AI-BOOST</title>
-<meta name="description" content="Explore linked driving parameters, inspect OpenDRIVE and OpenSCENARIO structure and replay illustrative crash scenarios.">
+<meta name="description" content="Explore linked driving parameters, inspect OpenDRIVE and OpenSCENARIO files and replay planned collisions checked in esmini.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Public+Sans:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
 <link rel="stylesheet" href="style.css">
@@ -16,12 +16,12 @@
 <div>
 <h1>From logical scenarios to simulation</h1>
 <div class="tag">AI-BOOST Challenge 4, Component 2, Objective 3</div>
-<p>Which speeds and distances belong together? Follow one pair of cars from a joint distribution to first contact, then inspect how OpenDRIVE describes the road and OpenSCENARIO describes the drive.</p>
-<p class="herofoot"><strong>Design preview.</strong> All examples are synthetic. Simulator results and runnable files are pending.</p>
+<p>Which speeds and distances belong together? Follow one encounter from a joint distribution to first contact, then inspect how OpenDRIVE describes the road and OpenSCENARIO describes the drive.</p>
+<p class="herofoot"><span id="counts">Loading…</span></p>
 </div>
 <div class="stage">
-<div class="between"><b id="heroName">Two vehicles</b><a href="#replay">View replay ↓</a></div>
-<svg id="heroRoad" viewBox="0 0 660 165" role="img" aria-label="Initial positions on a schematic road"></svg>
+<div class="between"><b id="heroName"></b><a href="#replay">View replay ↓</a></div>
+<svg id="heroRoad" viewBox="0 0 660 230" role="img" aria-label="Positions at first contact, seen from above"></svg>
 <pre class="json"><span>OpenDRIVE     .xodr</span>   road &amp; lanes
 <span>OpenSCENARIO  .xosc</span>   actors &amp; actions
 <span>Value set          </span>   <b id="heroValues"></b></pre>
@@ -30,53 +30,84 @@
 <main>
 <section class="band" id="method"><div class="wrap">
 <h2>How a range becomes a drive</h2>
-<p class="lead">A logical scenario describes a family of possible encounters. A concrete scenario fixes the road, initial positions and actions for one encounter.</p>
+<p class="lead">A logical scenario describes a family of possible encounters. A concrete scenario fixes the road, initial positions and actions for one encounter. Five steps lead from one to the other.</p>
 <div id="steps" class="steps"></div>
 <div id="explain" aria-live="polite"></div>
+<p id="howMany" class="lead"></p>
 </div></section>
 <div class="part" id="logical"><div class="wrap"><div class="ptag">Part 1 · Logical scenarios</div>
 <h2>Which combinations occur together?</h2>
-<p>Pick a crash type and a behaviour. Each dot represents one complete example. Choose a dot to carry its values through the rest of the page.</p></div></div>
+<p>Pick a crash type and a behaviour. The shading counts the samples drawn. Each dot is one of them, turned into a runnable scenario. Choose a dot to follow it through the rest of the page.</p></div></div>
 <section class="band"><div class="wrap">
 <div class="controls">
+<label>Search<input id="search" type="search" placeholder="e.g. turning, bicycle"></label>
 <label>Functional scenario<select id="family"></select></label>
 <label>Logical scenario<select id="variant"></select></label>
 <label>Parameter group<select id="group"></select></label>
+<label>Values shown<select id="scope"></select></label>
 </div>
-<p id="description"></p>
+<p id="description" aria-live="polite"></p>
+<p id="replayNotice" class="notice" hidden></p>
+<div id="filled">
 <div class="split">
 <div>
 <div class="controls"><label>Horizontal axis<select id="x"></select></label><label>Vertical axis<select id="y"></select></label></div>
-<svg id="plot" viewBox="0 0 610 370" aria-label="Joint distribution with marginal counts"></svg>
-<small>Blue bars count examples in each interval. Overlapping points share the same position. Use the row selector to inspect each one.</small>
+<svg id="plot" viewBox="0 0 610 400" role="img" aria-label="Joint distribution with marginal counts"></svg>
+<small id="plotNote"></small>
 </div>
 <aside>
 <div class="ptag" id="count"></div>
 <label>Selected example<select id="row"></select></label>
-<table class="tbl"><thead><tr><th>Parameter</th><th>Value</th><th>Example range</th></tr></thead><tbody id="values"></tbody></table>
+<table class="tbl"><thead><tr><th>Parameter</th><th>Value</th><th>Sample range</th></tr></thead><tbody id="values"></tbody></table>
 <p id="relation"></p>
 <a href="#replay">Replay this example ↓</a>
 </aside></div>
+<h3>How these samples were drawn</h3>
+<div class="scroll"><table class="tbl"><tbody id="sampling"></tbody></table></div>
+<small id="samplingNote"></small>
+<details><summary>All parameters of the logical scenario</summary><div class="scroll"><table class="tbl"><thead><tr><th>Parameter</th><th>Valid samples</th><th>Minimum</th><th>Mean</th><th>Maximum</th><th>Template range</th><th>How it is obtained</th></tr></thead><tbody id="all"></tbody></table></div></details>
+</div>
 </div></section>
-<section id="files" class="band alt"><div class="wrap">
-<h2>How the files fit together</h2>
+<section id="example" class="band alt"><div class="wrap">
+<h2>How a joint distribution enters OpenSCENARIO</h2>
+<p class="lead">OpenSCENARIO 1.1 can describe a random distribution for one parameter at a time, but not how parameters depend on each other. The joint distribution is therefore written as complete value sets. This example shows two cars crossing at a junction, based on <span id="exCases"></span> crash cases from CISS.</p>
+<div class="split even"><div>
+<h3>1 · The joint distribution</h3>
+<p>Each number says how strongly two values rise together (blue) or against each other (red). Choose one.</p>
+<div class="scroll"><table id="matrix"></table></div>
+<svg id="exPlot" class="chart" viewBox="0 0 610 400" role="img" aria-label="Joint distribution of the two chosen values"></svg>
+<small id="exNote"></small>
+</div><div>
+<h3>2 · The value sets in distribution.xosc</h3>
+<p>Every sample becomes one set, so its values stay together. The chosen two are highlighted. The start positions are calculated from the speeds and the time.</p>
+<div id="exTabs" class="tabs"></div>
+<div class="stage"><pre id="exXml" class="json"></pre></div>
+<p>All <span id="exSets"></span> sets together carry the joint distribution. A simulator runs them one by one with the same template.</p>
+<a class="download" href="data/example/example.zip" download="joint_distribution_example.zip">Road, template and all <span id="exSets2"></span> value sets (ZIP) ↓</a>
+<a class="download" href="data/example/joint.json" download="joint_distribution_example.json">Joint distribution (JSON) ↓</a>
+</div></div>
+</div></section>
+<div id="instance">
+<section id="files" class="band"><div class="wrap">
+<h2>How the files fit together in one scenario</h2>
 <p class="lead">The distribution references the scenario template. The template references the road. Keeping those relative paths intact lets a simulator resolve all three files.</p>
 <div class="split reverse"><div>
 <div id="tabs" class="tabs"></div>
 <p id="fileText"></p>
 <div id="logicalLinks"></div>
 </div>
-<div class="stage"><div class="between"><b id="filename"></b><small>Illustrative XML fragment</small></div><pre id="xml" class="json"></pre></div>
+<div class="stage"><div class="between"><b id="filename"></b><small>Excerpt of the downloadable file</small></div><pre id="xml" class="json"></pre></div>
 </div></div></section>
 <div class="part" id="replay"><div class="wrap"><div class="ptag">Part 2 · Concrete scenarios</div>
-<h2>Follow the cars to first contact</h2>
-<p>Scrub through the selected example. The overhead view follows both cars on a straight road. Time starts at the initial state.</p></div></div>
+<h2>Follow the road users to first contact</h2>
+<p>Each collision is planned, not recorded. Speeds, body sizes and timing come from one sample, or from one record where there are too few. The start positions follow from them. Only the path shapes are preset.</p></div></div>
 <section class="band"><div class="wrap">
 <div class="between"><h2 id="caseName"></h2><a href="#logical">Change scenario ↑</a></div>
 <div class="split">
 <div class="stage">
-<div class="between"><b id="clock"></b><small>Illustrative motion · fixed scale</small></div>
-<svg id="road" viewBox="0 0 660 225" role="img" aria-label="Top view of the two cars approaching contact"></svg>
+<div class="between"><b id="clock"></b><label class="inline">Motion<select id="source"><option value="reference">Plan</option><option value="esmini">esmini run</option><option value="both">Both</option></select></label></div>
+<svg id="road" viewBox="0 0 660 380" role="img" aria-label="Top view of the road users approaching contact"></svg>
+<div class="between"><span id="readout"></span><span><button id="zoomOut" aria-label="Zoom out">−</button> <button id="zoomIn" aria-label="Zoom in">+</button> <button id="follow">Follow</button> <button id="fit">Fit</button></span></div>
 <input type="range" min="0" max="1000" value="0" id="seek" step="any" aria-label="Replay position">
 <div class="between"><button id="play">Play</button><button id="reset">Start</button><button id="end">Contact</button>
 <select id="rate" aria-label="Playback speed"><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select></div>
@@ -85,18 +116,18 @@
 <div id="details"></div>
 <h3>Export this instance</h3>
 <div id="concreteLinks"></div>
-<small>Keep the road and scenario together. The JSON preview contains all illustrative rows and their positions.</small>
-<a class="download" href="data/preview.json" download>Download preview JSON ↓</a></div>
+<small>Keep the road and scenario together. The ZIP runs on its own:</small>
+<pre class="cmd">esmini --window 60 60 1200 700 --osc scenario.xosc --collision</pre></div>
 </div></div></section>
 <section id="checks" class="band alt"><div class="wrap">
 <h2>Does the simulator reproduce the encounter?</h2>
-<p class="lead">Load the exported pair in an external simulator. Compare its trajectory up to first contact with the reference model, using the same actor pair and time origin.</p>
+<p class="lead">Each ZIP was unpacked into an empty folder and run in esmini. Its motion up to the last contact is compared with the plan.</p>
 <h3 id="checkName"></h3>
-<div class="scroll"><table class="tbl"><thead><tr><th>Check</th><th>Reference</th><th>esmini</th><th>Independent simulator</th></tr></thead><tbody id="results"></tbody></table></div>
-<p>Pending means no run evidence is attached. A browser replay alone cannot establish compatibility.</p>
+<div class="scroll"><table class="tbl"><thead><tr><th>Check</th><th>Reference</th><th>esmini</th><th>SUMO (road only)</th></tr></thead><tbody id="results"></tbody></table></div>
 </div></section>
+</div>
 </main>
 <footer class="band"><div class="wrap"><h3>AI-BOOST · Challenge 4 · Component 2</h3><p><a href="../">Objective 1 · Camera observations</a> &nbsp; / &nbsp; <a href="../objective2/">Objective 2 · Logical scenarios</a></p>
-<small>Design preview using hand-authored examples. No recorded trajectories or measured validation results are included.</small></div></footer>
+<small>Planned collisions based on sampled or recorded speeds. They are not reconstructions, and no recorded trajectories are included. Parameters derive from highD, inD, uniD, CISS, 100-Car, KITScenes-LongTail and PREPER.</small></div></footer>
 </body></html>
 

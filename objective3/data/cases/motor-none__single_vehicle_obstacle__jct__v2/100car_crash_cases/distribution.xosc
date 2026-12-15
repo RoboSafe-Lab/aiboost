@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<OpenSCENARIO>
+  <FileHeader revMajor="1" revMinor="1" date="2026-12-15T21:49:12" description="Planned instances of motor+none__single_vehicle_obstacle__jct__v2 / 100car_crash_cases" author="CrashScenarioReconstruction export_site_data"/>
+  <ParameterValueDistribution>
+    <ScenarioFile filepath="template.xosc"/>
+    <Deterministic><DeterministicMultiParameterDistribution><ValueSetDistribution>
+      <ParameterValueSet>
+        <ParameterAssignment parameterRef="Instance" value="01"/>
+        <ParameterAssignment parameterRef="A_v0_mps" value="10.5556"/>
+        <ParameterAssignment parameterRef="A_path00_x_m" value="-44.510802106400874"/>
+        <ParameterAssignment parameterRef="A_path50_x_m" value="10.000000000000009"/>
+        <ParameterAssignment parameterRef="A_path50_y_m" value="149.73241101961528"/>
+        <ParameterAssignment parameterRef="A_seg00_v_mps" value="7.0710678118654755"/>
+        <ParameterAssignment parameterRef="A_seg00_dur_s" value="6.0239491271971595"/>
+        <ParameterAssignment parameterRef="Scn_contact1_t_s" value="6.023949127197181"/>
+        <ParameterAssignment parameterRef="Scn_t_end_s" value="9.02394912719718"/>
+      </ParameterValueSet>
+      <ParameterValueSet>
+        <ParameterAssignment parameterRef="Instance" value="02"/>
+        <ParameterAssignment parameterRef="A_v0_mps" value="6.38889"/>
+        <ParameterAssignment parameterRef="A_path00_x_m" value="-21.54362559012818"/>
+        <ParameterAssignment parameterRef="A_path50_x_m" value="10.000000000000007"/>
+        <ParameterAssignment parameterRef="A_path50_y_m" value="116.39873101961531"/>
+        <ParameterAssignment parameterRef="A_seg00_v_mps" value="6.38889"/>
+        <ParameterAssignment parameterRef="A_seg00_dur_s" value="4.715044174194258"/>
+        <ParameterAssignment parameterRef="Scn_contact1_t_s" value="4.715044174194279"/>
+        <ParameterAssignment parameterRef="Scn_t_end_s" value="7.715044174194279"/>
+      </ParameterValueSet>
+    </ValueSetDistribution></DeterministicMultiParameterDistribution></Deterministic>
+  </ParameterValueDistribution>
+</OpenSCENARIO>
