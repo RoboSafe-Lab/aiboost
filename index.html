@@ -151,7 +151,7 @@ footer ul{padding-left:1.1rem;max-width:80ch}
       <tr><th>Processed</th><td class="num">999 of 1,000 scenarios</td><td class="num">160 of 160 sequences</td><td class="num">2,747 of 2,748 obtainable clips</td></tr>
       <tr><th>Cameras</th><td>6 calibrated cameras, 3504 × 2272</td><td>Front camera, plus a right camera at junctions; 2048 × 1536, calibrated</td><td>One unknown dashcam or helmet camera per clip, mostly 1280 × 720</td></tr>
       <tr><th>Frame rate used</th><td class="num">5 Hz, 4 s or 9 s</td><td class="num">33.95 Hz, 3.9–7.6 s</td><td class="num">10 Hz, mostly 3–6 s</td></tr>
-      <tr><th>Camera motion</th><td>Recording car's path from the dataset</td><td>Estimated from the video (visual odometry)</td><td>Estimated from the video, or detected as parked</td></tr>
+      <tr><th>Camera motion</th><td>Recording car's path from the dataset</td><td>Estimated from the video (visual odometry)</td><td>Estimated from the video; set to zero when the recording camera itself is standing still</td></tr>
       <tr><th>Truth for other road users</th><td>None</td><td>GPS/IMU pose of the target car, every frame</td><td>Labels: cyclist box, crash partner, impact time</td></tr>
       <tr><th>Conditions</th><td>Day, dusk, night; rain, heavy rain, snow, fog</td><td>Winter: cloudy, snow, wet roads</td><td>Day and night, many countries, rain</td></tr>
       <tr><th>Used here to show</th><td>Scale: many road users and conditions</td><td>Accuracy: errors against measured truth</td><td>Generality: arbitrary cameras, real crashes</td></tr>
@@ -168,7 +168,7 @@ footer ul{padding-left:1.1rem;max-width:80ch}
     <li><b>Calibrate</b><span>KITScenes and PREPER: published calibration. CycleCrash: lens self-calibrated from the clip (structure from motion), else GeoCalib.</span></li>
     <li><b>Outline and track</b><span>SAM 3 with text prompts: car, van, truck, bus, motorcycle, bicycle, person. Riders merged with their bicycle.</span></li>
     <li><b>Depth</b><span>Metric3D v2 per frame; scale checked against known camera height or typical object heights.</span></li>
-    <li><b>Camera motion</b><span>Dataset path where given; otherwise visual odometry on the static background, or "parked".</span></li>
+    <li><b>Camera motion</b><span>Dataset path where given; otherwise estimated from the static background (visual odometry). If the recording camera itself is standing still, its motion is set to zero.</span></li>
     <li><b>Place in 3D</b><span>Each outline becomes a point on a level bird's-eye map, in metres; views from several cameras are merged.</span></li>
     <li><b>Smooth</b><span>Kalman smoother per road user: position, velocity, heading and their uncertainty.</span></li>
     <li><b>Interactions</b><span>For every pair: gap, closing speed, time to collision, crossing time, relation such as crossing, oncoming or cut-in.</span></li>
@@ -194,7 +194,7 @@ footer ul{padding-left:1.1rem;max-width:80ch}
 
   <div class="aspect">
     <figure><video src="media/KITLongTail_0000714.mp4" poster="media/KITLongTail_0000714.jpg" controls muted playsinline preload="none"></video>
-      <figcaption>0000714: residential junction, 45 road users. Each outline on the left appears as a box at its measured position on the right.</figcaption></figure>
+      <figcaption>0000714: residential junction, 45 road users. Each outline on the left appears as a box at its measured position on the right. All road users the cameras see are shown, including oncoming and parked vehicles; only pairs that come close count as interactions.</figcaption></figure>
     <div>
       <p class="tag">Positions</p>
       <h3>Every road user on a metric map</h3>
@@ -332,7 +332,7 @@ footer ul{padding-left:1.1rem;max-width:80ch}
     <ul class="facts">
       <li>2,747 of 2,748 obtainable clips completed (one would not decode)</li>
       <li>Lens: 627 self-calibrated from the clip, 2,120 from GeoCalib</li>
-      <li>Camera motion: 2,163 estimated, 513 parked; 71 not measurable, flagged and excluded</li>
+      <li>Motion of the recording camera: 2,163 clips estimated from the video, 513 standing still, 71 not measurable (flagged and excluded)</li>
       <li>60 GPU-hours, median 64 s per clip</li>
     </ul>
   </div>
