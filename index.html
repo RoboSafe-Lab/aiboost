@@ -144,7 +144,7 @@ footer ul{padding-left:1.1rem;max-width:80ch}
   <p class="intro">KITScenes gives calibrated cameras and the recording car's path. PREPER gives measured truth for the other car, so errors can be computed. CycleCrash gives neither, only uncalibrated internet video with human labels of who crashed into what and when.</p>
   <div class="tablewrap">
   <table>
-    <caption>Counts are the scenarios or clips this pipeline processed. Licences as stated by each dataset.</caption>
+    <caption>PREPER timestamps are warped by the dataset authors. The tests were driven slower and the times rescaled so the camera car appears at the planned pre-crash speed, so every PREPER speed and time on this page is in warped time. CYCLANDS, a collection of geolocated cycling crash records from 30 cities, regions and countries, was considered but not used. Its police and city records give where and when a crash happened and how severe it was, with no video or motion data, so it cannot provide trajectories or the speeds, gaps and times needed to enrich logical scenarios.</caption>
     <thead><tr><th></th><th>KITScenes-LongTail</th><th>PREPER</th><th>CycleCrash</th></tr></thead>
     <tbody>
       <tr><th>What it is</th><td>Long-tail urban, rural and motorway driving around Karlsruhe</td><td>Staged pre-crash manoeuvres on the AstaZero test track, Sweden</td><td>Cyclist crashes, near misses and safe riding from YouTube</td></tr>
