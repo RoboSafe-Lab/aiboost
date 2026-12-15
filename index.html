@@ -163,7 +163,7 @@ footer ul{padding-left:1.1rem;max-width:80ch}
 
 <section id="pipeline"><div class="wrap">
   <h2>One pipeline from pixels to interactions</h2>
-  <p class="intro">Each stage writes its result to disk, so every number on this page can be traced back to a file. Only the first step differs by dataset: how the camera is calibrated and how its own motion is found.</p>
+  <p class="intro">Only the first step differs by dataset: how the camera is calibrated and how its own motion is found.</p>
   <ol class="pipeline">
     <li><b>Calibrate</b><span>KITScenes and PREPER: published calibration. CycleCrash: lens self-calibrated from the clip (structure from motion), else GeoCalib.</span></li>
     <li><b>Outline and track</b><span>SAM 3 with text prompts: car, van, truck, bus, motorcycle, bicycle, person. Riders merged with their bicycle.</span></li>
