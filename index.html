@@ -256,13 +256,13 @@ footer ul{padding-left:1.1rem;max-width:80ch}
   <div class="ds-head">
     <div>
       <h2>PREPER</h2>
-      <p class="intro">The accuracy test. Two cars drive staged pre-crash manoeuvres on a test track. The dataset gives the target car's GPS/IMU position relative to the camera car in every frame, but not the camera car's own path, which the pipeline estimates from the video. The truth is used for scoring only, never as input.</p>
+      <p class="intro">The accuracy test. Two cars drive staged pre-crash manoeuvres on a test track. The dataset gives the target car's GPS/IMU position relative to the camera car in every frame, but not the camera car's own path, which the pipeline estimates from the video. One global speed-scale factor for that estimate (×1.09) was calibrated on frames where the target stands still and checked on held-out sequences; otherwise the truth is used for scoring only.</p>
     </div>
     <ul class="facts">
       <li>160 sequences, 8 manoeuvres: straight, curve left and right, four junction crossings, turn</li>
       <li>27,011 frames with the target in view scored</li>
       <li>Camera motion estimated from video (the camera car's path is not released)</li>
-      <li>154 interactions: 120 head-on, 32 crossing, 2 rear-end</li>
+      <li>154 interactions: 120 head-on, 30 crossing, 2 sideswipe, 2 rear-end</li>
     </ul>
   </div>
 
@@ -275,8 +275,8 @@ footer ul{padding-left:1.1rem;max-width:80ch}
       <ul class="evidence">
         <li><span class="v">0.9 m</span><span class="k">median position error at 0–20 m</span></li>
         <li><span class="v">1.2 m</span><span class="k">at 20–30 m</span></li>
-        <li><span class="v">1.9 m</span><span class="k">at 30–50 m</span></li>
-        <li><span class="v">3.0 m</span><span class="k">at 50–80 m</span></li>
+        <li><span class="v">1.8 m</span><span class="k">at 30–50 m</span></li>
+        <li><span class="v">2.9 m</span><span class="k">at 50–80 m</span></li>
         <li><span class="v">0.97</span><span class="k">estimated / true distance, median over all frames (middle half 0.92–1.02)</span></li>
       </ul>
       <p>The target is tracked in 91–98% of frames up to 80 m.</p>
@@ -288,7 +288,7 @@ footer ul{padding-left:1.1rem;max-width:80ch}
     <div>
       <p class="tag">Positions, by range</p>
       <h3>Error grows with distance</h3>
-      <p>Errors grow with distance: beyond 80 m the median error is 7.6 m, and distances are mostly underestimated. For crash scenarios the near range matters most, and there the error stays around 1 m.</p>
+      <p>Errors grow with distance: beyond 80 m the median error is 7.5 m, and distances are mostly underestimated. For crash scenarios the near range matters most, and there the error stays around 1 m.</p>
     </div>
   </div>
 
@@ -299,12 +299,12 @@ footer ul{padding-left:1.1rem;max-width:80ch}
       <p class="tag">Velocities</p>
       <h3>Closing speed within 1 m/s at 10–50 m</h3>
       <ul class="evidence">
-        <li><span class="v">+0.9 m/s</span><span class="k">median closing-speed error at 10–20 m</span></li>
-        <li><span class="v">−0.1 m/s</span><span class="k">at 20–30 m</span></li>
-        <li><span class="v">−0.7 m/s</span><span class="k">at 30–50 m</span></li>
+        <li><span class="v">+0.8 m/s</span><span class="k">median closing-speed error at 10–20 m</span></li>
+        <li><span class="v">+0.2 m/s</span><span class="k">at 20–30 m</span></li>
+        <li><span class="v">−0.6 m/s</span><span class="k">at 30–50 m</span></li>
         <li><span class="v">2–5°</span><span class="k">median heading error beyond 10 m</span></li>
       </ul>
-      <p>Below 10 m the target fills the image and errors rise (median +3.6 m/s). Single frames can be far off (90th percentile 4–11 m/s), which is why every speed is reported with its uncertainty.</p>
+      <p>Below 10 m the target fills the image and errors rise (median +1.8 m/s). Single frames can be far off (90th percentile 4–8 m/s), which is why every speed is reported with its uncertainty.</p>
     </div>
   </div>
 
@@ -312,10 +312,10 @@ footer ul{padding-left:1.1rem;max-width:80ch}
     <figure><img class="fig" src="media/fig_min_ttc.png" alt="Scatter plot of pipeline minimum time to collision against true minimum time to collision per sequence; most points lie near the diagonal below 1 s, with a few turn sequences overestimated."></figure>
     <div>
       <p class="tag">Interactions</p>
-      <h3>Time to collision within 0.3 s</h3>
+      <h3>Time to collision within 0.2 s</h3>
       <ul class="evidence">
-        <li><span class="v">0.28 s</span><span class="k">median absolute error of the minimum time to collision, over 128 sequences where both are finite</span></li>
-        <li><span class="v">−0.20 s</span><span class="k">median signed error: slightly early, the safe side</span></li>
+        <li><span class="v">0.20 s</span><span class="k">median absolute error of the minimum time to collision, over 133 sequences where both are finite</span></li>
+        <li><span class="v">−0.10 s</span><span class="k">median signed error: slightly early, the safe side</span></li>
       </ul>
       <p>The outliers above the diagonal are turn sequences where the time to collision is overestimated; they are listed per sequence in the accuracy table.</p>
     </div>
