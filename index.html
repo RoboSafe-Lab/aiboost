@@ -173,7 +173,7 @@ footer ul{padding-left:1.1rem;max-width:80ch}
     <li><b>Interactions</b><span>For every pair: gap, closing speed, time to collision, crossing time, relation such as crossing, oncoming or cut-in.</span></li>
   </ol>
   <p>Outputs per scenario: <code>tracks_smooth.json</code> (every road user, every frame), <code>interactions.json</code>, <code>encounters.csv</code> (one row per close interaction, with conflict type and matched crash-scenario class) and the bird's-eye video shown on this page.</p>
-  <p>In the videos on this page, each vehicle's box heading is read from its appearance by SAM 3D Objects, which rebuilds the vehicle in 3D from its outline, about once per second of video. Tested on 150 PREPER frames against the measured heading, its median error was 2–3.5° at every range up to 80 m, with front and back right in every frame. The interaction figures on this page still use the heading from motion.</p>
+  <p>In the videos on this page, each vehicle's box heading is read from its appearance by SAM 3D Objects, which rebuilds the vehicle in 3D from its outline, about once per second of video. Tested on 150 PREPER frames against the measured heading, its median error was 2–3.5° at every range up to 80 m. Its axis is used as it is; for vehicles that move, front and back are taken from the direction of travel, because from some KIT cameras SAM 3D swaps them. The interaction figures on this page still use the heading from motion.</p>
 </div></section>
 
 <!-- ============ KITScenes ============ -->
