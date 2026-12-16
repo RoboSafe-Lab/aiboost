@@ -185,7 +185,7 @@ footer ul{padding-left:1.1rem;max-width:80ch}
     <ul class="facts">
       <li>999 of 1,000 scenarios completed (one failed in tracking)</li>
       <li>Median 11 road users kept per scenario, up to 72</li>
-      <li>10,923 interactions in 779 scenarios</li>
+      <li>10,918 interactions in 778 scenarios</li>
       <li>686 day, 139 dusk, 158 night; 106 rain, 65 heavy rain, 72 snow, 29 fog</li>
       <li>40 GPU-hours on one RTX 5090, median 163 s per scenario</li>
     </ul>
@@ -226,14 +226,14 @@ footer ul{padding-left:1.1rem;max-width:80ch}
     </div>
     <div>
       <p class="tag">Interactions</p>
-      <h3>10,923 interactions, each with a crash-scenario class</h3>
+      <h3>10,918 interactions, each with a crash-scenario class</h3>
       <p>A pair is recorded when its time to collision drops below 6 s or its gap below 1.5 m. Each is given a conflict type and matched to a pre-crash scenario class.</p>
       <ul class="evidence">
+        <li><span class="v">3,106</span><span class="k">crossing paths (side impact)</span></li>
         <li><span class="v">2,601</span><span class="k">vehicle and pedestrian</span></li>
-        <li><span class="v">2,551</span><span class="k">crossing paths (side impact)</span></li>
-        <li><span class="v">2,535</span><span class="k">sideswipe</span></li>
-        <li><span class="v">1,747</span><span class="k">rear-end</span></li>
-        <li><span class="v">1,489</span><span class="k">head-on</span></li>
+        <li><span class="v">1,949</span><span class="k">sideswipe</span></li>
+        <li><span class="v">1,757</span><span class="k">head-on</span></li>
+        <li><span class="v">1,505</span><span class="k">rear-end</span></li>
         <li><span class="v">1,399</span><span class="k">interactions with a bicycle, in 231 scenarios; 280 with a motorcycle</span></li>
       </ul>
     </div>
@@ -255,13 +255,13 @@ footer ul{padding-left:1.1rem;max-width:80ch}
   <div class="ds-head">
     <div>
       <h2>PREPER</h2>
-      <p class="intro">The accuracy test. Two cars drive staged pre-crash manoeuvres on a test track. The dataset gives the target car's GPS/IMU position relative to the camera car in every frame, but not the camera car's own path, which the pipeline estimates from the video. One global speed-scale factor for that estimate (×1.09) was calibrated on frames where the target stands still and checked on held-out sequences; otherwise the truth is used for scoring only.</p>
+      <p class="intro">The accuracy test. Two cars drive staged pre-crash manoeuvres on a test track. The dataset gives the target car's GPS/IMU position relative to the camera car in every frame, but not the camera car's own path, which the pipeline estimates from the video. One global speed-scale factor for that estimate (×1.09) was fitted on frames where the target stands still in the 11 crossing sequences, each half checked against a fit from the other half; otherwise the truth is used for scoring only.</p>
     </div>
     <ul class="facts">
       <li>160 sequences, 8 manoeuvres: straight, curve left and right, four junction crossings, turn</li>
       <li>27,011 frames with the target in view scored</li>
       <li>Camera motion estimated from video (the camera car's path is not released)</li>
-      <li>154 interactions: 120 head-on, 30 crossing, 2 sideswipe, 2 rear-end</li>
+      <li>154 interactions: 121 head-on, 32 crossing, 1 rear-end</li>
     </ul>
   </div>
 
@@ -275,16 +275,16 @@ footer ul{padding-left:1.1rem;max-width:80ch}
         <li><span class="v">0.9 m</span><span class="k">median position error at 0–20 m</span></li>
         <li><span class="v">1.2 m</span><span class="k">at 20–30 m</span></li>
         <li><span class="v">1.8 m</span><span class="k">at 30–50 m</span></li>
-        <li><span class="v">2.9 m</span><span class="k">at 50–80 m</span></li>
-        <li><span class="v">0.97</span><span class="k">estimated / true distance, median over all frames (middle half 0.92–1.02)</span></li>
+        <li><span class="v">2.7 m</span><span class="k">at 50–80 m</span></li>
+        <li><span class="v">0.99</span><span class="k">estimated / true distance, median over all frames (middle half 0.95–1.03)</span></li>
       </ul>
-      <p>The target is tracked in 91–98% of frames up to 80 m.</p>
+      <p>The target is tracked in 83–97% of frames up to 80 m.</p>
     </div>
   </div>
 
   <div class="aspect">
     <figure><video src="media/PREPER_turn_29.mp4" poster="media/PREPER_turn_29.jpg" controls muted playsinline preload="none"></video>
-      <figcaption>turn_29: oncoming target during a turn manoeuvre.</figcaption></figure>
+      <figcaption>turn_29: oncoming target during a turn manoeuvre. A second oncoming car (car 1) passes first; it has no ground truth and is drawn from the estimate.</figcaption></figure>
     <div>
       <p class="tag">Velocities</p>
       <h3>Closing speed within 1 m/s at 10–50 m</h3>
@@ -354,10 +354,10 @@ footer ul{padding-left:1.1rem;max-width:80ch}
       <h3>Close passes as a baseline</h3>
       <p>In clips labelled "no crash", only the interaction between the camera car and the labelled cyclist is kept, so both road users are known.</p>
       <ul class="evidence">
-        <li><span class="v">272</span><span class="k">camera car and labelled cyclist pairs: 66 in crash clips, 206 in no-crash clips</span></li>
-        <li><span class="v">3.6 / 4.7 m</span><span class="k">median closest gap, crash clips / no-crash clips</span></li>
+        <li><span class="v">273</span><span class="k">camera car and labelled cyclist pairs: 67 in crash clips, 206 in no-crash clips</span></li>
+        <li><span class="v">3.5 / 4.7 m</span><span class="k">median closest gap, crash clips / no-crash clips</span></li>
       </ul>
-      <div class="limits"><b>What was left out, and why.</b> Every clip was graded for reliability (lens, scale, camera motion, track jitter, size against depth). 2,260 clips passed. Of those, only clips with a labelled cyclist and a pair whose both road users are certain are kept: 376 clips and 398 interactions. Pairs between two road users chosen only by the pipeline are not used.</div>
+      <div class="limits"><b>What was left out, and why.</b> Every clip was graded for reliability (lens, scale, camera motion, track jitter, size against depth). 2,260 clips passed. Of those, only clips with a labelled cyclist and a pair whose both road users are certain are kept: 377 clips and 399 interactions. Pairs between two road users chosen only by the pipeline are not used.</div>
     </div>
   </div>
 </div></section>
