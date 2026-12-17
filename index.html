@@ -186,7 +186,7 @@ footer ul{padding-left:1.1rem;max-width:80ch}
     <ul class="facts">
       <li>999 of 1,000 scenarios completed (one failed in tracking)</li>
       <li>Median 11 road users kept per scenario, up to 72</li>
-      <li>2,051 interactions of the recording car in 578 scenarios</li>
+      <li>2,067 interactions of the recording car in 579 scenarios</li>
       <li>686 day, 139 dusk, 158 night; 106 rain, 65 heavy rain, 72 snow, 29 fog</li>
       <li>40 GPU-hours on one RTX 5090, median 163 s per scenario</li>
     </ul>
@@ -194,7 +194,7 @@ footer ul{padding-left:1.1rem;max-width:80ch}
 
   <div class="aspect">
     <figure><video src="media/KITLongTail_0000714.mp4" poster="media/KITLongTail_0000714.jpg" controls muted playsinline preload="none"></video>
-      <figcaption>0000714: residential junction, 59 road users. Each outline on the left appears as a box at its measured position on the right. All road users the cameras see are shown, including oncoming and parked vehicles; only pairs that come close count as interactions.</figcaption></figure>
+      <figcaption>0000714: residential junction, 61 road users. Each outline on the left appears as a box at its measured position on the right. All road users the cameras see are shown, including oncoming and parked vehicles; only pairs that come close count as interactions.</figcaption></figure>
     <div>
       <p class="tag">Positions</p>
       <h3>Every road user on a metric map</h3>
@@ -227,14 +227,14 @@ footer ul{padding-left:1.1rem;max-width:80ch}
     </div>
     <div>
       <p class="tag">Interactions</p>
-      <h3>2,051 interactions of the recording car, each with a crash-scenario class</h3>
+      <h3>2,067 interactions of the recording car, each with a crash-scenario class</h3>
       <p>A pair of the recording car and another road user is recorded when its time to collision drops below 6 s or its gap below 1.5 m. Each is given a conflict type and matched to a pre-crash scenario class.</p>
       <ul class="evidence">
-        <li><span class="v">690</span><span class="k">sideswipe</span></li>
-        <li><span class="v">596</span><span class="k">crossing paths (side impact)</span></li>
-        <li><span class="v">299</span><span class="k">vehicle and pedestrian</span></li>
-        <li><span class="v">245</span><span class="k">rear-end</span></li>
-        <li><span class="v">221</span><span class="k">head-on</span></li>
+        <li><span class="v">693</span><span class="k">sideswipe</span></li>
+        <li><span class="v">603</span><span class="k">crossing paths (side impact)</span></li>
+        <li><span class="v">301</span><span class="k">vehicle and pedestrian</span></li>
+        <li><span class="v">248</span><span class="k">rear-end</span></li>
+        <li><span class="v">222</span><span class="k">head-on</span></li>
         <li><span class="v">145</span><span class="k">interactions with a bicycle, in 85 scenarios; 20 with a motorcycle</span></li>
       </ul>
     </div>
@@ -279,7 +279,7 @@ footer ul{padding-left:1.1rem;max-width:80ch}
         <li><span class="v">2.7 m</span><span class="k">at 50–80 m</span></li>
         <li><span class="v">0.99</span><span class="k">estimated / true distance, median over all frames (middle half 0.95–1.03)</span></li>
       </ul>
-      <p>The target is tracked in 83–96% of frames up to 80 m.</p>
+      <p>The target is tracked in 83–97% of frames up to 80 m.</p>
     </div>
   </div>
 
@@ -321,10 +321,10 @@ footer ul{padding-left:1.1rem;max-width:80ch}
     <div>
       <p class="tag">Interactions, checked against labels</p>
       <h3>Crashes found where the labels put them</h3>
-      <p>In 156 crash clips the pipeline finds both the labelled cyclist and the road user the label says they hit. For these pairs:</p>
+      <p>In 159 crash clips the pipeline finds both the labelled cyclist and the road user the label says they hit. For these pairs:</p>
       <ul class="evidence">
-        <li><span class="v">113 of 156</span><span class="k">closest approach within 1 s of the labelled impact time (73 within 0.5 s; median 0.57 s)</span></li>
-        <li><span class="v">120 of 156</span><span class="k">measured gap closes to 0.5 m or less</span></li>
+        <li><span class="v">117 of 159</span><span class="k">closest approach within 1 s of the labelled impact time (75 within 0.5 s; median 0.57 s)</span></li>
+        <li><span class="v">120 of 159</span><span class="k">measured gap closes to 0.5 m or less</span></li>
       </ul>
     </div>
   </div>
@@ -340,7 +340,7 @@ footer ul{padding-left:1.1rem;max-width:80ch}
       <p class="tag">Positions and velocities</p>
       <h3>Plausible speeds from uncalibrated cameras</h3>
       <ul class="evidence">
-        <li><span class="v">13.8 km/h</span><span class="k">median speed of the labelled cyclist in crash clips (middle half 7–22 km/h); 13.4 km/h in no-crash clips</span></li>
+        <li><span class="v">13.5 km/h</span><span class="k">median speed of the labelled cyclist in crash clips (middle half 7–22 km/h); 13.4 km/h in no-crash clips</span></li>
         <li><span class="v">−3.3 km/h</span><span class="k">median error of the camera car's speed against the speed printed on the footage, in the 9 clips where it is readable and the car moves</span></li>
       </ul>
       <p>Distances are scaled from typical heights of cars, people and ridden bicycles, so CycleCrash positions and speeds are less certain than on the two calibrated datasets. Times to collision do not depend on that scale.</p>
@@ -358,7 +358,7 @@ footer ul{padding-left:1.1rem;max-width:80ch}
         <li><span class="v">235</span><span class="k">camera car and labelled cyclist pairs: 60 in crash clips, 175 in no-crash clips</span></li>
         <li><span class="v">2.9 / 4.3 m</span><span class="k">median closest gap, crash clips / no-crash clips</span></li>
       </ul>
-      <div class="limits"><b>What was left out, and why.</b> Every clip was graded for reliability (lens, scale, camera motion, track jitter, size against depth). 2,260 clips passed. Of those, only clips with a labelled cyclist and a pair whose both road users are certain are kept: 353 clips and 381 interactions. As in the other datasets, interactions are recorded for the camera vehicle; here the labelled cyclist&#39;s interactions are recorded too, because the labels name its partner. Pairs between two road users chosen only by the pipeline are not used.</div>
+      <div class="limits"><b>What was left out, and why.</b> Every clip was graded for reliability (lens, scale, camera motion, track jitter, size against depth). 2,260 clips passed. Of those, only clips with a labelled cyclist and a pair whose both road users are certain are kept: 357 clips and 385 interactions. As in the other datasets, interactions are recorded for the camera vehicle; here the labelled cyclist&#39;s interactions are recorded too, because the labels name its partner. Pairs between two road users chosen only by the pipeline are not used.</div>
     </div>
   </div>
 </div></section>
