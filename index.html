@@ -168,12 +168,11 @@ footer ul{padding-left:1.1rem;max-width:80ch}
     <li><b>Outline and track</b><span>SAM 3 with text prompts: car, van, truck, bus, motorcycle, bicycle, person. Riders merged with their bicycle.</span></li>
     <li><b>Depth</b><span>Metric3D v2 per frame; scale checked against known camera height or typical object heights.</span></li>
     <li><b>Camera motion</b><span>Dataset path where given; otherwise estimated from the static background (visual odometry). If the recording camera itself is standing still, its motion is set to zero.</span></li>
-    <li><b>Place in 3D</b><span>Each outline becomes a point on a level bird's-eye map, in metres; views from several cameras are merged.</span></li>
+    <li><b>Place on the map</b><span>Each outline's direction (from the camera calibration) and distance (from the depth model) give a ground position in metres on a top-down map. When two cameras see the same road user, their two tracks are merged into one.</span></li>
     <li><b>Smooth</b><span>Kalman smoother per road user: position, velocity, heading and their uncertainty.</span></li>
     <li><b>Interactions</b><span>For every pair: gap, closing speed, time to collision, crossing time, relation such as crossing, oncoming or cut-in.</span></li>
   </ol>
   <p>Outputs per scenario: <code>tracks_smooth.json</code> (every road user, every frame), <code>interactions.json</code>, <code>encounters.csv</code> (one row per close interaction, with conflict type and matched crash-scenario class) and the bird's-eye video shown on this page.</p>
-  <p>In the videos on this page, each vehicle's box heading is read from its appearance by SAM 3D Objects, which rebuilds the vehicle in 3D from its outline, about once per second of video. Tested on 150 PREPER frames against the measured heading, its median error was 2–3.5° at every range up to 80 m. Its axis is used as it is; for vehicles that move, front and back are taken from the direction of travel, because from some KIT cameras SAM 3D swaps them. The interaction figures on this page still use the heading from motion.</p>
 </div></section>
 
 <!-- ============ KITScenes ============ -->
@@ -358,7 +357,7 @@ footer ul{padding-left:1.1rem;max-width:80ch}
         <li><span class="v">235</span><span class="k">camera car and labelled cyclist pairs: 60 in crash clips, 175 in no-crash clips</span></li>
         <li><span class="v">2.9 / 4.3 m</span><span class="k">median closest gap, crash clips / no-crash clips</span></li>
       </ul>
-      <div class="limits"><b>What was left out, and why.</b> Every clip was graded for reliability (lens, scale, camera motion, track jitter, size against depth). 2,260 clips passed. Of those, only clips with a labelled cyclist and a pair whose both road users are certain are kept: 357 clips and 385 interactions. As in the other datasets, interactions are recorded for the camera vehicle; here the labelled cyclist&#39;s interactions are recorded too, because the labels name its partner. Pairs between two road users chosen only by the pipeline are not used.</div>
+      <div class="limits"><b>What was left out, and why.</b> Every clip was graded for reliability (lens, scale, camera motion, track jitter, size against depth). 2,260 clips passed. Of those, only clips with a labelled cyclist and a pair whose both road users are certain are kept: 357 clips and 385 interactions. As in the other datasets, interactions are recorded for the camera vehicle; here the labelled cyclist&#39;s interactions are recorded too, because the labels name its partner.</div>
     </div>
   </div>
 </div></section>
@@ -375,7 +374,7 @@ footer ul{padding-left:1.1rem;max-width:80ch}
       <a href="https://www.youtube.com/watch?v=SWJioMfIuLQ&amp;t=17">u111_1</a>,
       <a href="https://www.youtube.com/watch?v=vYrxbdhLEN0&amp;t=7003">u22_383</a>,
       <a href="https://www.youtube.com/watch?v=xgs5hOEzseI&amp;t=191">s25_56</a>.</li>
-    <li><b>Models</b>: SAM 3 (Meta, SAM License) for outlines and tracking; SAM 3D Objects (Meta, SAM License) for vehicle headings in the videos; Metric3D v2 for depth; GeoCalib for lens estimation; Qwen3-VL-8B for weather and lighting labels.</li>
+    <li><b>Models</b>: SAM 3 (Meta, SAM License) for outlines and tracking; Metric3D v2 for depth; GeoCalib for lens estimation; Qwen3-VL-8B for weather and lighting labels.</li>
   </ul>
 </div></footer>
 
