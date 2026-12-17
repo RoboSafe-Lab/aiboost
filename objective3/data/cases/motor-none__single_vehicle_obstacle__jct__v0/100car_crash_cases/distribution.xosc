@@ -1,11 +1,104 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <OpenSCENARIO>
-  <FileHeader revMajor="1" revMinor="1" date="2026-12-15T21:49:12" description="Planned instances of motor+none__single_vehicle_obstacle__jct__v0 / 100car_crash_cases" author="CrashScenarioReconstruction export_site_data"/>
+  <FileHeader revMajor="1" revMinor="1" date="2026-12-17T21:27:29" description="Scenarios drawn for motor+none__single_vehicle_obstacle__jct__v0 / 100car_crash_cases" author="CrashScenarioReconstruction simulationAPI"/>
   <ParameterValueDistribution>
     <ScenarioFile filepath="template.xosc"/>
     <Deterministic><DeterministicMultiParameterDistribution><ValueSetDistribution>
       <ParameterValueSet>
         <ParameterAssignment parameterRef="Instance" value="01"/>
+        <ParameterAssignment parameterRef="Env_weather" value="rain"/>
+        <ParameterAssignment parameterRef="Env_road_surface" value="wet"/>
+        <ParameterAssignment parameterRef="Env_sun_elevation_rad" value="0.04887"/>
+        <ParameterAssignment parameterRef="Env_sun_azimuth_rad" value="1.05418"/>
+        <ParameterAssignment parameterRef="Env_illuminance_lx" value="977"/>
+        <ParameterAssignment parameterRef="Env_cloud_state" value="rainy"/>
+        <ParameterAssignment parameterRef="Env_visual_range_m" value="5000"/>
+        <ParameterAssignment parameterRef="Env_precipitation" value="rain"/>
+        <ParameterAssignment parameterRef="Env_precipitation_mmh" value="5"/>
+      </ParameterValueSet>
+      <ParameterValueSet>
+        <ParameterAssignment parameterRef="Instance" value="02"/>
+        <ParameterAssignment parameterRef="Env_weather" value="clear"/>
+        <ParameterAssignment parameterRef="Env_road_surface" value="dry"/>
+        <ParameterAssignment parameterRef="Env_sun_elevation_rad" value="-0.61087"/>
+        <ParameterAssignment parameterRef="Env_sun_azimuth_rad" value="1.46433"/>
+        <ParameterAssignment parameterRef="Env_illuminance_lx" value="0"/>
+        <ParameterAssignment parameterRef="Env_cloud_state" value="free"/>
+        <ParameterAssignment parameterRef="Env_visual_range_m" value="100000"/>
+        <ParameterAssignment parameterRef="Env_precipitation" value="dry"/>
+        <ParameterAssignment parameterRef="Env_precipitation_mmh" value="0"/>
+      </ParameterValueSet>
+      <ParameterValueSet>
+        <ParameterAssignment parameterRef="Instance" value="03"/>
+        <ParameterAssignment parameterRef="Env_weather" value="clear"/>
+        <ParameterAssignment parameterRef="Env_road_surface" value="wet"/>
+        <ParameterAssignment parameterRef="Env_sun_elevation_rad" value="0.68242"/>
+        <ParameterAssignment parameterRef="Env_sun_azimuth_rad" value="4.21497"/>
+        <ParameterAssignment parameterRef="Env_illuminance_lx" value="63068"/>
+        <ParameterAssignment parameterRef="Env_cloud_state" value="free"/>
+        <ParameterAssignment parameterRef="Env_visual_range_m" value="100000"/>
+        <ParameterAssignment parameterRef="Env_precipitation" value="dry"/>
+        <ParameterAssignment parameterRef="Env_precipitation_mmh" value="0"/>
+      </ParameterValueSet>
+      <ParameterValueSet>
+        <ParameterAssignment parameterRef="Instance" value="04"/>
+        <ParameterAssignment parameterRef="Env_weather" value="clear"/>
+        <ParameterAssignment parameterRef="Env_road_surface" value="dry"/>
+        <ParameterAssignment parameterRef="Env_sun_elevation_rad" value="-0.47997"/>
+        <ParameterAssignment parameterRef="Env_sun_azimuth_rad" value="0.42586"/>
+        <ParameterAssignment parameterRef="Env_illuminance_lx" value="0"/>
+        <ParameterAssignment parameterRef="Env_cloud_state" value="free"/>
+        <ParameterAssignment parameterRef="Env_visual_range_m" value="100000"/>
+        <ParameterAssignment parameterRef="Env_precipitation" value="dry"/>
+        <ParameterAssignment parameterRef="Env_precipitation_mmh" value="0"/>
+      </ParameterValueSet>
+      <ParameterValueSet>
+        <ParameterAssignment parameterRef="Instance" value="05"/>
+        <ParameterAssignment parameterRef="Env_weather" value="clear"/>
+        <ParameterAssignment parameterRef="Env_road_surface" value="icy_or_snow"/>
+        <ParameterAssignment parameterRef="Env_sun_elevation_rad" value="-0.85172"/>
+        <ParameterAssignment parameterRef="Env_sun_azimuth_rad" value="5.45241"/>
+        <ParameterAssignment parameterRef="Env_illuminance_lx" value="0"/>
+        <ParameterAssignment parameterRef="Env_cloud_state" value="free"/>
+        <ParameterAssignment parameterRef="Env_visual_range_m" value="100000"/>
+        <ParameterAssignment parameterRef="Env_precipitation" value="dry"/>
+        <ParameterAssignment parameterRef="Env_precipitation_mmh" value="0"/>
+      </ParameterValueSet>
+      <ParameterValueSet>
+        <ParameterAssignment parameterRef="Instance" value="06"/>
+        <ParameterAssignment parameterRef="Env_weather" value="rain"/>
+        <ParameterAssignment parameterRef="Env_road_surface" value="wet"/>
+        <ParameterAssignment parameterRef="Env_sun_elevation_rad" value="-0.37176"/>
+        <ParameterAssignment parameterRef="Env_sun_azimuth_rad" value="6.02837"/>
+        <ParameterAssignment parameterRef="Env_illuminance_lx" value="0"/>
+        <ParameterAssignment parameterRef="Env_cloud_state" value="rainy"/>
+        <ParameterAssignment parameterRef="Env_visual_range_m" value="5000"/>
+        <ParameterAssignment parameterRef="Env_precipitation" value="rain"/>
+        <ParameterAssignment parameterRef="Env_precipitation_mmh" value="5"/>
+      </ParameterValueSet>
+      <ParameterValueSet>
+        <ParameterAssignment parameterRef="Instance" value="07"/>
+        <ParameterAssignment parameterRef="Env_weather" value="fog"/>
+        <ParameterAssignment parameterRef="Env_road_surface" value="wet"/>
+        <ParameterAssignment parameterRef="Env_sun_elevation_rad" value="-0.73478"/>
+        <ParameterAssignment parameterRef="Env_sun_azimuth_rad" value="5.83289"/>
+        <ParameterAssignment parameterRef="Env_illuminance_lx" value="0"/>
+        <ParameterAssignment parameterRef="Env_cloud_state" value="overcast"/>
+        <ParameterAssignment parameterRef="Env_visual_range_m" value="200"/>
+        <ParameterAssignment parameterRef="Env_precipitation" value="dry"/>
+        <ParameterAssignment parameterRef="Env_precipitation_mmh" value="0"/>
+      </ParameterValueSet>
+      <ParameterValueSet>
+        <ParameterAssignment parameterRef="Instance" value="08"/>
+        <ParameterAssignment parameterRef="Env_weather" value="clear"/>
+        <ParameterAssignment parameterRef="Env_road_surface" value="dry"/>
+        <ParameterAssignment parameterRef="Env_sun_elevation_rad" value="0.14661"/>
+        <ParameterAssignment parameterRef="Env_sun_azimuth_rad" value="3.74548"/>
+        <ParameterAssignment parameterRef="Env_illuminance_lx" value="14608"/>
+        <ParameterAssignment parameterRef="Env_cloud_state" value="free"/>
+        <ParameterAssignment parameterRef="Env_visual_range_m" value="100000"/>
+        <ParameterAssignment parameterRef="Env_precipitation" value="dry"/>
+        <ParameterAssignment parameterRef="Env_precipitation_mmh" value="0"/>
       </ParameterValueSet>
     </ValueSetDistribution></DeterministicMultiParameterDistribution></Deterministic>
   </ParameterValueDistribution>

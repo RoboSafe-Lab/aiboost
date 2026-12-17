@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <OpenDRIVE>
-  <header revMajor="1" revMinor="7" name="cyc-motor__rear_end__jct__v0__kit_counterfactual_min_ttc__A_strikes" version="1.00" north="41.75" south="-38.25" east="82.7816" west="-107.856551"/>
-  <road name="road_4_0" length="111.981551" id="0" junction="-1" rule="RHT">
+  <header revMajor="1" revMinor="7" name="crossroads_approach" version="1.00" north="151.75" south="-148.25" east="165.5" west="-320"/>
+  <road name="road_4_0" length="325.7" id="0" junction="-1" rule="RHT">
     <link><successor elementType="junction" elementId="0"/></link>
     <type s="0" type="town"/>
     <planView>
-      <geometry s="0" x="-107.856551" y="1.75" hdg="0.000000000" length="111.981551"><line/></geometry>
+      <geometry s="0" x="-320" y="1.75" hdg="0.000000000" length="325.7"><line/></geometry>
     </planView>
     <elevationProfile><elevation s="0" a="0" b="0" c="0" d="0"/></elevationProfile>
     <lateralProfile/>
@@ -23,18 +23,18 @@
       </laneSection>
     </lanes>
     <objects>
-      <object id="1" name="stop_line" type="roadMark" s="110.731551" t="-1.75" zOffset="0" validLength="0" orientation="none" hdg="0" pitch="0" roll="0" length="0.5" width="3.26" height="0.003"><outlines><outline id="0" closed="true" outer="true" fillType="concrete"><cornerLocal u="-0.25" v="-1.63" z="0" height="0.003" id="0"/><cornerLocal u="0" v="-1.63" z="0" height="0.003" id="1"/><cornerLocal u="0.25" v="-1.63" z="0" height="0.003" id="2"/><cornerLocal u="0.25" v="1.63" z="0" height="0.003" id="3"/><cornerLocal u="0" v="1.63" z="0" height="0.003" id="4"/><cornerLocal u="-0.25" v="1.63" z="0" height="0.003" id="5"/></outline></outlines><markings><marking color="white" weight="standard" width="0.5" zOffset="0.005" lineLength="3.26" spaceLength="0" startOffset="0" stopOffset="0"><cornerReference id="1"/><cornerReference id="4"/></marking></markings></object>
-      <object id="2" name="pole" type="pole" s="110.981551" t="-4.3" zOffset="0" validLength="0" orientation="none" hdg="0" pitch="0" roll="0" radius="0.05" height="3.2"/>
+      <object id="1" name="stop_line" type="roadMark" s="324.45" t="-1.75" zOffset="0" validLength="0" orientation="none" hdg="0" pitch="0" roll="0" length="0.5" width="3.26" height="0.003"><outlines><outline id="0" closed="true" outer="true" fillType="concrete"><cornerLocal u="-0.25" v="-1.63" z="0" height="0.003" id="0"/><cornerLocal u="0" v="-1.63" z="0" height="0.003" id="1"/><cornerLocal u="0.25" v="-1.63" z="0" height="0.003" id="2"/><cornerLocal u="0.25" v="1.63" z="0" height="0.003" id="3"/><cornerLocal u="0" v="1.63" z="0" height="0.003" id="4"/><cornerLocal u="-0.25" v="1.63" z="0" height="0.003" id="5"/></outline></outlines><markings><marking color="white" weight="standard" width="0.5" zOffset="0.005" lineLength="3.26" spaceLength="0" startOffset="0" stopOffset="0"><cornerReference id="1"/><cornerReference id="4"/></marking></markings></object>
+      <object id="2" name="pole" type="pole" s="324.7" t="-4.3" zOffset="0" validLength="0" orientation="none" hdg="0" pitch="0" roll="0" radius="0.05" height="3.2"/>
     </objects>
     <signals>
-      <signal id="3" name="traffic_light" s="110.901551" t="-4.3" zOffset="2.3" hOffset="0" pitch="0" roll="0" orientation="+" dynamic="yes" country="OpenDRIVE" type="1000001" subtype="-1" width="0.3" height="0.9"><validity fromLane="-1" toLane="-1"/></signal>
+      <signal id="3" name="traffic_light" s="324.62" t="-4.3" zOffset="2.3" hOffset="0" pitch="0" roll="0" orientation="+" dynamic="yes" country="OpenDRIVE" type="1000001" subtype="-1" width="0.3" height="0.9"><validity fromLane="-1" toLane="-1"/></signal>
     </signals>
   </road>
-  <road name="road_4_1" length="59.0566" id="1" junction="-1" rule="RHT">
+  <road name="road_4_1" length="140.2" id="1" junction="-1" rule="RHT">
     <link><predecessor elementType="junction" elementId="0"/></link>
     <type s="0" type="town"/>
     <planView>
-      <geometry s="0" x="23.725" y="1.75" hdg="0.000000000" length="59.0566"><line/></geometry>
+      <geometry s="0" x="25.3" y="1.75" hdg="0.000000000" length="140.2"><line/></geometry>
     </planView>
     <elevationProfile><elevation s="0" a="0" b="0" c="0" d="0"/></elevationProfile>
     <lateralProfile/>
@@ -59,11 +59,11 @@
       <signal id="6" name="traffic_light" s="1.08" t="4.3" zOffset="2.3" hOffset="0" pitch="0" roll="0" orientation="-" dynamic="yes" country="OpenDRIVE" type="1000001" subtype="-1" width="0.3" height="0.9"><validity fromLane="1" toLane="1"/></signal>
     </signals>
   </road>
-  <road name="road_5_2" length="30.2" id="2" junction="-1" rule="RHT">
+  <road name="road_5_2" length="140.2" id="2" junction="-1" rule="RHT">
     <link><successor elementType="junction" elementId="0"/></link>
     <type s="0" type="town"/>
     <planView>
-      <geometry s="0" x="13.925" y="-38.25" hdg="1.570796327" length="30.2"><line/></geometry>
+      <geometry s="0" x="15.5" y="-148.25" hdg="1.570796327" length="140.2"><line/></geometry>
     </planView>
     <elevationProfile><elevation s="0" a="0" b="0" c="0" d="0"/></elevationProfile>
     <lateralProfile/>
@@ -81,18 +81,18 @@
       </laneSection>
     </lanes>
     <objects>
-      <object id="7" name="stop_line" type="roadMark" s="28.95" t="-1.75" zOffset="0" validLength="0" orientation="none" hdg="0" pitch="0" roll="0" length="0.5" width="3.26" height="0.003"><outlines><outline id="0" closed="true" outer="true" fillType="concrete"><cornerLocal u="-0.25" v="-1.63" z="0" height="0.003" id="0"/><cornerLocal u="0" v="-1.63" z="0" height="0.003" id="1"/><cornerLocal u="0.25" v="-1.63" z="0" height="0.003" id="2"/><cornerLocal u="0.25" v="1.63" z="0" height="0.003" id="3"/><cornerLocal u="0" v="1.63" z="0" height="0.003" id="4"/><cornerLocal u="-0.25" v="1.63" z="0" height="0.003" id="5"/></outline></outlines><markings><marking color="white" weight="standard" width="0.5" zOffset="0.005" lineLength="3.26" spaceLength="0" startOffset="0" stopOffset="0"><cornerReference id="1"/><cornerReference id="4"/></marking></markings></object>
-      <object id="8" name="pole" type="pole" s="29.2" t="-4.3" zOffset="0" validLength="0" orientation="none" hdg="0" pitch="0" roll="0" radius="0.05" height="3.2"/>
+      <object id="7" name="stop_line" type="roadMark" s="138.95" t="-1.75" zOffset="0" validLength="0" orientation="none" hdg="0" pitch="0" roll="0" length="0.5" width="3.26" height="0.003"><outlines><outline id="0" closed="true" outer="true" fillType="concrete"><cornerLocal u="-0.25" v="-1.63" z="0" height="0.003" id="0"/><cornerLocal u="0" v="-1.63" z="0" height="0.003" id="1"/><cornerLocal u="0.25" v="-1.63" z="0" height="0.003" id="2"/><cornerLocal u="0.25" v="1.63" z="0" height="0.003" id="3"/><cornerLocal u="0" v="1.63" z="0" height="0.003" id="4"/><cornerLocal u="-0.25" v="1.63" z="0" height="0.003" id="5"/></outline></outlines><markings><marking color="white" weight="standard" width="0.5" zOffset="0.005" lineLength="3.26" spaceLength="0" startOffset="0" stopOffset="0"><cornerReference id="1"/><cornerReference id="4"/></marking></markings></object>
+      <object id="8" name="pole" type="pole" s="139.2" t="-4.3" zOffset="0" validLength="0" orientation="none" hdg="0" pitch="0" roll="0" radius="0.05" height="3.2"/>
     </objects>
     <signals>
-      <signal id="9" name="traffic_light" s="29.12" t="-4.3" zOffset="2.3" hOffset="0" pitch="0" roll="0" orientation="+" dynamic="yes" country="OpenDRIVE" type="1000001" subtype="-1" width="0.3" height="0.9"><validity fromLane="-1" toLane="-1"/></signal>
+      <signal id="9" name="traffic_light" s="139.12" t="-4.3" zOffset="2.3" hOffset="0" pitch="0" roll="0" orientation="+" dynamic="yes" country="OpenDRIVE" type="1000001" subtype="-1" width="0.3" height="0.9"><validity fromLane="-1" toLane="-1"/></signal>
     </signals>
   </road>
-  <road name="road_5_3" length="30.2" id="3" junction="-1" rule="RHT">
+  <road name="road_5_3" length="140.2" id="3" junction="-1" rule="RHT">
     <link><predecessor elementType="junction" elementId="0"/></link>
     <type s="0" type="town"/>
     <planView>
-      <geometry s="0" x="13.925" y="11.55" hdg="1.570796327" length="30.2"><line/></geometry>
+      <geometry s="0" x="15.5" y="11.55" hdg="1.570796327" length="140.2"><line/></geometry>
     </planView>
     <elevationProfile><elevation s="0" a="0" b="0" c="0" d="0"/></elevationProfile>
     <lateralProfile/>
@@ -121,7 +121,7 @@
     <link><predecessor elementType="road" elementId="0" contactPoint="end"/><successor elementType="road" elementId="1" contactPoint="start"/></link>
     <type s="0" type="town"/>
     <planView>
-      <geometry s="0" x="4.125" y="1.75" hdg="0.000000000" length="19.6"><line/></geometry>
+      <geometry s="0" x="5.7" y="1.75" hdg="0.000000000" length="19.6"><line/></geometry>
     </planView>
     <elevationProfile><elevation s="0" a="0" b="0" c="0" d="0"/></elevationProfile>
     <lateralProfile/>
@@ -140,7 +140,7 @@
     <link><predecessor elementType="road" elementId="0" contactPoint="end"/><successor elementType="road" elementId="2" contactPoint="end"/></link>
     <type s="0" type="town"/>
     <planView>
-      <geometry s="0" x="4.125" y="1.75" hdg="0.000000000" length="15.393804"><arc curvature="-0.102040816"/></geometry>
+      <geometry s="0" x="5.7" y="1.75" hdg="0.000000000" length="15.393804"><arc curvature="-0.102040816"/></geometry>
     </planView>
     <elevationProfile><elevation s="0" a="0" b="0" c="0" d="0"/></elevationProfile>
     <lateralProfile/>
@@ -159,7 +159,7 @@
     <link><predecessor elementType="road" elementId="0" contactPoint="end"/><successor elementType="road" elementId="3" contactPoint="start"/></link>
     <type s="0" type="town"/>
     <planView>
-      <geometry s="0" x="4.125" y="1.75" hdg="0.000000000" length="15.393804"><arc curvature="0.102040816"/></geometry>
+      <geometry s="0" x="5.7" y="1.75" hdg="0.000000000" length="15.393804"><arc curvature="0.102040816"/></geometry>
     </planView>
     <elevationProfile><elevation s="0" a="0" b="0" c="0" d="0"/></elevationProfile>
     <lateralProfile/>
@@ -178,7 +178,7 @@
     <link><predecessor elementType="road" elementId="1" contactPoint="start"/><successor elementType="road" elementId="0" contactPoint="end"/></link>
     <type s="0" type="town"/>
     <planView>
-      <geometry s="0" x="23.725" y="1.75" hdg="-3.141592654" length="19.6"><line/></geometry>
+      <geometry s="0" x="25.3" y="1.75" hdg="-3.141592654" length="19.6"><line/></geometry>
     </planView>
     <elevationProfile><elevation s="0" a="0" b="0" c="0" d="0"/></elevationProfile>
     <lateralProfile/>
@@ -197,7 +197,7 @@
     <link><predecessor elementType="road" elementId="1" contactPoint="start"/><successor elementType="road" elementId="2" contactPoint="end"/></link>
     <type s="0" type="town"/>
     <planView>
-      <geometry s="0" x="23.725" y="1.75" hdg="-3.141592654" length="15.393804"><arc curvature="0.102040816"/></geometry>
+      <geometry s="0" x="25.3" y="1.75" hdg="-3.141592654" length="15.393804"><arc curvature="0.102040816"/></geometry>
     </planView>
     <elevationProfile><elevation s="0" a="0" b="0" c="0" d="0"/></elevationProfile>
     <lateralProfile/>
@@ -216,7 +216,7 @@
     <link><predecessor elementType="road" elementId="1" contactPoint="start"/><successor elementType="road" elementId="3" contactPoint="start"/></link>
     <type s="0" type="town"/>
     <planView>
-      <geometry s="0" x="23.725" y="1.75" hdg="-3.141592654" length="15.393804"><arc curvature="-0.102040816"/></geometry>
+      <geometry s="0" x="25.3" y="1.75" hdg="-3.141592654" length="15.393804"><arc curvature="-0.102040816"/></geometry>
     </planView>
     <elevationProfile><elevation s="0" a="0" b="0" c="0" d="0"/></elevationProfile>
     <lateralProfile/>
@@ -235,7 +235,7 @@
     <link><predecessor elementType="road" elementId="2" contactPoint="end"/><successor elementType="road" elementId="0" contactPoint="end"/></link>
     <type s="0" type="town"/>
     <planView>
-      <geometry s="0" x="13.925" y="-8.05" hdg="1.570796327" length="15.393804"><arc curvature="0.102040816"/></geometry>
+      <geometry s="0" x="15.5" y="-8.05" hdg="1.570796327" length="15.393804"><arc curvature="0.102040816"/></geometry>
     </planView>
     <elevationProfile><elevation s="0" a="0" b="0" c="0" d="0"/></elevationProfile>
     <lateralProfile/>
@@ -254,7 +254,7 @@
     <link><predecessor elementType="road" elementId="2" contactPoint="end"/><successor elementType="road" elementId="1" contactPoint="start"/></link>
     <type s="0" type="town"/>
     <planView>
-      <geometry s="0" x="13.925" y="-8.05" hdg="1.570796327" length="15.393804"><arc curvature="-0.102040816"/></geometry>
+      <geometry s="0" x="15.5" y="-8.05" hdg="1.570796327" length="15.393804"><arc curvature="-0.102040816"/></geometry>
     </planView>
     <elevationProfile><elevation s="0" a="0" b="0" c="0" d="0"/></elevationProfile>
     <lateralProfile/>
@@ -273,7 +273,7 @@
     <link><predecessor elementType="road" elementId="2" contactPoint="end"/><successor elementType="road" elementId="3" contactPoint="start"/></link>
     <type s="0" type="town"/>
     <planView>
-      <geometry s="0" x="13.925" y="-8.05" hdg="1.570796327" length="19.6"><line/></geometry>
+      <geometry s="0" x="15.5" y="-8.05" hdg="1.570796327" length="19.6"><line/></geometry>
     </planView>
     <elevationProfile><elevation s="0" a="0" b="0" c="0" d="0"/></elevationProfile>
     <lateralProfile/>
@@ -292,7 +292,7 @@
     <link><predecessor elementType="road" elementId="3" contactPoint="start"/><successor elementType="road" elementId="0" contactPoint="end"/></link>
     <type s="0" type="town"/>
     <planView>
-      <geometry s="0" x="13.925" y="11.55" hdg="-1.570796327" length="15.393804"><arc curvature="-0.102040816"/></geometry>
+      <geometry s="0" x="15.5" y="11.55" hdg="-1.570796327" length="15.393804"><arc curvature="-0.102040816"/></geometry>
     </planView>
     <elevationProfile><elevation s="0" a="0" b="0" c="0" d="0"/></elevationProfile>
     <lateralProfile/>
@@ -311,7 +311,7 @@
     <link><predecessor elementType="road" elementId="3" contactPoint="start"/><successor elementType="road" elementId="1" contactPoint="start"/></link>
     <type s="0" type="town"/>
     <planView>
-      <geometry s="0" x="13.925" y="11.55" hdg="-1.570796327" length="15.393804"><arc curvature="0.102040816"/></geometry>
+      <geometry s="0" x="15.5" y="11.55" hdg="-1.570796327" length="15.393804"><arc curvature="0.102040816"/></geometry>
     </planView>
     <elevationProfile><elevation s="0" a="0" b="0" c="0" d="0"/></elevationProfile>
     <lateralProfile/>
@@ -330,7 +330,7 @@
     <link><predecessor elementType="road" elementId="3" contactPoint="start"/><successor elementType="road" elementId="2" contactPoint="end"/></link>
     <type s="0" type="town"/>
     <planView>
-      <geometry s="0" x="13.925" y="11.55" hdg="-1.570796327" length="19.6"><line/></geometry>
+      <geometry s="0" x="15.5" y="11.55" hdg="-1.570796327" length="19.6"><line/></geometry>
     </planView>
     <elevationProfile><elevation s="0" a="0" b="0" c="0" d="0"/></elevationProfile>
     <lateralProfile/>

@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <OpenDRIVE>
-  <header revMajor="1" revMinor="7" name="motor-motor__chain_collision__nojct__v0__TTC_lt_0p50" version="1.00" north="1.75" south="1.75" east="192.155214" west="-818.506399"/>
-  <road name="road_0" length="1010.661613" id="0" junction="-1" rule="RHT">
+  <header revMajor="1" revMinor="7" name="straight_road" version="1.00" north="1.75" south="1.75" east="305" west="-920"/>
+  <road name="road_0" length="1225" id="0" junction="-1" rule="RHT">
     <link></link>
     <type s="0" type="rural"/>
     <planView>
-      <geometry s="0" x="-818.506399" y="1.75" hdg="0.000000000" length="1010.661613"><line/></geometry>
+      <geometry s="0" x="-920" y="1.75" hdg="0.000000000" length="1225"><line/></geometry>
     </planView>
     <elevationProfile><elevation s="0" a="0" b="0" c="0" d="0"/></elevationProfile>
     <lateralProfile/>

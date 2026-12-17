@@ -54,34 +54,33 @@ button,select,.download{font:600 15px var(--body);background:white;color:var(--i
 .steps b{display:block;width:46px;line-height:46px;margin:0 auto 10px;background:var(--asph);color:white;border-radius:50%}
 .steps [aria-pressed=true] b,.tabs [aria-pressed=true],#play,button:hover,.download:hover{background:var(--mark);color:var(--ink)}
 #explain,aside{background:var(--panel);border-left:4px solid var(--mark);padding:24px}
-#explain p,aside p,#checks p,#details p,footer p{margin:14px 0}
+#explain p,aside p,#details p,footer p{margin:14px 0}
 .controls{grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr))}
 label{font-weight:600;font-size:14px;display:block}
 label select{width:100%;display:block;margin-top:6px;font-weight:400}
 .split{grid-template-columns:1.6fr 1fr;gap:clamp(20px,4vw,60px);align-items:center}
 .reverse{grid-template-columns:1fr 1.3fr}
+.maprow{align-items:start!important;margin-top:14px!important}
+.steps small{font:600 14px var(--body);margin-top:4px}
 .even{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:start}
 .even .stage{margin-top:18px}
-#howMany{margin-top:26px}
-#matrix{border-collapse:separate;border-spacing:3px;margin-top:14px;font-size:14px}
-#matrix th{font-weight:400;text-align:left;padding-right:6px}
-#matrix th:first-child{min-width:130px}
-#matrix tr:first-child th{text-align:center;font-weight:700}
-#matrix button{width:50px;padding:7px 0;border:2px solid transparent;font:13px "JetBrains Mono",monospace}
 #matrix [aria-pressed=true]{border-color:var(--ink);font-weight:700}
-#exXml{max-height:430px;overflow:auto;position:relative}
+#conditions{border-collapse:separate;border-spacing:3px;margin:14px 0 6px;font-size:14px;width:100%}
+#conditions th{font-weight:600;text-align:left;padding-right:6px}
+#conditions button{width:100%;padding:9px 4px;border:2px solid transparent;font:13px "JetBrains Mono",monospace}
+#conditions .wide{border-color:var(--line);font:600 14px var(--body)}
+#conditions [aria-pressed=true]{border-color:var(--ink);font-weight:700}
+.badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.badges span{background:#1b1f23;color:#eef0f2;border-radius:3px;padding:3px 9px;font:600 14px var(--body)}
+#sunDrawn circle{cursor:pointer}
 .chart circle{stroke:white;stroke-width:1.5}
 aside .ptag,#details b{color:var(--markink)}
 .notice{margin:18px 0;padding:12px 16px;border-left:4px solid #e8b422;background:#fff8e1}
 .notice[hidden]{display:none}
-small{color:var(--mute);display:block;font-size:14px}
+small{color:var(--mute);display:block;font-size:14px;overflow-wrap:anywhere}
 .stage small,footer small{color:var(--heromute)}
 .tabs{justify-content:flex-start;margin-bottom:20px}
 .stage{box-shadow:0 10px 28px #0002;background:var(--hero2);color:white}
-#xml{margin-top:16px;min-height:12em;color:#ffd56a}
-#plot,.chart{font:14px var(--body);fill:var(--mute)}
-#plot circle{cursor:pointer;stroke:white;stroke-width:1.5}
-#plot circle:hover,#plot circle:focus{stroke:var(--ink);stroke-width:3}
 #seek{width:100%;accent-color:var(--mark);margin:0 0 20px;cursor:pointer}
 #clock{font:600 16px "JetBrains Mono",monospace}
 .download{display:inline-block;margin:12px 8px 8px 0;text-decoration:none}
@@ -103,12 +102,53 @@ summary{font-weight:600;cursor:pointer;padding:8px 0}
 [hidden]{display:none!important}
 .inline,.inline select{display:inline-block;width:auto;margin:0}
 .inline select{margin-left:8px;padding:6px 10px}
-#road,#heroRoad{background:#8f9a8c;border-radius:3px;overflow:hidden}
+#road,#heroRoad,#map{background:#8f9a8c;border-radius:3px;overflow:hidden}
 #road{touch-action:none;cursor:grab}
 #readout{font:600 14px "JetBrains Mono",monospace;white-space:pre-wrap}
 .cmd{font:13px/1.6 "JetBrains Mono",monospace;background:var(--panel);padding:10px;overflow-x:auto;margin:8px 0 0}
-#xml{max-height:30em;overflow:auto}
-.pass{color:var(--green);font-weight:600}
-.fail{color:var(--red);font-weight:600}
-#filled .split{align-items:start}
-#values .num{white-space:normal}
+.part+.band{border-top:0}
+h3+.scroll .tbl{margin-top:10px}
+.wrap>h3{margin-top:30px}
+.method td:first-child{width:210px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 22px;margin:6px 0 4px}
+.chip{display:inline-block;color:white;border-radius:3px;padding:1px 8px;font:600 13px/1.5 var(--body)}
+.params{background:white}
+.params td{border-bottom-color:white}
+.params td:nth-child(2){font-weight:600}
+.params th:first-child{width:120px}
+.params small{font:13px var(--body)}
+.badge{display:inline-block;border-radius:3px;padding:2px 9px;font:600 13px/1.5 var(--body);white-space:nowrap;background:white;border:1.5px solid #9aa3ab;color:var(--mute)}
+.badge.joint{background:var(--car2);border-color:var(--car2);color:white}
+.badge.independent{border-color:var(--car2);color:var(--car2)}
+#matrix{border-collapse:separate;border-spacing:2px;font-size:13.5px}
+#matrix th{font-weight:400;text-align:left;padding-right:4px}
+#matrix .name{min-width:165px;line-height:1.3}
+#matrix .name .chip{padding:0 6px;font-size:12px}
+#matrix .nr,#matrix tr:first-child th{text-align:center;font-weight:700}
+#matrix button{width:36px;padding:7px 0;border:2px solid transparent;font:11px "JetBrains Mono",monospace;letter-spacing:-.04em}
+#matrix [aria-pressed=true]{border-color:var(--ink);font-weight:700}
+.chart{font:14px var(--body);fill:var(--mute)}
+#plot circle{cursor:pointer}
+#plot circle:hover{stroke:var(--ink);stroke-width:3}
+.code{margin-top:14px;max-height:32em;overflow:auto;color:#d3d8dd}
+.json.code span{color:inherit}
+.json.code .pA{color:#8cc6ff}.json.code .pB{color:#ffd56a}.json.code .pC{color:#ffab94}.json.code .pE{color:#8fdcb4}
+.tall{max-height:430px;overflow:auto;margin:14px 0}
+.tall .tbl{margin-top:0}
+.tall td{border-bottom-color:white}
+.split{align-items:start}
+#files .cmd{white-space:pre-wrap;background:white}
+#files h3{margin-top:22px}
+h3+p{margin-top:8px}
+#encounterCharts{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(20px,3vw,40px)}
+@media(max-width:850px){#encounterCharts{grid-template-columns:minmax(0,1fr)}.method td:first-child{width:110px}.params th:first-child{width:auto}}
+.split .method td:first-child{width:130px}
+@media(max-width:620px){
+.params,.params tbody{display:block}
+.params thead{display:none}
+.params tr{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;padding:11px 10px;border-bottom:2px solid white}
+.params td{padding:0;border:0}
+.params [data-label]{grid-column:1/-1}
+.params [data-label]::before{content:attr(data-label) ": ";font:14px var(--body);color:var(--mute)}
+.params td:last-child{grid-column:1/-1}
+}

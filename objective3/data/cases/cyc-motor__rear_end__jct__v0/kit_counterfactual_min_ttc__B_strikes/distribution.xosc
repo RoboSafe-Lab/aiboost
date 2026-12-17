@@ -1,25 +1,34 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <OpenSCENARIO>
-  <FileHeader revMajor="1" revMinor="1" date="2026-12-15T21:49:12" description="Planned instances of cyc+motor__rear_end__jct__v0 / kit_counterfactual_min_ttc__B_strikes" author="CrashScenarioReconstruction export_site_data"/>
+  <FileHeader revMajor="1" revMinor="1" date="2026-12-17T21:27:29" description="Scenarios drawn for cyc+motor__rear_end__jct__v0 / kit_counterfactual_min_ttc__B_strikes" author="CrashScenarioReconstruction simulationAPI"/>
   <ParameterValueDistribution>
     <ScenarioFile filepath="template.xosc"/>
     <Deterministic><DeterministicMultiParameterDistribution><ValueSetDistribution>
       <ParameterValueSet>
         <ParameterAssignment parameterRef="Instance" value="01"/>
-        <ParameterAssignment parameterRef="A_v0_mps" value="5.88714"/>
-        <ParameterAssignment parameterRef="A_path00_x_m" value="-18.561175154759997"/>
-        <ParameterAssignment parameterRef="A_path01_x_m" value="147.3544"/>
-        <ParameterAssignment parameterRef="A_seg00_v_mps" value="5.88714"/>
-        <ParameterAssignment parameterRef="A_seg00_dur_s" value="3.152834"/>
+        <ParameterAssignment parameterRef="A_v0_mps" value="4.51756"/>
+        <ParameterAssignment parameterRef="A_path00_x_m" value="-26.649493020399998"/>
+        <ParameterAssignment parameterRef="A_path01_x_m" value="125.40719999999999"/>
+        <ParameterAssignment parameterRef="A_seg00_v_mps" value="4.51756"/>
+        <ParameterAssignment parameterRef="A_seg00_dur_s" value="5.89909"/>
         <ParameterAssignment parameterRef="B_length_m" value="4.5"/>
         <ParameterAssignment parameterRef="B_width_m" value="1.8"/>
-        <ParameterAssignment parameterRef="B_v0_mps" value="10.9193"/>
-        <ParameterAssignment parameterRef="B_path00_x_m" value="-37.576740296199986"/>
-        <ParameterAssignment parameterRef="B_path01_x_m" value="147.3544"/>
-        <ParameterAssignment parameterRef="B_seg00_v_mps" value="10.9193"/>
-        <ParameterAssignment parameterRef="B_seg00_dur_s" value="3.152834"/>
-        <ParameterAssignment parameterRef="Scn_contact1_t_s" value="3.152834014892554"/>
-        <ParameterAssignment parameterRef="Scn_t_end_s" value="6.152834014892554"/>
+        <ParameterAssignment parameterRef="B_v0_mps" value="8.1759"/>
+        <ParameterAssignment parameterRef="B_path00_x_m" value="-51.380369931"/>
+        <ParameterAssignment parameterRef="B_path01_x_m" value="125.40720000000002"/>
+        <ParameterAssignment parameterRef="B_seg00_v_mps" value="8.1759"/>
+        <ParameterAssignment parameterRef="B_seg00_dur_s" value="5.89909"/>
+        <ParameterAssignment parameterRef="Scn_contact1_t_s" value="5.899090042114178"/>
+        <ParameterAssignment parameterRef="Scn_t_end_s" value="8.899090042114178"/>
+        <ParameterAssignment parameterRef="Env_weather" value="clear"/>
+        <ParameterAssignment parameterRef="Env_road_surface" value="dry"/>
+        <ParameterAssignment parameterRef="Env_sun_elevation_rad" value="0.38223"/>
+        <ParameterAssignment parameterRef="Env_sun_azimuth_rad" value="2.28813"/>
+        <ParameterAssignment parameterRef="Env_illuminance_lx" value="37299"/>
+        <ParameterAssignment parameterRef="Env_cloud_state" value="free"/>
+        <ParameterAssignment parameterRef="Env_visual_range_m" value="100000"/>
+        <ParameterAssignment parameterRef="Env_precipitation" value="dry"/>
+        <ParameterAssignment parameterRef="Env_precipitation_mmh" value="0"/>
       </ParameterValueSet>
       <ParameterValueSet>
         <ParameterAssignment parameterRef="Instance" value="02"/>
@@ -37,108 +46,171 @@
         <ParameterAssignment parameterRef="B_seg00_dur_s" value="3.153393"/>
         <ParameterAssignment parameterRef="Scn_contact1_t_s" value="3.153393020629859"/>
         <ParameterAssignment parameterRef="Scn_t_end_s" value="6.153393020629859"/>
+        <ParameterAssignment parameterRef="Env_weather" value="clear"/>
+        <ParameterAssignment parameterRef="Env_road_surface" value="dry"/>
+        <ParameterAssignment parameterRef="Env_sun_elevation_rad" value="0.47298"/>
+        <ParameterAssignment parameterRef="Env_sun_azimuth_rad" value="4.56578"/>
+        <ParameterAssignment parameterRef="Env_illuminance_lx" value="45554"/>
+        <ParameterAssignment parameterRef="Env_cloud_state" value="free"/>
+        <ParameterAssignment parameterRef="Env_visual_range_m" value="100000"/>
+        <ParameterAssignment parameterRef="Env_precipitation" value="dry"/>
+        <ParameterAssignment parameterRef="Env_precipitation_mmh" value="0"/>
       </ParameterValueSet>
       <ParameterValueSet>
         <ParameterAssignment parameterRef="Instance" value="03"/>
-        <ParameterAssignment parameterRef="A_v0_mps" value="1.21671"/>
-        <ParameterAssignment parameterRef="A_path00_x_m" value="-3.8408419922400014"/>
-        <ParameterAssignment parameterRef="A_path01_x_m" value="75.70912"/>
-        <ParameterAssignment parameterRef="A_seg00_v_mps" value="1.21671"/>
-        <ParameterAssignment parameterRef="A_seg00_dur_s" value="3.1567439999999998"/>
-        <ParameterAssignment parameterRef="B_length_m" value="4.5"/>
-        <ParameterAssignment parameterRef="B_width_m" value="1.8"/>
-        <ParameterAssignment parameterRef="B_v0_mps" value="1.96364"/>
-        <ParameterAssignment parameterRef="B_path00_x_m" value="-9.348708788159989"/>
-        <ParameterAssignment parameterRef="B_path01_x_m" value="75.70911999999998"/>
-        <ParameterAssignment parameterRef="B_seg00_v_mps" value="1.96364"/>
-        <ParameterAssignment parameterRef="B_seg00_dur_s" value="3.1567439999999998"/>
-        <ParameterAssignment parameterRef="Scn_contact1_t_s" value="3.1567440032958745"/>
-        <ParameterAssignment parameterRef="Scn_t_end_s" value="6.1567440032958745"/>
+        <ParameterAssignment parameterRef="A_v0_mps" value="3.98184"/>
+        <ParameterAssignment parameterRef="A_path00_x_m" value="-16.770673893599998"/>
+        <ParameterAssignment parameterRef="A_path01_x_m" value="98.48792"/>
+        <ParameterAssignment parameterRef="A_seg00_v_mps" value="3.98184"/>
+        <ParameterAssignment parameterRef="A_seg00_dur_s" value="4.21179"/>
+        <ParameterAssignment parameterRef="B_length_m" value="4.8"/>
+        <ParameterAssignment parameterRef="B_width_m" value="1.9"/>
+        <ParameterAssignment parameterRef="B_v0_mps" value="4.81099"/>
+        <ParameterAssignment parameterRef="B_path00_x_m" value="-23.562879572099998"/>
+        <ParameterAssignment parameterRef="B_path01_x_m" value="98.48792"/>
+        <ParameterAssignment parameterRef="B_seg00_v_mps" value="4.81099"/>
+        <ParameterAssignment parameterRef="B_seg00_dur_s" value="4.21179"/>
+        <ParameterAssignment parameterRef="Scn_contact1_t_s" value="4.211790008544877"/>
+        <ParameterAssignment parameterRef="Scn_t_end_s" value="7.211790008544877"/>
+        <ParameterAssignment parameterRef="Env_weather" value="clear"/>
+        <ParameterAssignment parameterRef="Env_road_surface" value="dry"/>
+        <ParameterAssignment parameterRef="Env_sun_elevation_rad" value="0.75398"/>
+        <ParameterAssignment parameterRef="Env_sun_azimuth_rad" value="4.43488"/>
+        <ParameterAssignment parameterRef="Env_illuminance_lx" value="68455"/>
+        <ParameterAssignment parameterRef="Env_cloud_state" value="free"/>
+        <ParameterAssignment parameterRef="Env_visual_range_m" value="100000"/>
+        <ParameterAssignment parameterRef="Env_precipitation" value="dry"/>
+        <ParameterAssignment parameterRef="Env_precipitation_mmh" value="0"/>
       </ParameterValueSet>
       <ParameterValueSet>
         <ParameterAssignment parameterRef="Instance" value="04"/>
-        <ParameterAssignment parameterRef="A_v0_mps" value="2.63682"/>
-        <ParameterAssignment parameterRef="A_path00_x_m" value="-8.392402138679998"/>
-        <ParameterAssignment parameterRef="A_path01_x_m" value="107.09072"/>
-        <ParameterAssignment parameterRef="A_seg00_v_mps" value="2.63682"/>
-        <ParameterAssignment parameterRef="A_seg00_dur_s" value="3.182774"/>
+        <ParameterAssignment parameterRef="A_v0_mps" value="0.446836"/>
+        <ParameterAssignment parameterRef="A_path00_x_m" value="-2.7427285199599964"/>
+        <ParameterAssignment parameterRef="A_path01_x_m" value="71.68696"/>
+        <ParameterAssignment parameterRef="A_seg00_v_mps" value="0.446836"/>
+        <ParameterAssignment parameterRef="A_seg00_dur_s" value="6.13811"/>
         <ParameterAssignment parameterRef="B_length_m" value="4.5"/>
         <ParameterAssignment parameterRef="B_width_m" value="1.8"/>
-        <ParameterAssignment parameterRef="B_v0_mps" value="5.88634"/>
-        <ParameterAssignment parameterRef="B_path00_x_m" value="-21.88488990715999"/>
-        <ParameterAssignment parameterRef="B_path01_x_m" value="107.09072"/>
-        <ParameterAssignment parameterRef="B_seg00_v_mps" value="5.88634"/>
-        <ParameterAssignment parameterRef="B_seg00_dur_s" value="3.182774"/>
-        <ParameterAssignment parameterRef="Scn_contact1_t_s" value="3.1827740478515385"/>
-        <ParameterAssignment parameterRef="Scn_t_end_s" value="6.182774047851538"/>
+        <ParameterAssignment parameterRef="B_v0_mps" value="1.46087"/>
+        <ParameterAssignment parameterRef="B_path00_x_m" value="-12.116980755699991"/>
+        <ParameterAssignment parameterRef="B_path01_x_m" value="71.68696"/>
+        <ParameterAssignment parameterRef="B_seg00_v_mps" value="1.46087"/>
+        <ParameterAssignment parameterRef="B_seg00_dur_s" value="6.13811"/>
+        <ParameterAssignment parameterRef="Scn_contact1_t_s" value="6.1381100463866325"/>
+        <ParameterAssignment parameterRef="Scn_t_end_s" value="9.138110046386632"/>
+        <ParameterAssignment parameterRef="Env_weather" value="clear"/>
+        <ParameterAssignment parameterRef="Env_road_surface" value="dry"/>
+        <ParameterAssignment parameterRef="Env_sun_elevation_rad" value="0.13439"/>
+        <ParameterAssignment parameterRef="Env_sun_azimuth_rad" value="4.82933"/>
+        <ParameterAssignment parameterRef="Env_illuminance_lx" value="13399"/>
+        <ParameterAssignment parameterRef="Env_cloud_state" value="free"/>
+        <ParameterAssignment parameterRef="Env_visual_range_m" value="100000"/>
+        <ParameterAssignment parameterRef="Env_precipitation" value="dry"/>
+        <ParameterAssignment parameterRef="Env_precipitation_mmh" value="0"/>
       </ParameterValueSet>
       <ParameterValueSet>
         <ParameterAssignment parameterRef="Instance" value="05"/>
-        <ParameterAssignment parameterRef="A_v0_mps" value="2.58979"/>
-        <ParameterAssignment parameterRef="A_path00_x_m" value="-8.268725538429997"/>
-        <ParameterAssignment parameterRef="A_path01_x_m" value="85.0976"/>
-        <ParameterAssignment parameterRef="A_seg00_v_mps" value="2.58979"/>
-        <ParameterAssignment parameterRef="A_seg00_dur_s" value="3.192817"/>
+        <ParameterAssignment parameterRef="A_v0_mps" value="0.521108"/>
+        <ParameterAssignment parameterRef="A_path00_x_m" value="-4.498506498639998"/>
+        <ParameterAssignment parameterRef="A_path01_x_m" value="69.67184"/>
+        <ParameterAssignment parameterRef="A_seg00_v_mps" value="0.521108"/>
+        <ParameterAssignment parameterRef="A_seg00_dur_s" value="8.63258"/>
         <ParameterAssignment parameterRef="B_length_m" value="4.5"/>
         <ParameterAssignment parameterRef="B_width_m" value="1.8"/>
-        <ParameterAssignment parameterRef="B_v0_mps" value="3.1372"/>
-        <ParameterAssignment parameterRef="B_path00_x_m" value="-13.166505492399992"/>
-        <ParameterAssignment parameterRef="B_path01_x_m" value="85.0976"/>
-        <ParameterAssignment parameterRef="B_seg00_v_mps" value="3.1372"/>
-        <ParameterAssignment parameterRef="B_seg00_dur_s" value="3.192817"/>
-        <ParameterAssignment parameterRef="Scn_contact1_t_s" value="3.192817001342749"/>
-        <ParameterAssignment parameterRef="Scn_t_end_s" value="6.192817001342749"/>
+        <ParameterAssignment parameterRef="B_v0_mps" value="1.20898"/>
+        <ParameterAssignment parameterRef="B_path00_x_m" value="-13.58661656839999"/>
+        <ParameterAssignment parameterRef="B_path01_x_m" value="69.67184"/>
+        <ParameterAssignment parameterRef="B_seg00_v_mps" value="1.20898"/>
+        <ParameterAssignment parameterRef="B_seg00_dur_s" value="8.63258"/>
+        <ParameterAssignment parameterRef="Scn_contact1_t_s" value="8.632580032348494"/>
+        <ParameterAssignment parameterRef="Scn_t_end_s" value="11.632580032348494"/>
+        <ParameterAssignment parameterRef="Env_weather" value="clear"/>
+        <ParameterAssignment parameterRef="Env_road_surface" value="dry"/>
+        <ParameterAssignment parameterRef="Env_sun_elevation_rad" value="0.41713"/>
+        <ParameterAssignment parameterRef="Env_sun_azimuth_rad" value="1.63537"/>
+        <ParameterAssignment parameterRef="Env_illuminance_lx" value="40514"/>
+        <ParameterAssignment parameterRef="Env_cloud_state" value="free"/>
+        <ParameterAssignment parameterRef="Env_visual_range_m" value="100000"/>
+        <ParameterAssignment parameterRef="Env_precipitation" value="dry"/>
+        <ParameterAssignment parameterRef="Env_precipitation_mmh" value="0"/>
       </ParameterValueSet>
       <ParameterValueSet>
         <ParameterAssignment parameterRef="Instance" value="06"/>
-        <ParameterAssignment parameterRef="A_v0_mps" value="0.845658"/>
-        <ParameterAssignment parameterRef="A_path00_x_m" value="-2.7772102159560035"/>
-        <ParameterAssignment parameterRef="A_path01_x_m" value="98.37183999999999"/>
-        <ParameterAssignment parameterRef="A_seg00_v_mps" value="0.845658"/>
-        <ParameterAssignment parameterRef="A_seg00_dur_s" value="3.284082"/>
-        <ParameterAssignment parameterRef="B_length_m" value="4.8"/>
-        <ParameterAssignment parameterRef="B_width_m" value="1.9"/>
-        <ParameterAssignment parameterRef="B_v0_mps" value="4.79648"/>
-        <ParameterAssignment parameterRef="B_path00_x_m" value="-19.052033631359997"/>
-        <ParameterAssignment parameterRef="B_path01_x_m" value="98.37183999999999"/>
-        <ParameterAssignment parameterRef="B_seg00_v_mps" value="4.79648"/>
-        <ParameterAssignment parameterRef="B_seg00_dur_s" value="3.284082"/>
-        <ParameterAssignment parameterRef="Scn_contact1_t_s" value="3.284082031249974"/>
-        <ParameterAssignment parameterRef="Scn_t_end_s" value="6.284082031249974"/>
+        <ParameterAssignment parameterRef="A_v0_mps" value="0.47703"/>
+        <ParameterAssignment parameterRef="A_path00_x_m" value="-2.289061847100001"/>
+        <ParameterAssignment parameterRef="A_path01_x_m" value="219.81039999999996"/>
+        <ParameterAssignment parameterRef="A_seg00_v_mps" value="0.47703"/>
+        <ParameterAssignment parameterRef="A_seg00_dur_s" value="4.79857"/>
+        <ParameterAssignment parameterRef="B_length_m" value="4.5"/>
+        <ParameterAssignment parameterRef="B_width_m" value="1.8"/>
+        <ParameterAssignment parameterRef="B_v0_mps" value="19.9763"/>
+        <ParameterAssignment parameterRef="B_path00_x_m" value="-99.00767389099998"/>
+        <ParameterAssignment parameterRef="B_path01_x_m" value="219.81040000000002"/>
+        <ParameterAssignment parameterRef="B_seg00_v_mps" value="19.9763"/>
+        <ParameterAssignment parameterRef="B_seg00_dur_s" value="4.79857"/>
+        <ParameterAssignment parameterRef="Scn_contact1_t_s" value="4.798570022582949"/>
+        <ParameterAssignment parameterRef="Scn_t_end_s" value="7.798570022582949"/>
+        <ParameterAssignment parameterRef="Env_weather" value="clear"/>
+        <ParameterAssignment parameterRef="Env_road_surface" value="dry"/>
+        <ParameterAssignment parameterRef="Env_sun_elevation_rad" value="0.49916"/>
+        <ParameterAssignment parameterRef="Env_sun_azimuth_rad" value="3.11367"/>
+        <ParameterAssignment parameterRef="Env_illuminance_lx" value="47869"/>
+        <ParameterAssignment parameterRef="Env_cloud_state" value="free"/>
+        <ParameterAssignment parameterRef="Env_visual_range_m" value="100000"/>
+        <ParameterAssignment parameterRef="Env_precipitation" value="dry"/>
+        <ParameterAssignment parameterRef="Env_precipitation_mmh" value="0"/>
       </ParameterValueSet>
       <ParameterValueSet>
         <ParameterAssignment parameterRef="Instance" value="07"/>
-        <ParameterAssignment parameterRef="A_v0_mps" value="1.74885"/>
-        <ParameterAssignment parameterRef="A_path00_x_m" value="-5.869876865850003"/>
-        <ParameterAssignment parameterRef="A_path01_x_m" value="147.76080000000002"/>
-        <ParameterAssignment parameterRef="A_seg00_v_mps" value="1.74885"/>
-        <ParameterAssignment parameterRef="A_seg00_dur_s" value="3.356421"/>
+        <ParameterAssignment parameterRef="A_v0_mps" value="0.467836"/>
+        <ParameterAssignment parameterRef="A_path00_x_m" value="-2.4543986500800017"/>
+        <ParameterAssignment parameterRef="A_path01_x_m" value="87.00768"/>
+        <ParameterAssignment parameterRef="A_seg00_v_mps" value="0.467836"/>
+        <ParameterAssignment parameterRef="A_seg00_dur_s" value="5.2462800000000005"/>
         <ParameterAssignment parameterRef="B_length_m" value="4.5"/>
         <ParameterAssignment parameterRef="B_width_m" value="1.8"/>
-        <ParameterAssignment parameterRef="B_v0_mps" value="10.9701"/>
-        <ParameterAssignment parameterRef="B_path00_x_m" value="-39.97027401209999"/>
-        <ParameterAssignment parameterRef="B_path01_x_m" value="147.76080000000002"/>
-        <ParameterAssignment parameterRef="B_seg00_v_mps" value="10.9701"/>
-        <ParameterAssignment parameterRef="B_seg00_dur_s" value="3.356421"/>
-        <ParameterAssignment parameterRef="Scn_contact1_t_s" value="3.3564210510253636"/>
-        <ParameterAssignment parameterRef="Scn_t_end_s" value="6.356421051025364"/>
+        <ParameterAssignment parameterRef="B_v0_mps" value="3.37596"/>
+        <ParameterAssignment parameterRef="B_path00_x_m" value="-20.861231428799993"/>
+        <ParameterAssignment parameterRef="B_path01_x_m" value="87.00768"/>
+        <ParameterAssignment parameterRef="B_seg00_v_mps" value="3.37596"/>
+        <ParameterAssignment parameterRef="B_seg00_dur_s" value="5.2462800000000005"/>
+        <ParameterAssignment parameterRef="Scn_contact1_t_s" value="5.246280059814385"/>
+        <ParameterAssignment parameterRef="Scn_t_end_s" value="8.246280059814385"/>
+        <ParameterAssignment parameterRef="Env_weather" value="clear"/>
+        <ParameterAssignment parameterRef="Env_road_surface" value="dry"/>
+        <ParameterAssignment parameterRef="Env_sun_elevation_rad" value="0.00175"/>
+        <ParameterAssignment parameterRef="Env_sun_azimuth_rad" value="2.42601"/>
+        <ParameterAssignment parameterRef="Env_illuminance_lx" value="175"/>
+        <ParameterAssignment parameterRef="Env_cloud_state" value="free"/>
+        <ParameterAssignment parameterRef="Env_visual_range_m" value="100000"/>
+        <ParameterAssignment parameterRef="Env_precipitation" value="dry"/>
+        <ParameterAssignment parameterRef="Env_precipitation_mmh" value="0"/>
       </ParameterValueSet>
       <ParameterValueSet>
         <ParameterAssignment parameterRef="Instance" value="08"/>
-        <ParameterAssignment parameterRef="A_v0_mps" value="1.23272"/>
-        <ParameterAssignment parameterRef="A_path00_x_m" value="-4.6767855900000015"/>
-        <ParameterAssignment parameterRef="A_path01_x_m" value="80.32136"/>
-        <ParameterAssignment parameterRef="A_seg00_v_mps" value="1.23272"/>
-        <ParameterAssignment parameterRef="A_seg00_dur_s" value="3.793875"/>
+        <ParameterAssignment parameterRef="A_v0_mps" value="5.13748"/>
+        <ParameterAssignment parameterRef="A_path00_x_m" value="-33.1623306504"/>
+        <ParameterAssignment parameterRef="A_path01_x_m" value="162.36079999999998"/>
+        <ParameterAssignment parameterRef="A_seg00_v_mps" value="5.13748"/>
+        <ParameterAssignment parameterRef="A_seg00_dur_s" value="6.45498"/>
         <ParameterAssignment parameterRef="B_length_m" value="4.5"/>
         <ParameterAssignment parameterRef="B_width_m" value="1.8"/>
-        <ParameterAssignment parameterRef="B_v0_mps" value="2.54017"/>
-        <ParameterAssignment parameterRef="B_path00_x_m" value="-12.787087458749994"/>
-        <ParameterAssignment parameterRef="B_path01_x_m" value="80.32136"/>
-        <ParameterAssignment parameterRef="B_seg00_v_mps" value="2.54017"/>
-        <ParameterAssignment parameterRef="B_seg00_dur_s" value="3.793875"/>
-        <ParameterAssignment parameterRef="Scn_contact1_t_s" value="3.79387504577633"/>
-        <ParameterAssignment parameterRef="Scn_t_end_s" value="6.79387504577633"/>
+        <ParameterAssignment parameterRef="B_v0_mps" value="12.7951"/>
+        <ParameterAssignment parameterRef="B_path00_x_m" value="-85.74211459799999"/>
+        <ParameterAssignment parameterRef="B_path01_x_m" value="162.36079999999998"/>
+        <ParameterAssignment parameterRef="B_seg00_v_mps" value="12.7951"/>
+        <ParameterAssignment parameterRef="B_seg00_dur_s" value="6.45498"/>
+        <ParameterAssignment parameterRef="Scn_contact1_t_s" value="6.454980010986235"/>
+        <ParameterAssignment parameterRef="Scn_t_end_s" value="9.454980010986235"/>
+        <ParameterAssignment parameterRef="Env_weather" value="rain"/>
+        <ParameterAssignment parameterRef="Env_road_surface" value="wet"/>
+        <ParameterAssignment parameterRef="Env_sun_elevation_rad" value="-0.14137"/>
+        <ParameterAssignment parameterRef="Env_sun_azimuth_rad" value="0.59516"/>
+        <ParameterAssignment parameterRef="Env_illuminance_lx" value="0"/>
+        <ParameterAssignment parameterRef="Env_cloud_state" value="rainy"/>
+        <ParameterAssignment parameterRef="Env_visual_range_m" value="5000"/>
+        <ParameterAssignment parameterRef="Env_precipitation" value="rain"/>
+        <ParameterAssignment parameterRef="Env_precipitation_mmh" value="5"/>
       </ParameterValueSet>
     </ValueSetDistribution></DeterministicMultiParameterDistribution></Deterministic>
   </ParameterValueDistribution>

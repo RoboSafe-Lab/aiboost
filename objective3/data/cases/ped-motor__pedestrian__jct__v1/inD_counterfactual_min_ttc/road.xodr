@@ -1,18 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <OpenDRIVE>
-  <header revMajor="1" revMinor="7" name="ped-motor__pedestrian__jct__v1__inD_counterfactual_min_ttc" version="1.00" north="70.142674" south="-38.25" east="48.25" west="-72.226549"/>
-  <road name="road_4_0" length="70.676549" id="0" junction="-1" rule="RHT">
+  <header revMajor="1" revMinor="7" name="left_turn_crosswalk" version="1.00" north="171.000701" south="-148.25" east="158.25" west="-298.292037"/>
+  <road name="road_4_0" length="296.742037" id="0" junction="-1" rule="RHT">
     <link><successor elementType="junction" elementId="0"/></link>
     <type s="0" type="town"/>
     <planView>
-      <geometry s="0" x="-72.226549" y="1.75" hdg="0.000000000" length="70.676549"><line/></geometry>
+      <geometry s="0" x="-298.292037" y="1.75" hdg="0.000000000" length="296.742037"><line/></geometry>
     </planView>
     <elevationProfile><elevation s="0" a="0" b="0" c="0" d="0"/></elevationProfile>
     <lateralProfile/>
     <lanes>
       <laneSection s="0">
         <left>
-          <lane id="2" type="sidewalk" level="false"><link></link><width sOffset="0" a="5" b="0" c="0" d="0"/></lane>
+          <lane id="2" type="sidewalk" level="false"><link></link><width sOffset="0" a="3.25" b="0" c="0" d="0"/></lane>
           <lane id="1" type="driving" level="false"><link></link><width sOffset="0" a="3.5" b="0" c="0" d="0"/><roadMark sOffset="0" type="solid" weight="standard" color="white" width="0.12" laneChange="none"/></lane>
         </left>
         <center>
@@ -20,30 +20,30 @@
         </center>
         <right>
           <lane id="-1" type="driving" level="false"><link></link><width sOffset="0" a="3.5" b="0" c="0" d="0"/><roadMark sOffset="0" type="solid" weight="standard" color="white" width="0.12" laneChange="none"/></lane>
-          <lane id="-2" type="sidewalk" level="false"><link></link><width sOffset="0" a="5" b="0" c="0" d="0"/></lane>
+          <lane id="-2" type="sidewalk" level="false"><link></link><width sOffset="0" a="3.25" b="0" c="0" d="0"/></lane>
         </right>
       </laneSection>
     </lanes>
     <objects>
-      <object id="9" name="stop_line" type="roadMark" s="69.426549" t="-1.75" zOffset="0" validLength="0" orientation="none" hdg="0" pitch="0" roll="0" length="0.5" width="3.26" height="0.003"><outlines><outline id="0" closed="true" outer="true" fillType="concrete"><cornerLocal u="-0.25" v="-1.63" z="0" height="0.003" id="0"/><cornerLocal u="0" v="-1.63" z="0" height="0.003" id="1"/><cornerLocal u="0.25" v="-1.63" z="0" height="0.003" id="2"/><cornerLocal u="0.25" v="1.63" z="0" height="0.003" id="3"/><cornerLocal u="0" v="1.63" z="0" height="0.003" id="4"/><cornerLocal u="-0.25" v="1.63" z="0" height="0.003" id="5"/></outline></outlines><markings><marking color="white" weight="standard" width="0.5" zOffset="0.005" lineLength="3.26" spaceLength="0" startOffset="0" stopOffset="0"><cornerReference id="1"/><cornerReference id="4"/></marking></markings></object>
-      <object id="10" name="pole" type="pole" s="69.676549" t="-4" zOffset="0" validLength="0" orientation="none" hdg="0" pitch="0" roll="0" radius="0.05" height="3.2"/>
+      <object id="9" name="stop_line" type="roadMark" s="295.492037" t="-1.75" zOffset="0" validLength="0" orientation="none" hdg="0" pitch="0" roll="0" length="0.5" width="3.26" height="0.003"><outlines><outline id="0" closed="true" outer="true" fillType="concrete"><cornerLocal u="-0.25" v="-1.63" z="0" height="0.003" id="0"/><cornerLocal u="0" v="-1.63" z="0" height="0.003" id="1"/><cornerLocal u="0.25" v="-1.63" z="0" height="0.003" id="2"/><cornerLocal u="0.25" v="1.63" z="0" height="0.003" id="3"/><cornerLocal u="0" v="1.63" z="0" height="0.003" id="4"/><cornerLocal u="-0.25" v="1.63" z="0" height="0.003" id="5"/></outline></outlines><markings><marking color="white" weight="standard" width="0.5" zOffset="0.005" lineLength="3.26" spaceLength="0" startOffset="0" stopOffset="0"><cornerReference id="1"/><cornerReference id="4"/></marking></markings></object>
+      <object id="10" name="pole" type="pole" s="295.742037" t="-4" zOffset="0" validLength="0" orientation="none" hdg="0" pitch="0" roll="0" radius="0.05" height="3.2"/>
     </objects>
     <signals>
-      <signal id="11" name="traffic_light" s="69.596549" t="-4" zOffset="2.3" hOffset="0" pitch="0" roll="0" orientation="+" dynamic="yes" country="OpenDRIVE" type="1000001" subtype="-1" width="0.3" height="0.9"><validity fromLane="-1" toLane="-1"/></signal>
+      <signal id="11" name="traffic_light" s="295.662037" t="-4" zOffset="2.3" hOffset="0" pitch="0" roll="0" orientation="+" dynamic="yes" country="OpenDRIVE" type="1000001" subtype="-1" width="0.3" height="0.9"><validity fromLane="-1" toLane="-1"/></signal>
     </signals>
   </road>
-  <road name="road_4_1" length="30.2" id="1" junction="-1" rule="RHT">
+  <road name="road_4_1" length="140.2" id="1" junction="-1" rule="RHT">
     <link><predecessor elementType="junction" elementId="0"/></link>
     <type s="0" type="town"/>
     <planView>
-      <geometry s="0" x="18.05" y="1.75" hdg="0.000000000" length="30.2"><line/></geometry>
+      <geometry s="0" x="18.05" y="1.75" hdg="0.000000000" length="140.2"><line/></geometry>
     </planView>
     <elevationProfile><elevation s="0" a="0" b="0" c="0" d="0"/></elevationProfile>
     <lateralProfile/>
     <lanes>
       <laneSection s="0">
         <left>
-          <lane id="2" type="sidewalk" level="false"><link></link><width sOffset="0" a="5" b="0" c="0" d="0"/></lane>
+          <lane id="2" type="sidewalk" level="false"><link></link><width sOffset="0" a="3.25" b="0" c="0" d="0"/></lane>
           <lane id="1" type="driving" level="false"><link></link><width sOffset="0" a="3.5" b="0" c="0" d="0"/><roadMark sOffset="0" type="solid" weight="standard" color="white" width="0.12" laneChange="none"/></lane>
         </left>
         <center>
@@ -51,7 +51,7 @@
         </center>
         <right>
           <lane id="-1" type="driving" level="false"><link></link><width sOffset="0" a="3.5" b="0" c="0" d="0"/><roadMark sOffset="0" type="solid" weight="standard" color="white" width="0.12" laneChange="none"/></lane>
-          <lane id="-2" type="sidewalk" level="false"><link></link><width sOffset="0" a="5" b="0" c="0" d="0"/></lane>
+          <lane id="-2" type="sidewalk" level="false"><link></link><width sOffset="0" a="3.25" b="0" c="0" d="0"/></lane>
         </right>
       </laneSection>
     </lanes>
@@ -63,18 +63,18 @@
       <signal id="14" name="traffic_light" s="1.08" t="4" zOffset="2.3" hOffset="0" pitch="0" roll="0" orientation="-" dynamic="yes" country="OpenDRIVE" type="1000001" subtype="-1" width="0.3" height="0.9"><validity fromLane="1" toLane="1"/></signal>
     </signals>
   </road>
-  <road name="road_5_2" length="30.2" id="2" junction="-1" rule="RHT">
+  <road name="road_5_2" length="140.2" id="2" junction="-1" rule="RHT">
     <link><successor elementType="junction" elementId="0"/></link>
     <type s="0" type="town"/>
     <planView>
-      <geometry s="0" x="8.25" y="-38.25" hdg="1.570796327" length="30.2"><line/></geometry>
+      <geometry s="0" x="8.25" y="-148.25" hdg="1.570796327" length="140.2"><line/></geometry>
     </planView>
     <elevationProfile><elevation s="0" a="0" b="0" c="0" d="0"/></elevationProfile>
     <lateralProfile/>
     <lanes>
       <laneSection s="0">
         <left>
-          <lane id="2" type="sidewalk" level="false"><link></link><width sOffset="0" a="5" b="0" c="0" d="0"/></lane>
+          <lane id="2" type="sidewalk" level="false"><link></link><width sOffset="0" a="3.25" b="0" c="0" d="0"/></lane>
           <lane id="1" type="driving" level="false"><link></link><width sOffset="0" a="3.5" b="0" c="0" d="0"/><roadMark sOffset="0" type="solid" weight="standard" color="white" width="0.12" laneChange="none"/></lane>
         </left>
         <center>
@@ -82,30 +82,30 @@
         </center>
         <right>
           <lane id="-1" type="driving" level="false"><link></link><width sOffset="0" a="3.5" b="0" c="0" d="0"/><roadMark sOffset="0" type="solid" weight="standard" color="white" width="0.12" laneChange="none"/></lane>
-          <lane id="-2" type="sidewalk" level="false"><link></link><width sOffset="0" a="5" b="0" c="0" d="0"/></lane>
+          <lane id="-2" type="sidewalk" level="false"><link></link><width sOffset="0" a="3.25" b="0" c="0" d="0"/></lane>
         </right>
       </laneSection>
     </lanes>
     <objects>
-      <object id="15" name="stop_line" type="roadMark" s="28.95" t="-1.75" zOffset="0" validLength="0" orientation="none" hdg="0" pitch="0" roll="0" length="0.5" width="3.26" height="0.003"><outlines><outline id="0" closed="true" outer="true" fillType="concrete"><cornerLocal u="-0.25" v="-1.63" z="0" height="0.003" id="0"/><cornerLocal u="0" v="-1.63" z="0" height="0.003" id="1"/><cornerLocal u="0.25" v="-1.63" z="0" height="0.003" id="2"/><cornerLocal u="0.25" v="1.63" z="0" height="0.003" id="3"/><cornerLocal u="0" v="1.63" z="0" height="0.003" id="4"/><cornerLocal u="-0.25" v="1.63" z="0" height="0.003" id="5"/></outline></outlines><markings><marking color="white" weight="standard" width="0.5" zOffset="0.005" lineLength="3.26" spaceLength="0" startOffset="0" stopOffset="0"><cornerReference id="1"/><cornerReference id="4"/></marking></markings></object>
-      <object id="16" name="pole" type="pole" s="29.2" t="-4" zOffset="0" validLength="0" orientation="none" hdg="0" pitch="0" roll="0" radius="0.05" height="3.2"/>
+      <object id="15" name="stop_line" type="roadMark" s="138.95" t="-1.75" zOffset="0" validLength="0" orientation="none" hdg="0" pitch="0" roll="0" length="0.5" width="3.26" height="0.003"><outlines><outline id="0" closed="true" outer="true" fillType="concrete"><cornerLocal u="-0.25" v="-1.63" z="0" height="0.003" id="0"/><cornerLocal u="0" v="-1.63" z="0" height="0.003" id="1"/><cornerLocal u="0.25" v="-1.63" z="0" height="0.003" id="2"/><cornerLocal u="0.25" v="1.63" z="0" height="0.003" id="3"/><cornerLocal u="0" v="1.63" z="0" height="0.003" id="4"/><cornerLocal u="-0.25" v="1.63" z="0" height="0.003" id="5"/></outline></outlines><markings><marking color="white" weight="standard" width="0.5" zOffset="0.005" lineLength="3.26" spaceLength="0" startOffset="0" stopOffset="0"><cornerReference id="1"/><cornerReference id="4"/></marking></markings></object>
+      <object id="16" name="pole" type="pole" s="139.2" t="-4" zOffset="0" validLength="0" orientation="none" hdg="0" pitch="0" roll="0" radius="0.05" height="3.2"/>
     </objects>
     <signals>
-      <signal id="17" name="traffic_light" s="29.12" t="-4" zOffset="2.3" hOffset="0" pitch="0" roll="0" orientation="+" dynamic="yes" country="OpenDRIVE" type="1000001" subtype="-1" width="0.3" height="0.9"><validity fromLane="-1" toLane="-1"/></signal>
+      <signal id="17" name="traffic_light" s="139.12" t="-4" zOffset="2.3" hOffset="0" pitch="0" roll="0" orientation="+" dynamic="yes" country="OpenDRIVE" type="1000001" subtype="-1" width="0.3" height="0.9"><validity fromLane="-1" toLane="-1"/></signal>
     </signals>
   </road>
-  <road name="road_5_3" length="58.592674" id="3" junction="-1" rule="RHT">
+  <road name="road_5_3" length="159.450701" id="3" junction="-1" rule="RHT">
     <link><predecessor elementType="junction" elementId="0"/></link>
     <type s="0" type="town"/>
     <planView>
-      <geometry s="0" x="8.25" y="11.55" hdg="1.570796327" length="58.592674"><line/></geometry>
+      <geometry s="0" x="8.25" y="11.55" hdg="1.570796327" length="159.450701"><line/></geometry>
     </planView>
     <elevationProfile><elevation s="0" a="0" b="0" c="0" d="0"/></elevationProfile>
     <lateralProfile/>
     <lanes>
       <laneSection s="0">
         <left>
-          <lane id="2" type="sidewalk" level="false"><link></link><width sOffset="0" a="5" b="0" c="0" d="0"/></lane>
+          <lane id="2" type="sidewalk" level="false"><link></link><width sOffset="0" a="3.25" b="0" c="0" d="0"/></lane>
           <lane id="1" type="driving" level="false"><link></link><width sOffset="0" a="3.5" b="0" c="0" d="0"/><roadMark sOffset="0" type="solid" weight="standard" color="white" width="0.12" laneChange="none"/></lane>
         </left>
         <center>
@@ -113,7 +113,7 @@
         </center>
         <right>
           <lane id="-1" type="driving" level="false"><link></link><width sOffset="0" a="3.5" b="0" c="0" d="0"/><roadMark sOffset="0" type="solid" weight="standard" color="white" width="0.12" laneChange="none"/></lane>
-          <lane id="-2" type="sidewalk" level="false"><link></link><width sOffset="0" a="5" b="0" c="0" d="0"/></lane>
+          <lane id="-2" type="sidewalk" level="false"><link></link><width sOffset="0" a="3.25" b="0" c="0" d="0"/></lane>
         </right>
       </laneSection>
     </lanes>
@@ -167,7 +167,7 @@
         </center>
         <right>
           <lane id="-1" type="driving" level="false"><link><predecessor id="-1"/><successor id="1"/></link><width sOffset="0" a="3.5" b="0" c="0" d="0"/><roadMark sOffset="0" type="solid" weight="standard" color="white" width="0.12" laneChange="none"/></lane>
-          <lane id="-2" type="sidewalk" level="false"><link><predecessor id="-2"/><successor id="2"/></link><width sOffset="0" a="5" b="0" c="0" d="0"/></lane>
+          <lane id="-2" type="sidewalk" level="false"><link><predecessor id="-2"/><successor id="2"/></link><width sOffset="0" a="3.25" b="0" c="0" d="0"/></lane>
         </right>
       </laneSection>
     </lanes>
@@ -244,7 +244,7 @@
         </center>
         <right>
           <lane id="-1" type="driving" level="false"><link><predecessor id="1"/><successor id="-1"/></link><width sOffset="0" a="3.5" b="0" c="0" d="0"/><roadMark sOffset="0" type="solid" weight="standard" color="white" width="0.12" laneChange="none"/></lane>
-          <lane id="-2" type="sidewalk" level="false"><link><predecessor id="2"/><successor id="-2"/></link><width sOffset="0" a="5" b="0" c="0" d="0"/></lane>
+          <lane id="-2" type="sidewalk" level="false"><link><predecessor id="2"/><successor id="-2"/></link><width sOffset="0" a="3.25" b="0" c="0" d="0"/></lane>
         </right>
       </laneSection>
     </lanes>
@@ -283,7 +283,7 @@
         </center>
         <right>
           <lane id="-1" type="driving" level="false"><link><predecessor id="-1"/><successor id="-1"/></link><width sOffset="0" a="3.5" b="0" c="0" d="0"/><roadMark sOffset="0" type="solid" weight="standard" color="white" width="0.12" laneChange="none"/></lane>
-          <lane id="-2" type="sidewalk" level="false"><link><predecessor id="-2"/><successor id="-2"/></link><width sOffset="0" a="5" b="0" c="0" d="0"/></lane>
+          <lane id="-2" type="sidewalk" level="false"><link><predecessor id="-2"/><successor id="-2"/></link><width sOffset="0" a="3.25" b="0" c="0" d="0"/></lane>
         </right>
       </laneSection>
     </lanes>
@@ -322,7 +322,7 @@
         </center>
         <right>
           <lane id="-1" type="driving" level="false"><link><predecessor id="1"/><successor id="1"/></link><width sOffset="0" a="3.5" b="0" c="0" d="0"/><roadMark sOffset="0" type="solid" weight="standard" color="white" width="0.12" laneChange="none"/></lane>
-          <lane id="-2" type="sidewalk" level="false"><link><predecessor id="2"/><successor id="2"/></link><width sOffset="0" a="5" b="0" c="0" d="0"/></lane>
+          <lane id="-2" type="sidewalk" level="false"><link><predecessor id="2"/><successor id="2"/></link><width sOffset="0" a="3.25" b="0" c="0" d="0"/></lane>
         </right>
       </laneSection>
     </lanes>

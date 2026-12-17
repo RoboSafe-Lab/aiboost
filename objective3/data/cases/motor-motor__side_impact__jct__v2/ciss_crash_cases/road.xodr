@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <OpenDRIVE>
-  <header revMajor="1" revMinor="7" name="motor-motor__side_impact__jct__v2__ciss_crash_cases" version="1.00" north="1.75" south="-96.868121" east="124.819178" west="-169.577401"/>
-  <road name="road_2_0" length="155.501459" id="0" junction="-1" rule="RHT">
+  <header revMajor="1" revMinor="7" name="side_road_right_turn" version="1.00" north="1.75" south="-322.088496" east="155" west="-320"/>
+  <road name="road_2_0" length="305.924058" id="0" junction="-1" rule="RHT">
     <link><successor elementType="junction" elementId="0"/></link>
     <type s="0" type="town"/>
     <planView>
-      <geometry s="0" x="-169.577401" y="1.75" hdg="0.000000000" length="155.501459"><line/></geometry>
+      <geometry s="0" x="-320" y="1.75" hdg="0.000000000" length="305.924058"><line/></geometry>
     </planView>
     <elevationProfile><elevation s="0" a="0" b="0" c="0" d="0"/></elevationProfile>
     <lateralProfile/>
@@ -23,11 +23,11 @@
       </laneSection>
     </lanes>
   </road>
-  <road name="road_2_1" length="119.29512" id="1" junction="-1" rule="RHT">
+  <road name="road_2_1" length="149.475942" id="1" junction="-1" rule="RHT">
     <link><predecessor elementType="junction" elementId="0"/></link>
     <type s="0" type="town"/>
     <planView>
-      <geometry s="0" x="5.524058" y="1.75" hdg="0.000000000" length="119.29512"><line/></geometry>
+      <geometry s="0" x="5.524058" y="1.75" hdg="0.000000000" length="149.475942"><line/></geometry>
     </planView>
     <elevationProfile><elevation s="0" a="0" b="0" c="0" d="0"/></elevationProfile>
     <lateralProfile/>
@@ -45,11 +45,11 @@
       </laneSection>
     </lanes>
   </road>
-  <road name="road_3_2" length="88.818121" id="2" junction="-1" rule="RHT">
+  <road name="road_3_2" length="314.038496" id="2" junction="-1" rule="RHT">
     <link><successor elementType="junction" elementId="0"/></link>
     <type s="0" type="town"/>
     <planView>
-      <geometry s="0" x="-4.275942" y="-96.868121" hdg="1.570796327" length="88.818121"><line/></geometry>
+      <geometry s="0" x="-4.275942" y="-322.088496" hdg="1.570796327" length="314.038496"><line/></geometry>
     </planView>
     <elevationProfile><elevation s="0" a="0" b="0" c="0" d="0"/></elevationProfile>
     <lateralProfile/>
@@ -67,15 +67,15 @@
       </laneSection>
     </lanes>
     <objects>
-      <object id="1" name="give_way_line" type="roadMark" s="87.568121" t="-3.25" zOffset="0" validLength="0" orientation="none" hdg="0" pitch="0" roll="0" length="0.25" width="0.5" height="0.003"><outlines><outline id="0" closed="true" outer="true" fillType="concrete"><cornerLocal u="-0.125" v="-0.25" z="0" height="0.003" id="0"/><cornerLocal u="0" v="-0.25" z="0" height="0.003" id="1"/><cornerLocal u="0.125" v="-0.25" z="0" height="0.003" id="2"/><cornerLocal u="0.125" v="0.25" z="0" height="0.003" id="3"/><cornerLocal u="0" v="0.25" z="0" height="0.003" id="4"/><cornerLocal u="-0.125" v="0.25" z="0" height="0.003" id="5"/></outline></outlines><markings><marking color="white" weight="standard" width="0.25" zOffset="0.005" lineLength="0.5" spaceLength="0" startOffset="0" stopOffset="0"><cornerReference id="1"/><cornerReference id="4"/></marking></markings></object>
-      <object id="2" name="give_way_line" type="roadMark" s="87.568121" t="-2.5" zOffset="0" validLength="0" orientation="none" hdg="0" pitch="0" roll="0" length="0.25" width="0.5" height="0.003"><outlines><outline id="0" closed="true" outer="true" fillType="concrete"><cornerLocal u="-0.125" v="-0.25" z="0" height="0.003" id="0"/><cornerLocal u="0" v="-0.25" z="0" height="0.003" id="1"/><cornerLocal u="0.125" v="-0.25" z="0" height="0.003" id="2"/><cornerLocal u="0.125" v="0.25" z="0" height="0.003" id="3"/><cornerLocal u="0" v="0.25" z="0" height="0.003" id="4"/><cornerLocal u="-0.125" v="0.25" z="0" height="0.003" id="5"/></outline></outlines><markings><marking color="white" weight="standard" width="0.25" zOffset="0.005" lineLength="0.5" spaceLength="0" startOffset="0" stopOffset="0"><cornerReference id="1"/><cornerReference id="4"/></marking></markings></object>
-      <object id="3" name="give_way_line" type="roadMark" s="87.568121" t="-1.75" zOffset="0" validLength="0" orientation="none" hdg="0" pitch="0" roll="0" length="0.25" width="0.5" height="0.003"><outlines><outline id="0" closed="true" outer="true" fillType="concrete"><cornerLocal u="-0.125" v="-0.25" z="0" height="0.003" id="0"/><cornerLocal u="0" v="-0.25" z="0" height="0.003" id="1"/><cornerLocal u="0.125" v="-0.25" z="0" height="0.003" id="2"/><cornerLocal u="0.125" v="0.25" z="0" height="0.003" id="3"/><cornerLocal u="0" v="0.25" z="0" height="0.003" id="4"/><cornerLocal u="-0.125" v="0.25" z="0" height="0.003" id="5"/></outline></outlines><markings><marking color="white" weight="standard" width="0.25" zOffset="0.005" lineLength="0.5" spaceLength="0" startOffset="0" stopOffset="0"><cornerReference id="1"/><cornerReference id="4"/></marking></markings></object>
-      <object id="4" name="give_way_line" type="roadMark" s="87.568121" t="-1" zOffset="0" validLength="0" orientation="none" hdg="0" pitch="0" roll="0" length="0.25" width="0.5" height="0.003"><outlines><outline id="0" closed="true" outer="true" fillType="concrete"><cornerLocal u="-0.125" v="-0.25" z="0" height="0.003" id="0"/><cornerLocal u="0" v="-0.25" z="0" height="0.003" id="1"/><cornerLocal u="0.125" v="-0.25" z="0" height="0.003" id="2"/><cornerLocal u="0.125" v="0.25" z="0" height="0.003" id="3"/><cornerLocal u="0" v="0.25" z="0" height="0.003" id="4"/><cornerLocal u="-0.125" v="0.25" z="0" height="0.003" id="5"/></outline></outlines><markings><marking color="white" weight="standard" width="0.25" zOffset="0.005" lineLength="0.5" spaceLength="0" startOffset="0" stopOffset="0"><cornerReference id="1"/><cornerReference id="4"/></marking></markings></object>
-      <object id="5" name="give_way_line" type="roadMark" s="87.568121" t="-0.25" zOffset="0" validLength="0" orientation="none" hdg="0" pitch="0" roll="0" length="0.25" width="0.5" height="0.003"><outlines><outline id="0" closed="true" outer="true" fillType="concrete"><cornerLocal u="-0.125" v="-0.25" z="0" height="0.003" id="0"/><cornerLocal u="0" v="-0.25" z="0" height="0.003" id="1"/><cornerLocal u="0.125" v="-0.25" z="0" height="0.003" id="2"/><cornerLocal u="0.125" v="0.25" z="0" height="0.003" id="3"/><cornerLocal u="0" v="0.25" z="0" height="0.003" id="4"/><cornerLocal u="-0.125" v="0.25" z="0" height="0.003" id="5"/></outline></outlines><markings><marking color="white" weight="standard" width="0.25" zOffset="0.005" lineLength="0.5" spaceLength="0" startOffset="0" stopOffset="0"><cornerReference id="1"/><cornerReference id="4"/></marking></markings></object>
-      <object id="6" name="pole" type="pole" s="87.818121" t="-4.3" zOffset="0" validLength="0" orientation="none" hdg="0" pitch="0" roll="0" radius="0.05" height="2.9"/>
+      <object id="1" name="give_way_line" type="roadMark" s="312.788496" t="-3.25" zOffset="0" validLength="0" orientation="none" hdg="0" pitch="0" roll="0" length="0.25" width="0.5" height="0.003"><outlines><outline id="0" closed="true" outer="true" fillType="concrete"><cornerLocal u="-0.125" v="-0.25" z="0" height="0.003" id="0"/><cornerLocal u="0" v="-0.25" z="0" height="0.003" id="1"/><cornerLocal u="0.125" v="-0.25" z="0" height="0.003" id="2"/><cornerLocal u="0.125" v="0.25" z="0" height="0.003" id="3"/><cornerLocal u="0" v="0.25" z="0" height="0.003" id="4"/><cornerLocal u="-0.125" v="0.25" z="0" height="0.003" id="5"/></outline></outlines><markings><marking color="white" weight="standard" width="0.25" zOffset="0.005" lineLength="0.5" spaceLength="0" startOffset="0" stopOffset="0"><cornerReference id="1"/><cornerReference id="4"/></marking></markings></object>
+      <object id="2" name="give_way_line" type="roadMark" s="312.788496" t="-2.5" zOffset="0" validLength="0" orientation="none" hdg="0" pitch="0" roll="0" length="0.25" width="0.5" height="0.003"><outlines><outline id="0" closed="true" outer="true" fillType="concrete"><cornerLocal u="-0.125" v="-0.25" z="0" height="0.003" id="0"/><cornerLocal u="0" v="-0.25" z="0" height="0.003" id="1"/><cornerLocal u="0.125" v="-0.25" z="0" height="0.003" id="2"/><cornerLocal u="0.125" v="0.25" z="0" height="0.003" id="3"/><cornerLocal u="0" v="0.25" z="0" height="0.003" id="4"/><cornerLocal u="-0.125" v="0.25" z="0" height="0.003" id="5"/></outline></outlines><markings><marking color="white" weight="standard" width="0.25" zOffset="0.005" lineLength="0.5" spaceLength="0" startOffset="0" stopOffset="0"><cornerReference id="1"/><cornerReference id="4"/></marking></markings></object>
+      <object id="3" name="give_way_line" type="roadMark" s="312.788496" t="-1.75" zOffset="0" validLength="0" orientation="none" hdg="0" pitch="0" roll="0" length="0.25" width="0.5" height="0.003"><outlines><outline id="0" closed="true" outer="true" fillType="concrete"><cornerLocal u="-0.125" v="-0.25" z="0" height="0.003" id="0"/><cornerLocal u="0" v="-0.25" z="0" height="0.003" id="1"/><cornerLocal u="0.125" v="-0.25" z="0" height="0.003" id="2"/><cornerLocal u="0.125" v="0.25" z="0" height="0.003" id="3"/><cornerLocal u="0" v="0.25" z="0" height="0.003" id="4"/><cornerLocal u="-0.125" v="0.25" z="0" height="0.003" id="5"/></outline></outlines><markings><marking color="white" weight="standard" width="0.25" zOffset="0.005" lineLength="0.5" spaceLength="0" startOffset="0" stopOffset="0"><cornerReference id="1"/><cornerReference id="4"/></marking></markings></object>
+      <object id="4" name="give_way_line" type="roadMark" s="312.788496" t="-1" zOffset="0" validLength="0" orientation="none" hdg="0" pitch="0" roll="0" length="0.25" width="0.5" height="0.003"><outlines><outline id="0" closed="true" outer="true" fillType="concrete"><cornerLocal u="-0.125" v="-0.25" z="0" height="0.003" id="0"/><cornerLocal u="0" v="-0.25" z="0" height="0.003" id="1"/><cornerLocal u="0.125" v="-0.25" z="0" height="0.003" id="2"/><cornerLocal u="0.125" v="0.25" z="0" height="0.003" id="3"/><cornerLocal u="0" v="0.25" z="0" height="0.003" id="4"/><cornerLocal u="-0.125" v="0.25" z="0" height="0.003" id="5"/></outline></outlines><markings><marking color="white" weight="standard" width="0.25" zOffset="0.005" lineLength="0.5" spaceLength="0" startOffset="0" stopOffset="0"><cornerReference id="1"/><cornerReference id="4"/></marking></markings></object>
+      <object id="5" name="give_way_line" type="roadMark" s="312.788496" t="-0.25" zOffset="0" validLength="0" orientation="none" hdg="0" pitch="0" roll="0" length="0.25" width="0.5" height="0.003"><outlines><outline id="0" closed="true" outer="true" fillType="concrete"><cornerLocal u="-0.125" v="-0.25" z="0" height="0.003" id="0"/><cornerLocal u="0" v="-0.25" z="0" height="0.003" id="1"/><cornerLocal u="0.125" v="-0.25" z="0" height="0.003" id="2"/><cornerLocal u="0.125" v="0.25" z="0" height="0.003" id="3"/><cornerLocal u="0" v="0.25" z="0" height="0.003" id="4"/><cornerLocal u="-0.125" v="0.25" z="0" height="0.003" id="5"/></outline></outlines><markings><marking color="white" weight="standard" width="0.25" zOffset="0.005" lineLength="0.5" spaceLength="0" startOffset="0" stopOffset="0"><cornerReference id="1"/><cornerReference id="4"/></marking></markings></object>
+      <object id="6" name="pole" type="pole" s="313.038496" t="-4.3" zOffset="0" validLength="0" orientation="none" hdg="0" pitch="0" roll="0" radius="0.05" height="2.9"/>
     </objects>
     <signals>
-      <signal id="7" name="give_way" s="87.738121" t="-4.3" zOffset="2.1" hOffset="0" pitch="0" roll="0" orientation="+" dynamic="no" country="DE" type="205" subtype="-1" width="0.9" height="0.8"><validity fromLane="-1" toLane="-1"/></signal>
+      <signal id="7" name="give_way" s="312.958496" t="-4.3" zOffset="2.1" hOffset="0" pitch="0" roll="0" orientation="+" dynamic="no" country="DE" type="205" subtype="-1" width="0.9" height="0.8"><validity fromLane="-1" toLane="-1"/></signal>
     </signals>
   </road>
   <road name="junction_0_through_0_1_1" length="19.6" id="100" junction="0" rule="RHT">
