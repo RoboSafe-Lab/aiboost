@@ -1,25 +1,52 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-objective="3">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Objectives 3 &amp; 4 · From logical scenarios to simulation | AI-BOOST</title>
-<meta name="description" content="Standard maps and scenario files for simulation (Objective 3) and the sampling of concrete scenarios (Objective 4). Inspect OpenDRIVE and OpenSCENARIO files and replay planned collisions.">
+<title>Objective 3 · Simulation API | AI-BOOST</title>
+<meta name="description" content="Explore logical scenarios in OpenDRIVE and OpenSCENARIO, sample concrete cases and replay planned encounters.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Public+Sans:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
 <link rel="stylesheet" href="style.css">
 <script defer src="app.js"></script>
+<link rel="stylesheet" href="../site.css">
+<script src="../site.js"></script>
 </head>
 <body>
-<nav aria-label="Sections"><b>Objectives 3 &amp; 4</b><a href="#pipeline">Pipeline</a><a href="#logical">Logical scenarios</a><a href="#sampling">Sampling</a><a href="#concrete">Concrete scenarios</a><a href="../objective2/">Objective 2 ↗</a></nav>
+<nav aria-label="Sections"><div class="section-links">
+<a href="#pipeline">Overview</a><a href="#logical">Scenario</a>
+<a class="api" href="#parameters">Parameters</a><a class="api" href="#encounter">Distributions</a><a class="api" href="#openscenario">OpenSCENARIO</a>
+<a class="sample" href="#sampling">Sampling</a><a class="sample" href="#check">Feasibility</a><a class="sample" href="#replay">Replay</a><a class="sample" href="#files">Files</a>
+</div></nav>
 <header class="hero band"><div class="wrap">
 <div>
-<h1>From logical scenarios to simulation</h1>
-<div class="tag">AI-BOOST Challenge 4, Component 2, Objectives 3 and 4</div>
-<p>A logical scenario describes a family of encounters. This page turns it into files that a simulator can run, and draws the concrete scenarios to run.</p>
+<div class="api">
+<div class="ptag">Objective 3 · Simulation API</div>
+<h1>Represent a logical scenario</h1>
+<p>One road layout and a set of rules can describe many encounters. Explore how the simulation API links an OpenDRIVE map to an OpenSCENARIO template and its parameter distributions.</p>
+</div>
+<div class="sample">
+<div class="ptag">Objective 4 · Sampling</div>
+<h1>From distributions to concrete scenarios</h1>
+<p>Explore how Sobol sampling pairs road users with weather and road conditions. Select a point to inspect its values and replay the encounter.</p>
+</div>
 <p class="herofoot"><span id="counts">Loading…</span></p>
 </div>
-<div class="stage">
+<div class="stage api schema">
+<div class="between"><b>OpenSCENARIO 1.1</b><a href="#openscenario">Explore files ↓</a></div>
+<h3>How a speed enters the template</h3>
+<small>1 &nbsp; Declare the speed parameter in template.xosc</small>
+<pre class="json">&lt;ParameterDeclaration
+  name="<span>A_seg00_v_mps</span>" parameterType="double"
+  value="3.63545" /&gt;</pre>
+<small>2 &nbsp; Reference it in a SpeedAction</small>
+<pre class="json">&lt;AbsoluteTargetSpeed value="<span>$A_seg00_v_mps</span>" /&gt;</pre>
+<small>3 &nbsp; Override the default for one run in distribution.xosc</small>
+<pre class="json">&lt;ParameterAssignment
+  parameterRef="<span>A_seg00_v_mps</span>" value="5.0" /&gt;</pre>
+<small>Illustrative example · Speed in metres per second</small>
+</div>
+<div class="stage sample">
 <div class="between"><b id="heroName"></b><a href="#replay">View replay ↓</a></div>
 <svg id="heroRoad" viewBox="0 0 660 230" role="img" aria-label="Positions at first contact, seen from above"></svg>
 <pre class="json"><span>OpenDRIVE     .xodr</span>   road &amp; lanes
@@ -29,16 +56,13 @@
 </div></header>
 <main>
 <section class="band" id="pipeline"><div class="wrap">
-<h2>The pipeline</h2>
-<p class="lead">Five steps lead from a logical scenario to a collision that a simulator can run. Objective 3 describes scenarios in two open standards: OpenDRIVE holds the map, OpenSCENARIO holds the road users and the environment. Objective 4 chooses which scenarios to run.</p>
+<h2 class="api">How the API represents an encounter</h2>
+<h2 class="sample">How a sample becomes a replay</h2>
 <div id="steps" class="steps"></div>
 <div id="explain" aria-live="polite"></div>
 </div></section>
 
-<div class="part" id="logical"><div class="wrap"><div class="ptag">Objective 3 · Steps 1 to 3</div>
-<h2>Logical scenario</h2>
-<p>A logical scenario describes a family of encounters. It has a map, parameters, and distributions for their values.</p></div></div>
-<section class="band"><div class="wrap">
+<section class="band" id="logical"><div class="wrap">
 <h2>Choose a logical scenario</h2>
 <div class="controls">
 <label>Search<input id="search" type="search" placeholder="e.g. turning, bicycle"></label>
@@ -47,7 +71,7 @@
 <label>Data source<select id="group"></select></label>
 </div>
 <p id="description" aria-live="polite"></p>
-<div class="split reverse maprow withdata"><div>
+<div class="split reverse maprow withdata api"><div>
 <h3 id="mapTitle"></h3>
 <p id="mapText"></p>
 <table class="tbl"><tbody id="mapFacts"></tbody></table>
@@ -59,6 +83,7 @@
 </div></div>
 </div></section>
 
+<div class="api">
 <section class="band alt withdata" id="parameters"><div class="wrap">
 <h2>Parameters</h2>
 <p class="lead">Colours show what a parameter describes. The last column shows how its values are defined.</p>
@@ -115,7 +140,9 @@
 </div></div>
 </div></section>
 
-<div class="part withdata" id="sampling"><div class="wrap"><div class="ptag">Objective 4 · Step 4</div>
+</div>
+<div class="sample">
+<div class="part withdata" id="sampling"><div class="wrap"><div class="ptag">Objective 4 · Method</div>
 <h2>Sampling</h2>
 <p>Sampling turns the distributions into concrete scenarios, each with one value for every parameter.</p></div></div>
 <section class="band withdata"><div class="wrap">
@@ -133,7 +160,7 @@
 <div class="ptag" id="count"></div>
 <label>Selected scenario<select id="row"></select></label>
 <div class="tall"><table class="tbl"><tbody id="values"></tbody></table></div>
-<a href="#concrete">Replay this scenario ↓</a>
+<a id="toReplay" href="#concrete">Replay this scenario ↓</a>
 </aside></div>
 </div></section>
 <section class="band alt withdata"><div class="wrap">
@@ -162,7 +189,7 @@
 </div></section>
 
 <div id="instance">
-<div class="part" id="concrete"><div class="wrap"><div class="ptag">Objective 3 · Step 5</div>
+<div class="part" id="concrete"><div class="wrap"><div class="ptag">Objective 4 · Results</div>
 <h2>Concrete scenario</h2>
 <p>A concrete scenario fixes every value. The road users then follow planned paths that lead to the collision.</p></div></div>
 <section class="band" id="replay"><div class="wrap">
@@ -198,7 +225,12 @@
 <div class="stage"><div class="between"><b id="filename"></b><small>Excerpt</small></div><pre id="xml" class="json code"></pre></div>
 </div></div></section>
 </div>
+</div>
 </main>
+<div class="handoff"><div class="wrap">
+<a class="api" data-view="4" href="?objective=4">Sample this scenario in Objective 4 →</a>
+<a class="sample" data-view="3" href="./">← Inspect this logical scenario in Objective 3</a>
+</div></div>
 <footer class="band"><div class="wrap"><h3>AI-BOOST · Challenge 4 · Component 2</h3><p><a href="../">Objective 1 · Camera observations</a> &nbsp; / &nbsp; <a href="../objective2/">Objective 2 · Logical scenarios</a></p>
 <small>Planned collisions based on sampled or recorded speeds. They are not reconstructions, and no recorded trajectories are included. Parameters derive from highD, inD, uniD, CISS, 100-Car, KITScenes-LongTail and PREPER. Environment distributions derive from UK STATS19, French BAAC and Belgian Statbel crash records.</small></div></footer>
 </body></html>

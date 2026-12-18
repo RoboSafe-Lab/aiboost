@@ -6,12 +6,15 @@ const words = s => { const t = String(s ?? "").replace(/_/g, " "); return t.char
 const COLORS = ["#479cea", "#e8b422", "#e07a5f"];
 
 // ---------------------------------------------------------------- pipeline
-const steps = [
-  ["Choose a scenario", 3, "Choose a logical scenario and its map", "Each logical scenario describes how certain road users behave before a crash. It has one standard map, written in OpenDRIVE. Scenarios of the same type share the map.", "logical"],
-  ["Describe values", 3, "Describe the parameters by distributions", "Speeds, gaps and body sizes come from driving data or recorded crashes. Weather, road surface and sun position come from police crash records. Values that occur together are kept together in a joint distribution. All other values are calculated from these.", "parameters"],
-  ["Write the template", 3, "Write the logical scenario to OpenSCENARIO", "A template declares the parameters and describes how the road users act. The distributions are written next to it, as complete sets of values.", "openscenario"],
-  ["Draw values", 4, "Draw concrete scenarios", "Sobol points spread evenly over the distributions. Each point gives one complete set of values: one encounter and one environment. A vehicle model then checks that the collision can happen on that road surface. If not, a new set is drawn.", "sampling"],
-  ["Run a scenario", 3, "Plan the collision and run it", "The start positions are calculated back from the contact, so the road users meet at the drawn speeds. The result is an OpenSCENARIO file that a simulator can run.", "concrete"]
+const samplingView = document.documentElement.dataset.objective === "4";
+const steps = samplingView ? [
+  ["Select a source", "Choose the population to sample", "Select a logical scenario and a data source. The source determines whether the encounter comes from a fitted distribution or a recorded case.", "logical"],
+  ["Sample values", "Pair an encounter with an environment", "Explore how Sobol points select values from the distributions. For recorded encounters, only the environment is sampled. Choose a dot to see the resulting values.", "sampling"],
+  ["Check and replay", "Test the planned collision", "Check whether the vehicle model can follow the path on the selected surface. Inspect rejected draws, then replay a valid case and download its files.", "check"]
+] : [
+  ["Choose a scenario", "Choose a logical scenario and its map", "Each logical scenario describes how certain road users behave before a crash. It has one standard map, written in OpenDRIVE. Scenarios of the same type share the map.", "logical"],
+  ["Describe values", "Describe the parameters by distributions", "Speeds, gaps and body sizes come from driving data or recorded crashes. Weather, road surface and sun position come from police crash records. Values that occur together are kept together in a joint distribution. All other values are calculated from these.", "parameters"],
+  ["Write the template", "Write the logical scenario to OpenSCENARIO", "A template declares the parameters and describes how the road users act. The distributions are written next to it, as complete sets of values.", "openscenario"],
 ];
 function buttons(id, names, selected, change) {
   $(id).replaceChildren(...names.map((name, i) => {
@@ -25,8 +28,8 @@ function buttons(id, names, selected, change) {
     return b;
   }));
 }
-buttons("steps", steps.map(([title, objective], i) => `<b>${i + 1}</b>${title}<small>Objective ${objective}</small>`), 0, i => {
-  $("explain").innerHTML = `<h3>${steps[i][2]}</h3><p>${steps[i][3]}</p><a href="#${steps[i][4]}">Go to this step ↓</a>`;
+buttons("steps", steps.map(([title], i) => `<b>${i + 1}</b>${title}`), 0, i => {
+  $("explain").innerHTML = `<h3>${steps[i][1]}</h3><p>${steps[i][2]}</p><a href="#${steps[i][3]}">Go to this step ↓</a>`;
 });
 $("steps").firstChild.click();
 
@@ -70,6 +73,13 @@ function remember(push) {
   const q = new URLSearchParams({logical: logical.logical_id});
   if (group) q.set("set", group.set_id);
   if (row) q.set("case", row.id);
+  // 两个视图共用场景地址，切换时只改变目标编号。
+  for (const link of document.querySelectorAll("[data-view]")) {
+    const target = new URLSearchParams(q);
+    if (link.dataset.view === "4") target.set("objective", "4");
+    link.href = "?" + target;
+  }
+  if (samplingView) q.set("objective", "4");
   const url = `?${q}${location.hash}`;
   if (url !== location.search + location.hash) history[push ? "pushState" : "replaceState"](null, "", url);
 }
@@ -130,7 +140,7 @@ async function selectGroup(caseId, push = true, ticket = ++request) {
   const ground = await load(`maps/${group.map}.json`);
   if (ticket !== request) return;
   map = ground;
-  showMap();
+  if (!samplingView) showMap();
   axes = firstAxes();
   options("x", group.drawn_columns.map(n => [n, title(column(n))]), axes[0]);
   options("y", group.drawn_columns.map(n => [n, title(column(n))]), axes[1]);
@@ -141,31 +151,41 @@ async function selectGroup(caseId, push = true, ticket = ++request) {
   if (logical.borrowed_from_logical_id) parts.push("These samples are borrowed from a sibling behaviour. Do not count them twice.");
   $("description").textContent = parts.join(" ");
   $("instance").hidden = !group.cases.length;
-  parameters();
-  encounterMethod();
+  if (!samplingView) {
+    parameters();
+    encounterMethod();
+  }
   showEnvironment();
-  sampling();
-  showChecks();
+  if (samplingView) {
+    sampling();
+    showChecks();
+    $("toReplay").hidden = !group.cases.length;
+  }
   $("count").textContent = !group.cases.length ? "No runnable scenario" : `${group.sampling.valid} valid scenarios. The first ${group.cases.length} can be replayed.`;
   options("row", group.cases.map(c => [c.id, `Scenario ${c.id} · ${conditions(c.environment)}`]));
   $("row").parentElement.hidden = !group.cases.length;
   if (!await loadStats(ticket)) return;
-  matrix();
+  if (samplingView) {
+    $("axes").hidden = group.drawn_columns.length < 2;
+    if (group.cases.length) return choose(Math.max(0, group.cases.findIndex(c => c.id === caseId)), push, ticket);
+  } else {
+    matrix();
+    $("openscenario").hidden = !group.cases.length;
+  }
   if (group.cases.length) {
     downloads("logicalLinks", {"Template and value sets (ZIP)": "logical.zip"});
     $("logicalLinks").insertAdjacentHTML("beforeend", `<a class="download" href="data/environment/${logical.environment_file}" download="environment_${logical.environment_file}">Environment distribution (JSON) ↓</a>`);
     const [first, full] = await Promise.all([load(`${caseDir()}${group.cases[0].id}.json`), load("example/example.json")]);
     if (ticket !== request) return;
     openScenario(first, full);
-    await choose(Math.max(0, group.cases.findIndex(c => c.id === caseId)), push, ticket);
-  } else {
-    $("openscenario").hidden = true;
+    row = group.cases.find(c => c.id === caseId);
+  } else if (samplingView) {
     $("heroName").textContent = "No replay for this selection";
     $("heroRoad").innerHTML = $("heroValues").textContent = "";
     values();
-    plot();
-    remember(push);
   }
+  plot();
+  remember(push);
 }
 
 // ---------------------------------------------------------------- parameters and who they belong to
@@ -481,6 +501,7 @@ function plot() {
   const outside = q => q.outside ? ` ${count(q.outside)} lie outside the plotted range.` : "";
   $("pairNote").textContent = `${count(whole.n)} ${replayed() ? "recorded cases" : "samples"}. Darker means more, on a log scale.${outside(whole)}`
     + (whole.n >= MIN_CORRELATION && whole.spearman !== null ? ` Rank correlation ${whole.spearman.toFixed(2)}.` : " Too few cases for a correlation.");
+  if (!samplingView) return;
   const dots = [...group.cases.filter(c => c !== row), ...(row ? [row] : [])].map(c => ({x: c.values[xn], y: c.values[yn], id: c.id, text: `Scenario ${c.id}`, on: c === row}));
   const [svg, hidden] = chart(p, ...names, dots);
   $("plot").innerHTML = svg;
@@ -799,6 +820,8 @@ addEventListener("popstate", () => {
 guard(load("index.json").then(data => {
   index = data;
   const c = index.counts;
-  $("counts").innerHTML = `<strong>${c.filled} of ${c.logical}</strong> logical scenarios have parameters. This page shows <strong>${c.instances}</strong> collision scenarios.`;
+  $("counts").innerHTML = samplingView
+    ? `<strong>${c.instances}</strong> concrete scenarios available for replay.`
+    : `<strong>${c.filled} of ${c.logical}</strong> logical scenarios have parameter data.`;
   return fromAddress();
 }));

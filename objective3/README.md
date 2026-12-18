@@ -1,15 +1,15 @@
 # Objective 3 和 4 · 从逻辑场景到可模拟的碰撞场景
 
-- **Objective 3（模拟接口）**：用 OpenDRIVE 描述地图，用 OpenSCENARIO 描述逻辑场景和具体场景，供不同的模拟器运行。
-- **Objective 4（采样）**：从逻辑场景的分布中抽取要运行的具体场景。
+- **Objective 3（模拟接口）**：用 OpenDRIVE 描述地图，用 OpenSCENARIO 模板和参数分布表示逻辑场景。
+- **Objective 4（采样）**：从逻辑场景的分布中抽取具体场景，展示可行性检查、回放和仿真文件。
 
-页面入口为 [index.html](index.html)，目标地址为 https://robosafe-lab.github.io/aiboost/objective3/ 。页面为英文单页，通过 HTTP 读取 `data/` 中的静态文件。直接双击打开 `index.html` 无法加载数据。Python、SQLite、CSV、仿真器都留在离线端。
+[O3](index.html) 和 [O4](index.html?objective=4) 共用英文页面，通过 HTTP 读取 `data/` 中的静态文件。直接双击打开 `index.html` 无法加载数据。Python、SQLite、CSV、仿真器都留在离线端。
 
 ## 页面结构
 
 | 部分 | 内容 |
 |---|---|
-| Pipeline | 五个步骤，各链接到对应部分 |
+| Overview | 每个视图分别展示三个步骤，链接到对应部分 |
 | Logical scenarios | 选择逻辑场景，显示描述和地图；参数表；车辆相遇和环境两个联合分布的原理与图；如何写入 OpenSCENARIO |
 | Sampling | 如何从两个联合分布中抽取；可行性检查、成功率和失败原因；附着系数的依据 |
 | Concrete scenarios | 碰撞回放；单个具体场景的文件如何组成 |

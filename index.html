@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-objective="1">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -35,11 +35,6 @@ p{margin:0 0 1rem;max-width:70ch}
 .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
 
 /* navigation */
-nav{position:sticky;top:0;z-index:5;background:var(--asphalt);border-bottom:2px solid #000}
-nav .wrap{display:flex;gap:1.6rem;align-items:center;height:52px;overflow-x:auto}
-nav a{color:#E9ECEF;text-decoration:none;font:600 1.05rem var(--head);white-space:nowrap}
-nav a:hover{color:var(--marking)}
-nav .home{margin-right:auto;color:#fff}
 
 /* hero: the bird's-eye view is the subject, so it carries the page */
 .hero{background:var(--asphalt);color:#EEF0F2;position:relative;overflow:hidden}
@@ -105,17 +100,18 @@ footer ul{padding-left:1.1rem;max-width:80ch}
   .pair{grid-template-columns:1fr}
 }
 </style>
+<link rel="stylesheet" href="site.css">
+<script src="site.js"></script>
 </head>
 <body>
 
-<nav aria-label="Sections"><div class="wrap">
-  <a class="home" href="#top">Objective 1</a>
-  <a href="#datasets">Datasets</a>
-  <a href="#pipeline">Pipeline</a>
-  <a href="#kit">KITScenes</a>
-  <a href="#preper">PREPER</a>
-  <a href="#cyclecrash">CycleCrash</a>
-  <a href="#credits">Credits</a>
+<nav aria-label="Sections"><div class="section-links">
+<a href="#datasets">Datasets</a>
+<a href="#pipeline">Pipeline</a>
+<a href="#kit">KITScenes</a>
+<a href="#preper">PREPER</a>
+<a href="#cyclecrash">CycleCrash</a>
+<a href="#credits">Credits</a>
 </div></nav>
 
 <header class="hero" id="top"><div class="wrap">
