@@ -1,29 +1,4 @@
-﻿"""Run the concrete scenarios of simulationAPI (O3/O4) in CARLA and record what happens up to the contact.
-
-Input : one OpenDRIVE road (.xodr) and one OpenSCENARIO 1.1 file (.xosc), or the NN.zip that holds both,
-        or a folder of such zips (simulationAPI/output/web/cases).
-Output: per scenario a folder with
-        trajectories.csv   every actor's pose and speed from CARLA, each frame, next to the planned pose
-        events.json        first contact, collision sensor events, tracking errors, run settings
-        cam_<NAME>.mp4     six ego cameras (front, front-left, front-right, back, back-left, back-right)
-        cameras.mp4        the six in one 3x2 picture
-        satellite.mp4      a top-down camera over the scenario with the planned paths and the driven tracks
-
-How the scenario is driven: every actor is under CARLA physics from the first frame. Vehicles are driven by a
-trajectory follower through throttle, brake and steering (pure pursuit on the planned path; planned acceleration
-plus a PI speed loop whose reference also closes the gap to the planned position along the path, so the actor
-stays on schedule and the planned contact still happens). Pedestrians are steered the same way through
-WalkerControl. The run ends 1 s after the first contact; from the contact on the controls are released.
-
-Only the subset of OpenSCENARIO written by simulationAPI/openscenario.py is read: TeleportAction, SpeedAction
-(step or linear over time, triggered by simulation time), FollowTrajectoryAction with a polyline, the
-EnvironmentAction and the stop trigger.
-
-Examples (repository root):
-    .venv\\Scripts\\python.exe CarlaSimulation\\run_carla.py --xodr road.xodr --xosc scenario.xosc
-    .venv\\Scripts\\python.exe CarlaSimulation\\run_carla.py --zip simulationAPI\\output\\web\\cases\\<...>\\01.zip
-    .venv\\Scripts\\python.exe CarlaSimulation\\run_carla.py --cases simulationAPI\\output\\web\\cases --random 1
-"""
+﻿
 from __future__ import annotations
 
 import argparse
