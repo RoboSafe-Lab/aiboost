@@ -226,9 +226,9 @@ footer h3{color:#fff;margin-bottom:10px}
 <div class="tag">AI-BOOST Challenge 4, Component 2, Objective 2.</div>
 <p>A crash record says what kind of crash happened, but not where the road users were or how fast they were going. This page shows how functional scenarios from European crash records become logical scenarios, structured templates with value ranges a simulator can sample, and what came out. A language model proposes only structure; every number comes from data or a fitted model and carries its evidence label.</p>
 <div class="kpis">
-<div class="kpi big"><b>62.2%</b><span>of records in the 349 variants have value ranges</span></div>
-<div class="kpi"><b>34</b><span>of 349 variants filled</span></div>
-<div class="kpi"><b>4,328</b><span>concrete scenarios checked</span></div>
+<div class="kpi big"><b>63.0%</b><span>of records in the 349 variants have value ranges</span></div>
+<div class="kpi"><b>36</b><span>of 349 variants filled</span></div>
+<div class="kpi"><b>4,459</b><span>concrete scenarios checked</span></div>
 </div>
 <p class="herofoot" id="herofoot">The 349 variants hold 329,918 of 891,034 crash records (37%), so the filled variants cover 23% of all records.</p>
 <div class="rlegend" aria-label="Colours used for road users"><span style="--c:var(--car)">car, van, bus</span><span style="--c:var(--person)">person</span><span style="--c:var(--bicycle)">bicycle</span><span style="--c:var(--truck)">truck</span></div>
@@ -315,6 +315,7 @@ footer h3{color:#fff;margin-bottom:10px}
 <tr><td>CISS</td><td>US crash investigations with event data recorder speeds</td><td>Crash replay; cases split into fill and hold-out sets</td></tr>
 <tr><td>100-Car</td><td>US naturalistic driving study, 15 recorded crashes</td><td>Crash replay of single-vehicle crashes</td></tr>
 <tr><td>KITScenes-LongTail</td><td>Long-tail clips, trajectories from cameras and monocular depth</td><td>Counterfactual encounters for crash types the drone data lack</td></tr>
+<tr><td>CycleCrash</td><td>YouTube clips of crashes and near misses involving cyclists, trajectories from monocular depth</td><td>Counterfactual encounters for two car–bicycle variants KITScenes-LongTail cannot fill; extra tier on one more; derived values only</td></tr>
 <tr><td>PREPER</td><td>Staged pre-crash runs on a test track, GPS/IMU truth for the target</td><td>Extra tier on two head-on variants</td></tr>
 </tbody></table></div>
 <div class="evt">
@@ -346,14 +347,14 @@ footer h3{color:#fff;margin-bottom:10px}
 
 <section class="band" id="coverage">
 <div class="wrap">
-<h2>62.2% of variant records now have value ranges</h2>
+<h2>63.0% of variant records now have value ranges</h2>
 <p class="lead" id="covlead">Shares are of the 329,918 records in the 349 behaviour variants. These hold 37% of the 891,034 crash records, so the filled variants cover 23% of all records.</p>
 <div class="cov">
 <div>
 <div class="stack" id="stack"></div>
 <div class="cl" id="cl"></div>
 <p class="note" id="borrownote" style="margin-top:10px"></p>
-<div class="card" style="margin-top:18px"><h3>Largest gap: two-wheelers</h3><p style="margin-top:6px">Unfilled two-wheeler variants hold 25.6% of the variant records. No open crash data give their trajectories or pre-crash speeds, and the trajectory datasets have few or no encounters for most of them. Trucks: 1.5%, because CISS lacks truck speed and size.</p></div>
+<div class="card" style="margin-top:18px"><h3>Largest gap: two-wheelers</h3><p style="margin-top:6px">Unfilled two-wheeler variants hold 24.8% of the variant records. Crash databases give no trajectories or pre-crash speeds for them, and the trajectory datasets and CycleCrash videos have enough encounters for only a few. Trucks: 1.5%, because CISS lacks truck speed and size.</p></div>
 </div>
 <div>
 <h3>Which data filled which share</h3>
@@ -380,8 +381,8 @@ footer h3{color:#fff;margin-bottom:10px}
 <h2>Every range is checked</h2>
 <div class="ck">
 <div class="card"><b class="big">≥ 30</b><h3>Enough data</h3><p style="margin-top:6px">usable samples before a trajectory dataset may define a range; real crashes fill directly.</p></div>
-<div class="card"><b class="big">295,281</b><h3>Independent re-simulation</h3><p style="margin-top:6px">reachable samples re-integrated with separate formulas; all 53 variant tiers pass.</p></div>
-<div class="card"><b class="big">4,328</b><h3>Right type of collision</h3><p style="margin-top:6px">concrete scenarios run to first contact; all match the conflict type except two CISS groups (98.4%, 76.5%).</p></div>
+<div class="card"><b class="big">295,517</b><h3>Independent re-simulation</h3><p style="margin-top:6px">reachable samples re-integrated with separate formulas; all 60 variant tiers pass.</p></div>
+<div class="card"><b class="big">4,459</b><h3>Right type of collision</h3><p style="margin-top:6px">concrete scenarios run to first contact; all match the conflict type except two CISS groups (98.4%, 76.5%).</p></div>
 <div class="card"><b class="big" id="hobig">6</b><h3>Hold-out tests on crashes</h3><p style="margin-top:6px">CISS variants whose ranges were tested on held-out crashes; results below.</p></div>
 </div>
 <h3 style="margin-top:34px">Hold-out test: do the filled ranges cover unseen crashes?</h3>
@@ -433,7 +434,7 @@ footer h3{color:#fff;margin-bottom:10px}
 <div class="card"><i>!</i><div><h3>Conditions are not conditioned on</h3><p>Speed ranges come mostly from daytime, dry-road data; they are not split by light, weather or surface.</p></div></div>
 <div class="card"><i>!</i><div><h3>Small crash samples</h3><p>The four 100-Car variants rest on 10 complete crashes; two CISS junction variants on 6 and 17. Ranges from so few cases are narrow.</p></div></div>
 <div class="card"><i>!</i><div><h3>Borrowed variants</h3><p>Two variants with one action unknown reuse the cases of the closest filled variant (unknown read as going straight or crossing).</p></div></div>
-<div class="card"><i>!</i><div><h3>Camera-based and staged data</h3><p>KITScenes-LongTail comes from monocular depth, its accuracy not assessed; PREPER is choreographed, so it is only an extra tier.</p></div></div>
+<div class="card"><i>!</i><div><h3>Camera-based and staged data</h3><p>KITScenes-LongTail and CycleCrash come from monocular depth, their accuracy not assessed; CycleCrash clips were picked for crashes and near misses; PREPER is choreographed, so it is only an extra tier.</p></div></div>
 <div class="card"><i>!</i><div><h3>Road and infrastructure</h3><p>Lanes, alignment, traffic control and speed limit stay unknown: the raw police data that hold them were not available.</p></div></div>
 <div class="card"><i>!</i><div><h3>Incomplete templates</h3><p>Some upstream templates lack the road description; it stays empty rather than invented.</p></div></div>
 </div>
@@ -444,7 +445,7 @@ footer h3{color:#fff;margin-bottom:10px}
 <div class="wrap">
 <div class="cred">
 <div><h3>Crash records</h3><p>UK STATS19 (Department for Transport), France BAAC, Belgium Statbel, Barcelona Guàrdia Urbana; 135 crash types, 2020–2025.</p></div>
-<div><h3>Filling data</h3><p>highD, inD, uniD (drone trajectories; derived statistics only), CISS (US NHTSA crash investigations with EDR), 100-Car naturalistic driving study, KITScenes-LongTail (CC BY-NC 4.0), PREPER (ODC-By 1.0).</p></div>
+<div><h3>Filling data</h3><p>highD, inD, uniD (drone trajectories; derived statistics only), CISS (US NHTSA crash investigations with EDR), 100-Car naturalistic driving study, KITScenes-LongTail (CC BY-NC 4.0), CycleCrash (YouTube clips; derived values only), PREPER (ODC-By 1.0).</p></div>
 <div><h3>Project</h3><p>AI-BOOST Challenge 4, Component 2, Objective 2. Companion page for Objective 1: <a href="../">positions, speeds and interactions from camera video</a>. Next: <a href="../objective3/">Objective 3, simulation API</a>.</p></div>
 </div>
 </div>
@@ -519,7 +520,7 @@ const STEPS = [
    in: "Python copies every known field; the LLM (DeepSeek) proposes road elements, start positions and routes; a script validates the result.",
    why: "A language model is good at a plausible layout but not at numbers, so it gets no numbers to fill and its output is checked.",
    out: `"A": { "position": {"element_id": "lane_1", "s_range_m": []},\n       "speed_range_mps": [] }\n"B": same lane, ahead of A\n\n333 pass · 10 incompatible · 3 insufficient · 3 invalid`},
-  {t: "Parameterised logical scenario", d: "Value ranges taken from data", n: "34", s: "variants filled · 62.2% of variant records", last: 1,
+  {t: "Parameterised logical scenario", d: "Value ranges taken from data", n: "36", s: "variants filled · 63.0% of variant records", last: 1,
    in: "A critical state from data, a process parameter from normal driving and a back-calculated start state, or a real crash replayed.",
    why: "Crashes are too rare in trajectory data, so the dangerous state is taken where it is observed and the start is computed from it.",
    out: `"A": { "speed_range_mps": [12.4, 49.5] }\n"B": { "s_range_m": [20.1, 297.2],\n       "speed_range_mps": [8.2, 37.6] }\n"critical_state": { "ttc_range_s": [0.83, 2.75] }\n"evidence_level": "empirical"`}
@@ -645,11 +646,11 @@ const conf = c => CONF[c] || c.replace(/_/g, " ");
 const sname = s => { const [w, c, j] = s.split("|"); return `${pair(s)} · ${conf(c)} · ${j === "jct" ? "junction" : "non-junction"}`; };
 const beh = b => b.split("+").map(x => x.replace(":", " ").replace(/_/g, " ")).join(" + ");
 const RK = k => k.replace(/_range/, "").replace(/_mps2$/, " (m/s²)").replace(/_mps$/, " (m/s)").replace(/_deg$/, " (°)").replace(/_m$/, " (m)").replace(/_s$/, " (s)").replace(/_/g, " ").replace(/^ttc/, "TTC").replace(/^s /, "start position s ").replace(/^time \(s\)$/, "critical state at t (s)");
-const SRC = {"highD": "#1f6f8b", "inD": "#e07b12", "CISS": "#b8322a", "100-Car": "#6b4fa0", "uniD": "#c9a227", "KITScenes-LongTail": "#2e8b6e", "PREPER": "#5b6770"};
+const SRC = {"highD": "#1f6f8b", "inD": "#e07b12", "CISS": "#b8322a", "100-Car": "#6b4fa0", "uniD": "#c9a227", "KITScenes-LongTail": "#2e8b6e", "CycleCrash": "#c2477d", "PREPER": "#5b6770"};
 const CAUSE = {"Two-wheelers: no trajectory or speed data": "#d1495b", "Trucks and other vehicles: no speed or size data": "#edae49",
   "Single-vehicle loss of control: no motion model": "#00798c", "Other car-to-car variants: no motion model or incompatible template": "#30638e",
   "Chain collisions in towns: only motorway data": "#7a6c5d"};
-const EVID = [["empirical_crash_case", "a real crash, replayed", 6], ["empirical", "observed in normal driving", 5], ["empirical_counterfactual", "real encounter, reaction removed", 4],
+const EVID = [["empirical_crash_case", "a real crash, replayed", 6], ["empirical", "observed in normal driving", 5], ["empirical_counterfactual", "real encounter, reaction removed", 4], ["empirical_counterfactual_video", "crash or near-miss video clip, reaction removed", 4],
   ["model_inferred", "EVT model, sparsely observed region", 3], ["extrapolated", "EVT model, beyond the observed minimum", 2], ["staged_test_track_counterfactual", "staged run (PREPER), extra tier", 1]];
 $("#ladder").innerHTML = EVID.map(([c, t, n]) => `<div class="rung"><code>${c}</code><div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap"><span class="dots">${Array.from({length: 6}, (_, i) => `<i class="${i < n ? "" : "o"}"></i>`).join("")}</span><span>${t}</span></div></div>`).join("");
 
@@ -724,7 +725,7 @@ $("#tm").addEventListener("click", e => { const t = e.target.closest(".t"); if (
 $("#tm").addEventListener("mousemove", e => {
   const t = e.target.closest(".t"); if (!t) { tip.style.opacity = 0; return; }
   const v = $("#tm")._leaves[+t.dataset.k];
-  tip.innerHTML = `<b>${esc(sname(v.sid))}</b><br>${esc(beh(v.beh))}<br>${Number(v.records).toLocaleString("en-GB")} records · ${pct(v.share)}<br>${v.status === "filled" ? "filled · " + esc(v.source) + (v.borrowed ? " (borrowed)" : "") + (v.tiers.some(t => t.source === "PREPER") ? " + PREPER tier" : "") : esc(v.cause)}`;
+  tip.innerHTML = `<b>${esc(sname(v.sid))}</b><br>${esc(beh(v.beh))}<br>${Number(v.records).toLocaleString("en-GB")} records · ${pct(v.share)}<br>${v.status === "filled" ? "filled · " + esc(v.source) + (v.borrowed ? " (borrowed)" : "") + [...new Set(v.tiers.map(t => t.source).filter(x => x !== v.source))].map(x => " + " + esc(x) + " tier").join("") : esc(v.cause)}`;
   tip.style.opacity = 1; tip.style.left = Math.min(e.clientX + 14, innerWidth - 310) + "px"; tip.style.top = (e.clientY + 14) + "px";
 });
 $("#tm").addEventListener("mouseleave", () => tip.style.opacity = 0);
@@ -738,12 +739,12 @@ legend(); detail(null);
 function sources() {
   const agg = {};
   V.filter(v => v.status === "filled").forEach(v => { (agg[v.source] ||= [0, 0]); agg[v.source][0]++; agg[v.source][1] += v.share; });
-  const what = {"inD": "German junctions, drone", "CISS": "US crash investigations, EDR", "100-Car": "US naturalistic crashes", "uniD": "campus road, drone", "highD": "German motorways, drone", "KITScenes-LongTail": "long-tail clips, cameras"};
+  const what = {"inD": "German junctions, drone", "CISS": "US crash investigations, EDR", "100-Car": "US naturalistic crashes", "uniD": "campus road, drone", "highD": "German motorways, drone", "KITScenes-LongTail": "long-tail clips, cameras", "CycleCrash": "crash and near-miss videos"};
   const rows = Object.entries(agg).sort((a, b) => b[1][1] - a[1][1]), mx = rows[0][1][1];
   const pv = V.filter(v => (v.tiers || []).some(t => t.source === "PREPER")), ps = pv.reduce((a, v) => a + v.share, 0);
   $("#src").innerHTML = rows.map(([k, [n, s]], i) => `<div class="srow"><div class="nm">${esc(k)}<small>${esc(what[k] || "")} · ${n} variants</small></div><div class="tr"><i style="width:${s / mx * 100}%;background:${SRC[k]};animation-delay:${i * .08}s"></i></div><b>${fmt(100 * s, 1)}%</b></div>`).join("") +
     (pv.length ? `<div class="srow extra"><div class="nm">PREPER<small>staged test-track runs, GPS/IMU truth · extra tier on ${pv.length} variants</small></div><div class="tr"><i style="width:${ps / mx * 100}%;--c:${SRC.PREPER};animation-delay:${rows.length * .08}s"></i></div><b>${fmt(100 * ps, 1)}%<small style="display:block;font:12px var(--body)">+0% new</small></b></div>` : "");
-  $("#srcnote").textContent = pv.length ? `PREPER (hatched bar) adds a second, independent tier to ${pv.length} head-on variants holding ${fmt(100 * ps, 1)}% of records. CISS already fills them, so PREPER adds evidence but no new coverage (+0%). Shares are of the ${V.reduce((a, v) => a + v.records, 0).toLocaleString("en-GB")} variant records; counts are the cases behind the main tier of each variant.` : "";
+  $("#srcnote").textContent = pv.length ? `PREPER (hatched bar) adds a second, independent tier to ${pv.length} head-on variants holding ${fmt(100 * ps, 1)}% of records. CISS already fills them, so PREPER adds evidence but no new coverage (+0%). CycleCrash fills two car–bicycle variants where KITScenes-LongTail has fewer than 30 usable encounters. Shares are of the ${V.reduce((a, v) => a + v.records, 0).toLocaleString("en-GB")} variant records; counts are the cases behind the main tier of each variant.` : "";
   const bv = V.filter(v => v.borrowed), bs = bv.reduce((a, v) => a + v.share, 0);
   $("#borrownote").textContent = `Of the filled share, ${fmt(100 * bs, 1)}% are ${bv.length} borrowed variants: one action is unknown and they reuse the cases of the closest filled variant.`;
   const fill = V.filter(v => v.status === "filled").reduce((a, v) => a + v.share, 0);
@@ -762,7 +763,7 @@ function attrs(meta) {
   const tpl = V.filter(v => v.inference === "candidate").length;
   const rows = [
     ["Actor roles", "y", "All 349", "Road-user type and recorded action for each participant, from the crash records.", `Participant label high confidence for ${f("confidence_participants", "high")} of records.`],
-    ["Motion relations", "y", `${tpl} of 349`, "Conflict type from the records; start elements and routes proposed by the LLM and validated by script; first contact verified for 4,328 concrete scenarios.", "Template status per variant; LLM assumptions listed; collision-type check."],
+    ["Motion relations", "y", `${tpl} of 349`, "Conflict type from the records; start elements and routes proposed by the LLM and validated by script; first contact verified for 4,459 concrete scenarios.", "Template status per variant; LLM assumptions listed; collision-type check."],
     ["Road geometry", "p", "Partial", `Junction type for all, with its roundabout share (${f("junction", "roundabout")} of records); layout and routes for ${tpl}; turn radius, turn angle and distances for filled junction variants. Alignment and lanes unknown.`, "Road label high confidence for 100% of records; unknown fields stay \"unknown\"."],
     ["Speed ranges", "p", `${filled.length} variants, ${fmt(100 * fs, 1)}%`, "From EVT models, counterfactual encounters or recorded crash speeds; the others stay empty.", "Evidence label and sample size per tier; hold-out test for CISS variants."],
     ["Lighting and weather", "y", "All 349, categorical", `Nominal condition plus the full distribution: night ${f("light", "night")}, rain ${f("weather", "rain")}, wet or icy ${fmt(100 * ((sm.surface.wet || 0) + (sm.surface.icy_or_snow || 0)), 1)}% of records. Illuminance and friction not set (no measurements).`, `Environment label high confidence for ${f("confidence_environment", "high")}; nominal condition matches ${pct(meta.summary.nominal_share)} of records.`],
