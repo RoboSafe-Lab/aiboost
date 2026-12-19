@@ -1,24 +1,274 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en" data-objective="5">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Objective 5 | AI-BOOST</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Objective 5 · Physics simulation and multimodal visualisation | AI-BOOST</title>
+<meta name="description" content="AI-BOOST Challenge 4, Component 2, Objective 5: concrete OpenSCENARIO crash scenarios run in the CARLA physics simulator and rendered on real KITScenes roads with 3D Gaussian splatting.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Public+Sans:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
-<link rel="stylesheet" href="../objective3/style.css">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,400;0,700;1,400&family=Barlow+Semi+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --asphalt:#2E3236;      /* same grey as the bird's-eye renders */
+  --asphalt-2:#3A3F44;
+  --paper:#F7F8F9;
+  --ink:#1B1F23;
+  --muted:#5A636B;
+  --rule:#D6DADE;
+  --marking:#E8B422;      /* road-marking yellow: evidence figures only */
+  --car:#3B82C4; --person:#D9473B; --bicycle:#2E9E6B; --truck:#E39A2B;
+  --head:"Barlow Semi Condensed", "Arial Narrow", sans-serif;
+  --body:"Public Sans", "Segoe UI", system-ui, sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 var(--body)}
+a{color:#1F5F99}
+a:focus-visible,button:focus-visible,video:focus-visible{outline:3px solid var(--marking);outline-offset:2px}
+h1,h2,h3{font-family:var(--head);line-height:1.1;margin:0}
+h1{font-size:clamp(2.2rem,5vw,3.6rem);font-weight:700;letter-spacing:-.01em}
+h2{font-size:2.1rem;font-weight:700;margin-bottom:.6rem}
+h3{font-size:1.4rem;font-weight:600;margin-bottom:.4rem}
+p{margin:0 0 1rem;max-width:70ch}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
 
+/* navigation */
+
+/* hero: the bird's-eye view is the subject, so it carries the page */
+.hero{background:var(--asphalt);color:#EEF0F2;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;left:0;right:0;bottom:22px;height:4px;
+  background:repeating-linear-gradient(90deg,rgba(255,255,255,.18) 0 46px,transparent 46px 86px)}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px;align-items:center;padding-top:56px;padding-bottom:56px}
+.hero p{color:#C9CED3;font-size:1.1rem}
+.hero .lede{font-size:1.25rem;color:#fff}
+.hero video{width:100%;display:block;border:1px solid #000;background:#000}
+.hero figcaption{color:#AEB5BB;font-size:.9rem;margin-top:.5rem}
+.legend{display:flex;flex-wrap:wrap;gap:.9rem;margin-top:1.2rem;font-size:.95rem;color:#C9CED3}
+.legend span::before{content:"";display:inline-block;width:.8em;height:.8em;margin-right:.35em;vertical-align:-.05em;background:var(--c)}
+
+section{padding:64px 0;border-bottom:1px solid var(--rule)}
+.intro{color:var(--muted);font-size:1.08rem}
+
+/* tables */
+.tablewrap{overflow-x:auto;margin:1.4rem 0}
+table{border-collapse:collapse;width:100%;font-size:.95rem;min-width:760px}
+th,td{padding:.55rem .7rem;text-align:left;vertical-align:top;border-bottom:1px solid var(--rule)}
+thead th{font:600 1.05rem var(--head);border-bottom:2px solid var(--ink)}
+tbody th{font-weight:700;width:17%}
+td.num,th.num{font-variant-numeric:tabular-nums}
+caption{caption-side:bottom;text-align:left;color:var(--muted);font-size:.88rem;padding-top:.5rem}
+
+/* pipeline: a real sequence, so the stages are numbered */
+.pipeline{list-style:none;margin:2rem 0 1rem;padding:0;display:grid;grid-template-columns:repeat(7,1fr);gap:0;counter-reset:stage;position:relative}
+.pipeline::before{content:"";position:absolute;left:0;right:0;top:22px;height:3px;
+  background:repeating-linear-gradient(90deg,var(--asphalt) 0 22px,transparent 22px 36px)}
+.pipeline li{position:relative;padding:0 12px 0 0;counter-increment:stage}
+.pipeline li::before{content:counter(stage);display:grid;place-items:center;width:46px;height:46px;border-radius:50%;
+  background:var(--asphalt);color:#fff;font:700 1.3rem var(--head);position:relative;margin-bottom:.8rem}
+.pipeline b{display:block;font:600 1.15rem var(--head)}
+.pipeline span{display:block;font-size:.9rem;color:var(--muted);line-height:1.45}
+
+/* dataset sections */
+.ds-head{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:40px;align-items:start;margin-bottom:1.6rem}
+.facts{margin:0;padding:0;list-style:none;font-size:.95rem;border-left:3px solid var(--asphalt);padding-left:16px}
+.facts li{margin-bottom:.35rem}
+.aspect{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:36px;padding:28px 0;border-top:1px solid var(--rule);align-items:start}
+.aspect video,.aspect img.fig{width:100%;display:block;background:#000;border:1px solid #000}
+.aspect img.fig{background:#fff;border-color:var(--rule);max-height:480px;object-fit:contain}
+.aspect figure{margin:0}
+.aspect figcaption{font-size:.88rem;color:var(--muted);margin-top:.45rem}
+.tag{font:600 .95rem var(--head);color:var(--muted);margin-bottom:.2rem}
+.evidence{list-style:none;padding:0;margin:.6rem 0 1rem}
+.evidence li{display:grid;grid-template-columns:7.2rem 1fr;gap:.8rem;padding:.45rem 0;border-bottom:1px dotted var(--rule)}
+.evidence .v{font:700 1.35rem/1.15 var(--head);font-variant-numeric:tabular-nums;color:var(--ink);
+  border-left:4px solid var(--marking);padding-left:.5rem}
+.evidence .k{font-size:.93rem;color:var(--ink)}
+.limits{background:#ECEEF0;padding:14px 16px;font-size:.93rem;margin-top:.4rem;max-width:70ch}
+.limits b{font-family:var(--head);font-size:1.05rem}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+
+footer{padding:48px 0 64px;font-size:.92rem;color:var(--muted)}
+footer h2{font-size:1.6rem;color:var(--ink)}
+footer ul{padding-left:1.1rem;max-width:80ch}
+
+@media (max-width:900px){
+  .hero .wrap,.ds-head,.aspect{grid-template-columns:1fr}
+  .pipeline{grid-template-columns:1fr 1fr;row-gap:1.4rem}
+  .pipeline::before{display:none}
+  .pair{grid-template-columns:1fr}
+}
+/* objective 5: the two methods side by side */
+.method{display:inline-block;font:700 .85rem var(--head);letter-spacing:.02em;padding:.1rem .5rem;border-radius:4px;color:#fff;background:var(--asphalt);vertical-align:.2em;margin-left:.4rem}
+.method.gs{background:var(--car)}
+.cam6 video{aspect-ratio:1280/480}
+.hero h1{margin-bottom:1.2rem}
+</style>
 <link rel="stylesheet" href="../site.css">
 <script src="../site.js"></script>
 </head>
 <body>
+
 <nav aria-label="Sections"><div class="section-links">
-<a href="../objective1/">Back to Objective 1</a>
+<a href="#methods">Methods</a>
+<a href="#carla">CARLA</a>
+<a href="#replay">Real roads</a>
+<a href="#code">Code</a>
+<a href="#credits">Credits</a>
 </div></nav>
-<header class="hero band"><div class="wrap"><div>
-<div class="ptag">AI-BOOST · Challenge 4 · Component 2</div>
-<h1>Objective 5</h1>
-<p class="tag">Content for this objective is not yet available.</p>
-<a href="../objective4/">Explore sampling and replay in Objective 4 →</a>
-</div></div></header>
-</body></html>
+
+<header class="hero" id="top"><div class="wrap">
+  <div>
+    <h1>Concrete crash scenarios, simulated and seen on real roads</h1>
+    <p class="lede">The concrete scenarios from Objective 4 are OpenSCENARIO and OpenDRIVE files. Here they are run in two ways.</p>
+    <p>In CARLA, a physics engine drives every road user along its planned path and records six camera views and a top-down view up to one second after contact. On KITScenes recordings, the same kind of file is laid onto a real road and shown from the recording car's camera, with the other road user inserted as a 3D car model.</p>
+    <div class="legend" aria-label="Methods on this page">
+      <span style="--c:#9AA3AB">CARLA physics simulation</span>
+      <span style="--c:var(--car)">3D Gaussian splatting on real roads</span>
+    </div>
+  </div>
+  <figure style="margin:0">
+    <video src="videos/KIT0000773_car_car_side_impact_unsignalized_ciss05_OpenSCENARIO_trajectories.mp4" poster="videos/KIT0000773_car_car_side_impact_unsignalized_ciss05_OpenSCENARIO_trajectories.jpg" autoplay muted loop playsinline controls aria-label="Side impact at an unsignalized junction on KITScenes 0000773, seen from the recording car"></video>
+    <figcaption>Side impact at an unsignalized junction, KITScenes 0000773. Left: the view from car A, the recording car, on the case trajectory. Top right: the OpenSCENARIO trajectories. Bottom right: what the recording car really saw.</figcaption>
+  </figure>
+</div></header>
+
+<main>
+
+<section id="methods"><div class="wrap">
+  <h2>Two ways to run one scenario file</h2>
+  <p class="intro">CARLA tests whether a planned encounter is physically possible and gives every camera of the car. The real-road rendering shows the same kind of encounter in real surroundings, with the real recording's lighting, buildings and traffic.</p>
+  <div class="tablewrap">
+  <table>
+    <caption>Both methods read the files written by the simulation API of Objective 3 and sampled in Objective 4.</caption>
+    <thead><tr><th></th><th>CARLA physics simulation</th><th>3D Gaussian splatting on real roads</th></tr></thead>
+    <tbody>
+      <tr><th>Input</th><td><code>road.xodr</code> and a concrete <code>.xosc</code>, or one packaged <code>NN.zip</code></td><td>A concrete <code>.xosc</code> and its <code>road.xodr</code>, plus one KITScenes recording</td></tr>
+      <tr><th>Road</th><td>Built in CARLA from the OpenDRIVE map, with grass, street lights and trees added around it</td><td>A real road in Karlsruhe, reconstructed from the recording; the case's junction is placed on a real junction</td></tr>
+      <tr><th>Motion</th><td>Physics engine; a steering and speed controller follows each planned path, and control is released at first contact</td><td>Exactly the planned trajectories, interpolated to 30 frames per second</td></tr>
+      <tr><th>Road users</th><td>The CARLA model closest in size to each participant</td><td>Car A is the recording car itself; car B is a 3DRealCar model with rolling wheels</td></tr>
+      <tr><th>Weather and light</th><td>Sun position, cloud, rain and fog from the scenario file; headlights below 5° sun altitude; tyre grip lowered on wet or icy roads</td><td>As recorded</td></tr>
+      <tr><th>Views</th><td>Six cameras of the ego car and a top-down view with planned and simulated paths</td><td>Front camera of car A, case trajectories and the original recording side by side</td></tr>
+      <tr><th>Outputs</th><td>Trajectories (planned and simulated), contact events, six camera videos, top-down video</td><td>One composed video per case</td></tr>
+    </tbody>
+  </table>
+  </div>
+</div></section>
+
+<section id="carla"><div class="wrap">
+  <div class="ds-head">
+    <div>
+      <h2>CARLA physics simulation<span class="method">CARLA 0.9.16</span></h2>
+      <p class="intro">Each participant starts at its planned position and speed. From then on, the physics engine moves it: a controller steers along the planned path and adjusts the speed so the participant reaches the contact point at the planned time. The run ends one second after first contact.</p>
+    </div>
+    <ul class="facts">
+      <li>Synchronous simulation at 20 frames per second</li>
+      <li>White lines: planned paths; coloured lines: simulated paths, with speeds</li>
+      <li>Planned and simulated positions saved for every frame, so tracking error can be checked</li>
+      <li>Contact found by the collision sensor or overlapping boxes</li>
+    </ul>
+  </div>
+
+  <ol class="pipeline">
+    <li><b>Build the world</b><span>CARLA map generated from <code>road.xodr</code>; grass, street lights and trees added outside the road.</span></li>
+    <li><b>Set the weather</b><span>Sun, cloud, rain and fog from the scenario file; lower tyre grip on wet or icy roads.</span></li>
+    <li><b>Choose models</b><span>The CARLA vehicle closest in size to each participant; emergency vehicles excluded.</span></li>
+    <li><b>Start</b><span>Participants placed at their planned start positions with their initial speeds.</span></li>
+    <li><b>Follow</b><span>Pure-pursuit steering and a speed controller with feedback on position error along the path.</span></li>
+    <li><b>Contact</b><span>At first contact, control is released and the simulation runs for one more second.</span></li>
+    <li><b>Record</b><span>Planned and simulated trajectories, contact events, six cameras and the top-down view.</span></li>
+  </ol>
+
+  <div class="aspect">
+    <figure><video src="videos/0.mp4" poster="videos/0.jpg" controls muted playsinline preload="none" aria-label="CARLA top-down view: a car turns across the path of a cyclist in rain"></video>
+      <figcaption>Top-down view. The car (blue) turns across the path of the cyclist (A, yellow) riding straight on at about 17 km/h. White: planned paths; colour: simulated paths.</figcaption></figure>
+    <div>
+      <p class="tag">Car and cyclist, rain</p>
+      <h3>A turning car meets a cyclist</h3>
+      <p>The rain set in the scenario file shows as drops on the camera lenses and a grey sky. The six cameras belong to the car, so the cyclist can be followed from the rear-right camera to the front-right camera as the car turns.</p>
+      <figure class="cam6"><video src="videos/1.mp4" poster="videos/1.jpg" controls muted playsinline preload="none" aria-label="CARLA six camera views from the car in the car and cyclist scenario"></video>
+        <figcaption>The car's six cameras: front left, front, front right (top); back left, back, back right (bottom).</figcaption></figure>
+    </div>
+  </div>
+
+  <div class="aspect">
+    <figure><video src="videos/2.mp4" poster="videos/2.jpg" controls muted playsinline preload="none" aria-label="CARLA top-down view: two cars meet at a crossroads at night"></video>
+      <figcaption>Top-down view. Car A (yellow, about 29 km/h) crosses from the left; car B (blue) comes up from below. Both meet in the middle of the crossroads.</figcaption></figure>
+    <div>
+      <p class="tag">Two cars, night</p>
+      <h3>Side impact at a crossroads in the dark</h3>
+      <p>The sun is below the horizon, so headlights are switched on and the street lights light the junction. In car A's cameras, car B appears from the right and crosses in front of it.</p>
+      <figure class="cam6"><video src="videos/3.mp4" poster="videos/3.jpg" controls muted playsinline preload="none" aria-label="CARLA six camera views from car A in the night crossroads scenario"></video>
+        <figcaption>Car A's six cameras: front left, front, front right (top); back left, back, back right (bottom).</figcaption></figure>
+    </div>
+  </div>
+</div></section>
+
+<section id="replay"><div class="wrap">
+  <div class="ds-head">
+    <div>
+      <h2>Scenarios on real roads<span class="method gs">3D Gaussian splatting</span></h2>
+      <p class="intro">A concrete scenario is laid onto a real road recorded in KITScenes-LongTail. Car A is the recording car, so its hood and camera view are real. Car B is a real car scanned all round (3DRealCar, as prepared for HUGSIM) and inserted along its planned trajectory.</p>
+    </div>
+    <ul class="facts">
+      <li>Both cars follow the OpenSCENARIO trajectories exactly</li>
+      <li>The case's junction is placed on a real, unsignalized junction</li>
+      <li>Background: the real camera frames, brought to 30 frames per second</li>
+      <li>Car B stands on the reconstructed road surface, its wheels roll, and its colour is matched to the surroundings</li>
+    </ul>
+  </div>
+
+  <ol class="pipeline">
+    <li><b>Reconstruct</b><span>Camera poses (COLMAP) and a 3D Gaussian splatting model of the recorded street; moving road users masked with SAM 3.</span></li>
+    <li><b>Place the case</b><span>The case's road frame is laid along the recording car's path, with the case junction on the real junction.</span></li>
+    <li><b>Re-time</b><span>Recorded frames are re-timed to car A's planned speed.</span></li>
+    <li><b>Fill frames</b><span>Frames between the 5 Hz recordings are re-projected with depth; real moving objects follow optical flow.</span></li>
+    <li><b>Fill gaps</b><span>Areas never seen are filled from other frames, then with LaMa.</span></li>
+    <li><b>Insert car B</b><span>3DRealCar model on the road surface, rolling wheels, hidden correctly behind real objects.</span></li>
+    <li><b>Compose</b><span>Car A's view, the case trajectories, and the original recording in one video.</span></li>
+  </ol>
+
+  <div class="aspect">
+    <figure><video src="videos/KIT0000773_car_car_side_impact_unsignalized_ciss05_OpenSCENARIO_trajectories.mp4" poster="videos/KIT0000773_car_car_side_impact_unsignalized_ciss05_OpenSCENARIO_trajectories.jpg" controls muted playsinline preload="none" aria-label="Side impact at an unsignalized junction, KITScenes 0000773"></video>
+      <figcaption>KITScenes 0000773, side impact. Case from CISS crash records (ciss05).</figcaption></figure>
+    <div>
+      <p class="tag">Side impact, unsignalized junction</p>
+      <h3>Car B comes out of the side road</h3>
+      <p>Car A drives straight on along its real route. Car B arrives from the side road on its planned trajectory and the two meet at the junction at the planned time.</p>
+      <p>The top-right panel draws the case's own road and trajectories from <code>road.xodr</code> and the <code>.xosc</code>, so the video can be checked against the files.</p>
+    </div>
+  </div>
+
+  <div class="aspect">
+    <figure><video src="videos/KIT0000773_car_car_left_turn_unsignalized_inD04_OpenSCENARIO_trajectories.mp4" poster="videos/KIT0000773_car_car_left_turn_unsignalized_inD04_OpenSCENARIO_trajectories.jpg" controls muted playsinline preload="none" aria-label="Left turn across the path of an oncoming car at an unsignalized junction, KITScenes 0000773"></video>
+      <figcaption>KITScenes 0000773, left turn across the path of an oncoming car. Case from inD intersection recordings (inD04).</figcaption></figure>
+    <div>
+      <p class="tag">Left turn, unsignalized junction</p>
+      <h3>An oncoming car turns across car A's path</h3>
+      <p>The same junction with a different case: car B approaches from ahead and turns left across car A's lane. Car A has priority and its front strikes the side of the turning car.</p>
+      <div class="limits"><b>Limits.</b> The recording is 5 frames per second, so frames between recordings are estimated. The scanned car models were captured in other places and lighting, so their colour is adjusted to the scene. Lane widths in the case files are standard and can differ slightly from the real road.</div>
+    </div>
+  </div>
+</div></section>
+
+<section id="code"><div class="wrap">
+  <h2>Code</h2>
+  <p>The CARLA runner is <a href="run_carla.py"><code>run_carla.py</code></a>, with set-up, options, outputs, weather mapping and known limits in <a href="README.md">its README</a>. It runs one scenario, one <code>NN.zip</code> package, or a random sample of a folder of cases.</p>
+</div></section>
+
+</main>
+
+<footer id="credits"><div class="wrap">
+  <h2>Credits and licences</h2>
+  <ul>
+    <li><b>CARLA</b> 0.9.16, open-source driving simulator, <a href="https://carla.org">carla.org</a>. Code under the MIT licence; assets under CC BY.</li>
+    <li><b>KITScenes-LongTail</b>, KIT-MRT, <a href="https://huggingface.co/datasets/KIT-MRT/KITScenes-LongTail">huggingface.co/datasets/KIT-MRT/KITScenes-LongTail</a>. CC BY-NC 4.0 with the dataset's additional terms. Shown for non-commercial research.</li>
+    <li><b>3DRealCar</b>, Du et al., <a href="https://github.com/xiaobiaodu/3DRealCar_Toolkit">github.com/xiaobiaodu/3DRealCar_Toolkit</a>, car models as prepared for <b>HUGSIM</b>, <a href="https://github.com/hyzhou404/HUGSIM">github.com/hyzhou404/HUGSIM</a>. Used for research under their terms.</li>
+    <li><b>Crash cases</b>: CISS (NHTSA Crash Investigation Sampling System) and the inD dataset (ika, RWTH Aachen University, and fka; <a href="https://levelxdata.com/ind-dataset/">levelxdata.com</a>), through the logical scenarios of Objectives 2 and 3.</li>
+    <li><b>Models</b>: gsplat for 3D Gaussian splatting; COLMAP for camera poses; SAM 3 (Meta, SAM License) for masks; Metric3D v2 for depth; LaMa for filling unseen areas.</li>
+  </ul>
+</div></footer>
+
+</body>
+</html>

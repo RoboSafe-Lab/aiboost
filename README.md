@@ -8,7 +8,7 @@ Each objective has its own folder and page. The site is published with GitHub Pa
 | O2 | [objective2/](objective2/) | <https://robosafe-lab.github.io/aiboost/objective2/> | Crash records and logical scenarios |
 | O3 | [objective3/](objective3/) | <https://robosafe-lab.github.io/aiboost/objective3/> | Simulation API, maps, parameters and templates |
 | O4 | [objective4/](objective4/) | <https://robosafe-lab.github.io/aiboost/objective4/> | Sampling, feasibility, replays and files |
-| O5 | [objective5/](objective5/) | <https://robosafe-lab.github.io/aiboost/objective5/> | Physics simulation and multimodal visualisation |
+| O5 | [objective5/](objective5/) | <https://robosafe-lab.github.io/aiboost/objective5/> | Concrete scenarios in the CARLA physics simulator and on real KITScenes roads (3D Gaussian splatting) |
 
 All pages use the objective menu in `site.js` and `site.css`. To view the site locally, serve the repository root over HTTP.
 
