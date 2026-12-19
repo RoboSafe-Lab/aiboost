@@ -4,7 +4,7 @@ Page: <https://robosafe-lab.github.io/aiboost/objective4/>
 
 Concrete scenarios are drawn from the distributions of a logical scenario (Objective 3), checked for feasibility, replayed and exported as simulation files. The logical scenarios, maps, parameter ranges and environment distribution they are drawn from are described in [`../objective3/README.md`](../objective3/README.md).
 
-This page is the sampling view of the Objective 3 explorer. It loads `../objective3/app.js`, `../objective3/style.css` and the data in `../objective3/data/`, so changes to the explorer or its data appear on both pages. `index.html` here matches `../objective3/index.html` except for `data-objective="4"`, `data-shared` and the asset paths. The data files are listed in the Objective 3 README; the ones specific to concrete scenarios are `data/cases/` and `data/example/`.
+This page is the sampling view of the Objective 3 explorer. It loads `../objective3/app.js`, `../objective3/style.css` and the data in `../objective3/data/`, so changes to the explorer or its data appear on both pages. `index.html` here matches `../objective3/index.html` except for `data-objective="4"`, `data-shared` and the asset paths. The files of the concrete scenarios are in `../objective3/data/cases/` and `../objective3/data/example/`.
 
 ## Page structure
 
