@@ -95,7 +95,3 @@ In `{id}`, `+` is replaced by `-`. Instances are identified by `concrete_id`; th
 The full samples are not published. They are kept in `simulationAPI/output/samples/{id}/{set}/`: `samples.csv` (each sample's values, environment and status), and `distribution.xosc`, `environment.xosc`, `template.xosc` and `road.xodr` covering all feasible samples.
 
 Not published: recorded trajectories, recording identifiers, local paths and logs. Before public release, a project member still needs to confirm that each dataset's licence allows publishing these statistics and instance parameters.
-
-## Not yet done
-
-- [ ] A second full simulation tool (candidates: IPG CarMaker or VTD; licences needed).
