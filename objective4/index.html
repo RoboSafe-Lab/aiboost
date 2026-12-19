@@ -11,12 +11,15 @@
 <script defer src="../objective3/app.js"></script>
 <link rel="stylesheet" href="../site.css">
 <script src="../site.js"></script>
+<script defer src="worst.js"></script>
+<style>.mtag{font:600 18px var(--head);color:var(--markink);margin-bottom:8px}#worstHeadline{color:var(--mute);font-size:15px;margin-top:-4px}
+.methods{margin:22px 0 0}html:not([data-method="2"]) .m2,html[data-method="2"] .m1{display:none!important}</style>
 </head>
 <body>
 <nav aria-label="Sections"><div class="section-links">
 <a href="#pipeline">Overview</a><a href="#logical">Scenario</a>
 <a class="api" href="#parameters">Parameters</a><a class="api" href="#encounter">Distributions</a><a class="api" href="#openscenario">OpenSCENARIO</a>
-<a class="sample" href="#sampling">Sampling</a><a class="sample" href="#check">Feasibility</a><a class="sample" href="#replay">Replay</a><a class="sample" href="#files">Files</a>
+<a class="sample" href="#sampling">Sampling</a><a class="sample" href="#check">Feasibility</a><a class="sample" href="#worst">Worst case</a><a class="sample" href="#replay">Replay</a><a class="sample" href="#files">Files</a>
 </div></nav>
 <header class="hero band"><div class="wrap">
 <div>
@@ -28,7 +31,7 @@
 <div class="sample">
 <div class="ptag">Objective 4 · Sampling</div>
 <h1>From distributions to concrete scenarios</h1>
-<p>Explore how Sobol sampling pairs road users with weather and road conditions. Select a point to inspect its values and replay the encounter.</p>
+<p>Explore two ways to sample. Sobol points spread scenarios evenly and pair them with weather and road conditions. Differential evolution searches for the most severe scenario. Select a point to inspect its values and replay the encounter.</p>
 </div>
 <p class="herofoot"><span id="counts">Loading…</span></p>
 </div>
@@ -144,8 +147,10 @@
 <div class="sample">
 <div class="part withdata" id="sampling"><div class="wrap"><div class="ptag">Objective 4 · Method</div>
 <h2>Sampling</h2>
-<p>Sampling turns the distributions into concrete scenarios, each with one value for every parameter.</p></div></div>
-<section class="band withdata"><div class="wrap">
+<p>Sampling turns the distributions into concrete scenarios, each with one value for every parameter. Method 1 spreads them evenly with Sobol points. Method 2 searches for the most severe one with differential evolution.</p>
+<div class="tabs methods" id="methods"><button data-method="1" aria-pressed="true">Method 1 · Sobol sampling</button><button data-method="2" aria-pressed="false">Method 2 · Differential evolution</button></div></div></div>
+<section class="band withdata m1"><div class="wrap">
+<div class="mtag">Method 1 · Sobol sampling</div>
 <h2>Draw the encounter</h2>
 <p id="drawLead" class="lead"></p>
 <div class="scroll"><table class="tbl method"><tbody id="drawMethod"></tbody></table></div>
@@ -163,7 +168,7 @@
 <a id="toReplay" href="#concrete">Replay this scenario ↓</a>
 </aside></div>
 </div></section>
-<section class="band alt withdata"><div class="wrap">
+<section class="band alt withdata m1"><div class="wrap">
 <h2>Draw the environment</h2>
 <p class="lead">Every drawn scenario also gets its own weather, road surface and sun position, from the environment distribution.</p>
 <div class="scroll"><table class="tbl method"><tbody id="envDraw"></tbody></table></div>
@@ -173,7 +178,7 @@
 </div><div class="scroll"><table class="tbl"><thead><tr><th>Condition</th><th>Distribution</th><th id="envDrawn"></th></tr></thead><tbody id="envCompare"></tbody></table></div></div>
 </div></section>
 
-<section class="band withdata" id="check"><div class="wrap">
+<section class="band withdata m1" id="check"><div class="wrap">
 <h2>Check that the collision can happen</h2>
 <p class="lead">A drawn speed may be too high for a drawn icy road. Each scenario is therefore tested on its own road surface. If the collision cannot happen, the reason is recorded and a new scenario is drawn. Every data source ends with the same number of valid scenarios.</p>
 <div class="scroll"><table class="tbl method"><tbody id="checkMethod"></tbody></table></div>
@@ -186,6 +191,32 @@
 <div class="scroll"><table class="tbl"><thead><tr><th>Road surface</th><th>Value</th><th>Basis</th></tr></thead><tbody id="friction"></tbody></table></div>
 <small>Sources: <a href="https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:42023X0401">UN Regulation 13-H</a>, Annex 6, on anti-lock brakes. <a href="https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32011R0228">Regulation (EU) 228/2011</a>, Annex V, on wet grip of tyres. <a href="https://www.diva-portal.org/smash/get/diva2:673366/FULLTEXT01.pdf">Wallman and Åström 2001</a>, VTI, page 36. Wong 1993, Theory of Ground Vehicles, peak values, as <a href="https://hpwizard.com/tire-friction-coefficient.html">cited here</a>.</small>
 </div></div>
+</div></section>
+
+<section class="band withdata m2" id="worst"><div class="wrap">
+<div class="mtag">Method 2 · Differential evolution</div>
+<h2>Search for the most severe scenario</h2>
+<p class="lead">Sobol points spread the scenarios evenly, so the rare corners of a distribution are seldom drawn. Differential evolution searches these corners on purpose. It looks for the scenario in which the road users meet at the highest speed.</p>
+<p id="worstHeadline"></p>
+<p id="worstNotice" class="notice" hidden></p>
+<div id="worstBody">
+<div class="scroll"><table class="tbl method"><tbody id="worstMethod"></tbody></table></div>
+<div class="split">
+<div>
+<div class="controls"><label>Horizontal axis<select id="worstX"></select></label><label>Sobol scenarios<select id="worstShow"><option value="all">All 128</option><option value="inside">Only within the limits</option></select></label></div>
+<svg id="worstPlot" class="chart" viewBox="0 0 610 400" role="img" aria-label="Relative speed at first contact of the Sobol scenarios and of the worst cases"></svg>
+<small id="worstNote"></small>
+</div>
+<aside>
+<div class="ptag" id="worstCount"></div>
+<label>Worst case<select id="worstRow"></select></label>
+<div class="tall"><table class="tbl"><tbody id="worstValues"></tbody></table></div>
+<small>Worst cases are not paired with an environment and are not replayed. The replay below shows Sobol scenarios.</small>
+</aside></div>
+<h3>Results</h3>
+<div class="scroll"><table class="tbl"><thead><tr><th></th><th>This data source</th><th>All data sources</th></tr></thead><tbody id="worstResult"></tbody></table></div>
+<small id="worstResultNote"></small>
+</div>
 </div></section>
 
 <div id="instance">
