@@ -103,6 +103,11 @@ footer ul{padding-left:1.1rem;max-width:80ch}
 .method{display:inline-block;font:700 .85rem var(--head);letter-spacing:.02em;padding:.1rem .5rem;border-radius:4px;color:#fff;background:var(--asphalt);vertical-align:.2em;margin-left:.4rem}
 .method.gs{background:var(--car)}
 .cam6 video{aspect-ratio:1280/480}
+table.trace{min-width:980px}
+table.trace td:nth-child(2){width:19%}
+table.trace td:nth-child(3){width:27%}
+table.trace td small{color:var(--muted)}
+table.trace tbody th{width:13%}
 .hero h1{margin-bottom:1.2rem}
 </style>
 <link rel="stylesheet" href="../site.css">
@@ -112,6 +117,7 @@ footer ul{padding-left:1.1rem;max-width:80ch}
 
 <nav aria-label="Sections"><div class="section-links">
 <a href="#methods">Methods</a>
+<a href="#trace">Traceability</a>
 <a href="#carla">CARLA</a>
 <a href="#replay">Real roads</a>
 <a href="#credits">Credits</a>
@@ -155,6 +161,53 @@ footer ul{padding-left:1.1rem;max-width:80ch}
   </div>
 </div></section>
 
+<section id="trace"><div class="wrap">
+  <h2>Every video traces back to a crash type</h2>
+  <p class="intro">Each video on this page starts from one concrete scenario file. That file belongs to a parameter set of a logical scenario, the logical scenario to a functional scenario built from crash records, and its road is the standard map of that logical scenario. The links below open each step on the earlier pages, and the files are the ones the simulations read.</p>
+  <ol class="pipeline">
+    <li><b>Crash records</b><span>Police crash records grouped by road users, crash type and junction (Objective 2).</span></li>
+    <li><b>Functional scenario</b><span>For example, motor vehicle × motor vehicle, side impact, at a junction.</span></li>
+    <li><b>Logical scenario</b><span>One behaviour of the road users, with parameter distributions and an OpenSCENARIO template (Objective 3).</span></li>
+    <li><b>Standard map</b><span>The OpenDRIVE road of the logical scenario, shared by scenarios of the same layout (Objective 3).</span></li>
+    <li><b>Parameter set</b><span>The data source the values come from: crash cases (CISS) or near misses (KITScenes, inD).</span></li>
+    <li><b>Concrete scenario</b><span>One drawn and checked value set, written as <code>NN.xosc</code> with <code>road.xodr</code> (Objective 4).</span></li>
+    <li><b>Simulation</b><span>The same files run in CARLA, or laid onto a real KITScenes road (this page).</span></li>
+  </ol>
+  <div class="tablewrap">
+  <table class="trace">
+    <caption>Logical scenario links open Objective 3 with the scenario and parameter set selected; case links open the same case in Objective 4. Both side-impact videos come from the same logical scenario and data source, one simulated in CARLA, one laid onto a real road. On real roads, the light and weather are those of the recording, not the case's.</caption>
+    <thead><tr><th>Video</th><th>Functional scenario</th><th>Logical scenario</th><th>Parameter set</th><th>Concrete scenario and files</th><th>Map</th></tr></thead>
+    <tbody>
+      <tr><th>CARLA, car and cyclist</th>
+        <td>Cyclist × Motor vehicle, sideswipe, junction<br><small>6,639 crash records</small></td>
+        <td><a href="../objective3/?logical=cyc%2Bmotor__sideswipe__jct__v0&set=kit_counterfactual_min_ttc"><code>cyc+motor__sideswipe__jct__v0</code></a><br><small>879 crash records; Both travel in neighbouring lanes. One drifts into the other's lane until the sides touch.</small></td>
+        <td>KITScenes near misses (counterfactual, minimum TTC)</td>
+        <td><a href="../objective4/?logical=cyc%2Bmotor__sideswipe__jct__v0&set=kit_counterfactual_min_ttc&amp;case=06" title="cyc+motor__sideswipe__jct__v0__kit_counterfactual_min_ttc__0007">Case 06</a><br><small><a href="../objective3/data/cases/cyc-motor__sideswipe__jct__v0/kit_counterfactual_min_ttc/road.xodr" download>road.xodr</a>, <a href="../objective3/data/cases/cyc-motor__sideswipe__jct__v0/kit_counterfactual_min_ttc/06.xosc" download>06.xosc</a>, <a href="../objective3/data/cases/cyc-motor__sideswipe__jct__v0/kit_counterfactual_min_ttc/06.zip" download>06.zip</a></small></td>
+        <td><a href="../objective3/data/maps/crossroads_approach_neighbours.xodr"><code>crossroads_approach_neighbours</code></a></td></tr>
+      <tr><th>CARLA, two cars at night</th>
+        <td>Motor vehicle × Motor vehicle, side impact, junction<br><small>72,617 crash records</small></td>
+        <td><a href="../objective3/?logical=motor%2Bmotor__side_impact__jct__v1&set=ciss_crash_cases"><code>motor+motor__side_impact__jct__v1</code></a><br><small>12,335 crash records; The two roads cross at a right angle.</small></td>
+        <td>CISS crash cases</td>
+        <td><a href="../objective4/?logical=motor%2Bmotor__side_impact__jct__v1&set=ciss_crash_cases&amp;case=03" title="motor+motor__side_impact__jct__v1__ciss_crash_cases__0003">Case 03</a><br><small><a href="../objective3/data/cases/motor-motor__side_impact__jct__v1/ciss_crash_cases/road.xodr" download>road.xodr</a>, <a href="../objective3/data/cases/motor-motor__side_impact__jct__v1/ciss_crash_cases/03.xosc" download>03.xosc</a>, <a href="../objective3/data/cases/motor-motor__side_impact__jct__v1/ciss_crash_cases/03.zip" download>03.zip</a></small></td>
+        <td><a href="../objective3/data/maps/crossroads.xodr"><code>crossroads</code></a></td></tr>
+      <tr><th>Real road, side impact</th>
+        <td>Motor vehicle × Motor vehicle, side impact, junction<br><small>72,617 crash records</small></td>
+        <td><a href="../objective3/?logical=motor%2Bmotor__side_impact__jct__v1&set=ciss_crash_cases"><code>motor+motor__side_impact__jct__v1</code></a><br><small>12,335 crash records; The two roads cross at a right angle.</small></td>
+        <td>CISS crash cases</td>
+        <td><a href="../objective4/?logical=motor%2Bmotor__side_impact__jct__v1&set=ciss_crash_cases&amp;case=05" title="motor+motor__side_impact__jct__v1__ciss_crash_cases__0005">Case 05</a><br><small><a href="../objective3/data/cases/motor-motor__side_impact__jct__v1/ciss_crash_cases/road.xodr" download>road.xodr</a>, <a href="../objective3/data/cases/motor-motor__side_impact__jct__v1/ciss_crash_cases/05.xosc" download>05.xosc</a>, <a href="../objective3/data/cases/motor-motor__side_impact__jct__v1/ciss_crash_cases/05.zip" download>05.zip</a></small></td>
+        <td><a href="../objective3/data/maps/crossroads.xodr"><code>crossroads</code></a></td></tr>
+      <tr><th>Real road, left turn</th>
+        <td>Motor vehicle × Motor vehicle, side impact, junction<br><small>72,617 crash records</small></td>
+        <td><a href="../objective3/?logical=motor%2Bmotor__side_impact__jct__v0&set=inD_counterfactual_min_ttc"><code>motor+motor__side_impact__jct__v0</code></a><br><small>16,350 crash records; A goes straight. B comes from the opposite direction and turns left across A's lane.</small></td>
+        <td>inD near misses (counterfactual, minimum TTC)</td>
+        <td><a href="../objective4/?logical=motor%2Bmotor__side_impact__jct__v0&set=inD_counterfactual_min_ttc&amp;case=04" title="motor+motor__side_impact__jct__v0__inD_counterfactual_min_ttc__0004">Case 04</a><br><small><a href="../objective3/data/cases/motor-motor__side_impact__jct__v0/inD_counterfactual_min_ttc/road.xodr" download>road.xodr</a>, <a href="../objective3/data/cases/motor-motor__side_impact__jct__v0/inD_counterfactual_min_ttc/04.xosc" download>04.xosc</a>, <a href="../objective3/data/cases/motor-motor__side_impact__jct__v0/inD_counterfactual_min_ttc/04.zip" download>04.zip</a></small></td>
+        <td><a href="../objective3/data/maps/crossroads_left_turn.xodr"><code>crossroads_left_turn</code></a></td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>On a real road, the standard map is not rebuilt. The case's own road frame is laid along the recording car's path, with the case junction on a real junction of the same kind (an unsignalized crossroads for both cases here), so the trajectories keep their timing and distances. The top-right panel of each video draws the case's <code>road.xodr</code> and trajectories, for checking against the files.</p>
+</div></section>
+
 <section id="carla"><div class="wrap">
   <div class="ds-head">
     <div>
@@ -180,12 +233,12 @@ footer ul{padding-left:1.1rem;max-width:80ch}
   </ol>
 
   <div class="aspect">
-    <figure><video src="videos/0.mp4" poster="videos/0.jpg" controls muted playsinline preload="none" aria-label="CARLA top-down view: a car turns across the path of a cyclist in rain"></video>
-      <figcaption>Top-down view. The car (blue) turns across the path of the cyclist (A, yellow) riding straight on at about 17 km/h. White: planned paths; colour: simulated paths.</figcaption></figure>
+    <figure><video src="videos/0.mp4" poster="videos/0.jpg" controls muted playsinline preload="none" aria-label="CARLA top-down view: a car drifts into the lane of a cyclist"></video>
+      <figcaption>Top-down view. The cyclist (A, yellow, 17 km/h) and the car (B, blue, 14 km/h) travel in neighbouring lanes; the car drifts into the cyclist's lane. White: planned paths; colour: simulated paths.</figcaption></figure>
     <div>
-      <p class="tag">Car and cyclist, rain</p>
-      <h3>A turning car meets a cyclist</h3>
-      <p>The rain set in the scenario file shows as drops on the camera lenses and a grey sky. The six cameras belong to the car, so the cyclist can be followed from the rear-right camera to the front-right camera as the car turns.</p>
+      <p class="tag">Car and cyclist, day, dry road</p>
+      <h3>A car drifts into a cyclist's lane</h3>
+      <p>Sideswipe at a junction approach, case 06 of the KITScenes near misses. Contact comes 7.6 s after the start, side to side. The six cameras belong to the car, so the cyclist can be followed from the rear-right camera to the front-right camera as the car closes in.</p>
       <figure class="cam6"><video src="videos/1.mp4" poster="videos/1.jpg" controls muted playsinline preload="none" aria-label="CARLA six camera views from the car in the car and cyclist scenario"></video>
         <figcaption>The car's six cameras: front left, front, front right (top); back left, back, back right (bottom).</figcaption></figure>
     </div>
@@ -193,11 +246,11 @@ footer ul{padding-left:1.1rem;max-width:80ch}
 
   <div class="aspect">
     <figure><video src="videos/2.mp4" poster="videos/2.jpg" controls muted playsinline preload="none" aria-label="CARLA top-down view: two cars meet at a crossroads at night"></video>
-      <figcaption>Top-down view. Car A (yellow, about 29 km/h) crosses from the left; car B (blue) comes up from below. Both meet in the middle of the crossroads.</figcaption></figure>
+      <figcaption>Top-down view. Car A (yellow) crosses from the left, slowing from 31 to 19 km/h; car B (blue) comes up from below, slowing from 50 to 39 km/h. A's front strikes B's side in the middle of the crossroads.</figcaption></figure>
     <div>
-      <p class="tag">Two cars, night</p>
+      <p class="tag">Two cars, night, rain</p>
       <h3>Side impact at a crossroads in the dark</h3>
-      <p>The sun is below the horizon, so headlights are switched on and the street lights light the junction. In car A's cameras, car B appears from the right and crosses in front of it.</p>
+      <p>Case 03 of the CISS crash cases: the speeds before and at impact come from one investigated crash. The drawn environment is rain on a wet road with the sun 36° below the horizon, so headlights are on and tyre grip is lowered. In car A's cameras, car B appears from the right and crosses in front of it.</p>
       <figure class="cam6"><video src="videos/3.mp4" poster="videos/3.jpg" controls muted playsinline preload="none" aria-label="CARLA six camera views from car A in the night crossroads scenario"></video>
         <figcaption>Car A's six cameras: front left, front, front right (top); back left, back, back right (bottom).</figcaption></figure>
     </div>
@@ -230,7 +283,7 @@ footer ul{padding-left:1.1rem;max-width:80ch}
 
   <div class="aspect">
     <figure><video src="videos/KIT0000773_car_car_side_impact_unsignalized_ciss05_OpenSCENARIO_trajectories.mp4" poster="videos/KIT0000773_car_car_side_impact_unsignalized_ciss05_OpenSCENARIO_trajectories.jpg" controls muted playsinline preload="none" aria-label="Side impact at an unsignalized junction, KITScenes 0000773"></video>
-      <figcaption>KITScenes 0000773, side impact. Case from CISS crash records (ciss05).</figcaption></figure>
+      <figcaption>KITScenes 0000773, side impact. Case 05 of the CISS crash cases, from the same logical scenario as the CARLA night case.</figcaption></figure>
     <div>
       <p class="tag">Side impact, unsignalized junction</p>
       <h3>Car B comes out of the side road</h3>
@@ -241,7 +294,7 @@ footer ul{padding-left:1.1rem;max-width:80ch}
 
   <div class="aspect">
     <figure><video src="videos/KIT0000773_car_car_left_turn_unsignalized_inD04_OpenSCENARIO_trajectories.mp4" poster="videos/KIT0000773_car_car_left_turn_unsignalized_inD04_OpenSCENARIO_trajectories.jpg" controls muted playsinline preload="none" aria-label="Left turn across the path of an oncoming car at an unsignalized junction, KITScenes 0000773"></video>
-      <figcaption>KITScenes 0000773, left turn across the path of an oncoming car. Case from inD intersection recordings (inD04).</figcaption></figure>
+      <figcaption>KITScenes 0000773, left turn across the path of an oncoming car. Case 04 of the inD near misses.</figcaption></figure>
     <div>
       <p class="tag">Left turn, unsignalized junction</p>
       <h3>An oncoming car turns across car A's path</h3>
