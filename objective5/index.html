@@ -89,9 +89,14 @@ caption{caption-side:bottom;text-align:left;color:var(--muted);font-size:.88rem;
 .limits b{font-family:var(--head);font-size:1.05rem}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 
-footer{padding:48px 0 64px;font-size:.92rem;color:var(--muted)}
-footer h2{font-size:1.6rem;color:var(--ink)}
-footer ul{padding-left:1.1rem;max-width:80ch}
+footer{background:var(--asphalt);color:#C9CED3;position:relative;padding:56px 0 80px}
+footer::before{content:"";position:absolute;left:0;right:0;bottom:22px;height:4px;
+  background:repeating-linear-gradient(90deg,rgba(255,255,255,.18) 0 46px,transparent 46px 86px)}
+footer h3{color:#fff;margin-bottom:10px}
+footer a{color:#9CC7EE}
+.cred{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;font-size:.88rem}
+.cred p{max-width:none;color:#AAB2BA}
+@media (max-width:900px){.cred{grid-template-columns:1fr}}
 
 @media (max-width:900px){
   .hero .wrap,.ds-head,.aspect{grid-template-columns:1fr}
@@ -308,14 +313,11 @@ table.trace tbody th{width:13%}
 </main>
 
 <footer id="credits"><div class="wrap">
-  <h2>Credits and licences</h2>
-  <ul>
-    <li><b>CARLA</b> 0.9.16, open-source driving simulator, <a href="https://carla.org">carla.org</a>. Code under the MIT licence; assets under CC BY.</li>
-    <li><b>KITScenes-LongTail</b>, KIT-MRT, <a href="https://huggingface.co/datasets/KIT-MRT/KITScenes-LongTail">huggingface.co/datasets/KIT-MRT/KITScenes-LongTail</a>. CC BY-NC 4.0 with the dataset's additional terms. Shown for non-commercial research.</li>
-    <li><b>HUGSIM</b>, <a href="https://github.com/hyzhou404/HUGSIM">github.com/hyzhou404/HUGSIM</a>: 3D Gaussian splatting car models, from the HUGSIM dataset at <a href="https://huggingface.co/datasets/XDimLab/HUGSIM">huggingface.co/datasets/XDimLab/HUGSIM</a>. Used for research under its terms.</li>
-    <li><b>Crash cases</b>: CISS (NHTSA Crash Investigation Sampling System) and the inD dataset (ika, RWTH Aachen University, and fka; <a href="https://levelxdata.com/ind-dataset/">levelxdata.com</a>), through the logical scenarios of Objectives 2 and 3.</li>
-    <li><b>Models</b>: gsplat for 3D Gaussian splatting; COLMAP for camera poses; SAM 3 (Meta, SAM License) for masks; Metric3D v2 for depth; LaMa for filling unseen areas.</li>
-  </ul>
+<div class="cred">
+<div><h3>Simulation and data</h3><p>CARLA 0.9.16 (MIT, assets CC BY), KITScenes-LongTail (KIT-MRT, CC BY-NC 4.0), car models from HUGSIM. Crash cases from CISS, inD and KITScenes through Objectives 2 to 4.</p></div>
+<div><h3>Models</h3><p>gsplat (3D Gaussian splatting), COLMAP (camera poses), SAM 3 (masks), Metric3D v2 (depth), LaMa (filling unseen areas).</p></div>
+<div><h3>Project</h3><p>AI-BOOST Challenge 4, Component 2, Objective 5. Previous: <a href="../objective4/">Objective 4, sampling and replay</a>.</p></div>
+</div>
 </div></footer>
 
 </body>

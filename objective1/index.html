@@ -89,9 +89,14 @@ caption{caption-side:bottom;text-align:left;color:var(--muted);font-size:.88rem;
 .limits b{font-family:var(--head);font-size:1.05rem}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 
-footer{padding:48px 0 64px;font-size:.92rem;color:var(--muted)}
-footer h2{font-size:1.6rem;color:var(--ink)}
-footer ul{padding-left:1.1rem;max-width:80ch}
+footer{background:var(--asphalt);color:#C9CED3;position:relative;padding:56px 0 80px}
+footer::before{content:"";position:absolute;left:0;right:0;bottom:22px;height:4px;
+  background:repeating-linear-gradient(90deg,rgba(255,255,255,.18) 0 46px,transparent 46px 86px)}
+footer h3{color:#fff;margin-bottom:10px}
+footer a{color:#9CC7EE}
+.cred{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;font-size:.88rem}
+.cred p{max-width:none;color:#AAB2BA}
+@media (max-width:900px){.cred{grid-template-columns:1fr}}
 
 @media (max-width:900px){
   .hero .wrap,.ds-head,.aspect{grid-template-columns:1fr}
@@ -361,17 +366,11 @@ footer ul{padding-left:1.1rem;max-width:80ch}
 </main>
 
 <footer id="credits"><div class="wrap">
-  <h2>Credits and licences</h2>
-  <ul>
-    <li><b>KITScenes-LongTail</b>, KIT-MRT, <a href="https://huggingface.co/datasets/KIT-MRT/KITScenes-LongTail">huggingface.co/datasets/KIT-MRT/KITScenes-LongTail</a>. CC BY-NC 4.0 with the dataset's additional terms. Shown for non-commercial research.</li>
-    <li><b>PREPER</b>, Bakker, J. PREPER dataset for safety evaluation of AI object perception systems, Asymptotic AB, 2022, <a href="https://github.com/AsymptoticAI/PREPER">github.com/AsymptoticAI/PREPER</a>; SAE Int. J. CAV 8(1):7–20, 2025, <a href="https://doi.org/10.4271/12-08-01-0002">doi.org/10.4271/12-08-01-0002</a>. ODC-By 1.0.</li>
-    <li><b>CycleCrash</b>, Desai, Etemad and Greenspan, WACV 2025, <a href="https://github.com/DeSinister/CycleCrash">github.com/DeSinister/CycleCrash</a>. Footage belongs to its YouTube owners and is shown in short excerpts for research commentary. Sources:
-      <a href="https://www.youtube.com/watch?v=vYrxbdhLEN0&amp;t=3302">u22_247</a>,
-      <a href="https://www.youtube.com/watch?v=SWJioMfIuLQ&amp;t=17">u111_1</a>,
-      <a href="https://www.youtube.com/watch?v=vYrxbdhLEN0&amp;t=7003">u22_383</a>,
-      <a href="https://www.youtube.com/watch?v=xgs5hOEzseI&amp;t=191">s25_56</a>.</li>
-    <li><b>Models</b>: SAM 3 (Meta, SAM License) for outlines and tracking; Metric3D v2 for depth; GeoCalib for lens estimation; Qwen3-VL-8B for weather and lighting labels.</li>
-  </ul>
+<div class="cred">
+<div><h3>Datasets</h3><p>KITScenes-LongTail (KIT-MRT, CC BY-NC 4.0), PREPER (Asymptotic AB, ODC-By 1.0), CycleCrash (WACV 2025; YouTube footage belongs to its owners, short excerpts: <a href="https://www.youtube.com/watch?v=vYrxbdhLEN0&amp;t=3302">1</a>, <a href="https://www.youtube.com/watch?v=SWJioMfIuLQ&amp;t=17">2</a>, <a href="https://www.youtube.com/watch?v=vYrxbdhLEN0&amp;t=7003">3</a>, <a href="https://www.youtube.com/watch?v=xgs5hOEzseI&amp;t=191">4</a>).</p></div>
+<div><h3>Models</h3><p>SAM 3 (outlines and tracking), Metric3D v2 (depth), GeoCalib (lens), Qwen3-VL-8B (weather and lighting labels).</p></div>
+<div><h3>Project</h3><p>AI-BOOST Challenge 4, Component 2, Objective 1. Next: <a href="../objective2/">Objective 2, crash records and logical scenarios</a>.</p></div>
+</div>
 </div></footer>
 
 </body>
