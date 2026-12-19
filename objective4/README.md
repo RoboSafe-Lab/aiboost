@@ -81,7 +81,3 @@ Sample information not used: crossing angle, turn radius, lateral offset, and th
 - Results are written to `checks` in `NN.json` and are not shown on the page.
 - OpenSCENARIO files pass the 1.1 XSD; OpenDRIVE files pass the 1.7 XSD.
 - SUMO cannot play OpenSCENARIO. It is used here only to check the roads: the network is imported and SUMO's own vehicles drive every turn. This does not count as the scenario passing.
-
-## Not yet done
-
-- [ ] How often each type of scenario occurs on real roads. Without these data, the samples cannot be converted into crash probabilities.
