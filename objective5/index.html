@@ -152,7 +152,7 @@ table.trace tbody th{width:13%}
       <tr><th>Input</th><td><code>road.xodr</code> and a concrete <code>.xosc</code>, or one packaged <code>NN.zip</code></td><td>A concrete <code>.xosc</code> and its <code>road.xodr</code>, plus one KITScenes recording</td></tr>
       <tr><th>Road</th><td>Built in CARLA from the OpenDRIVE map, with grass, street lights and trees added around it</td><td>A real road in Karlsruhe, reconstructed from the recording; the case's junction is placed on a real junction</td></tr>
       <tr><th>Motion</th><td>Physics engine; a steering and speed controller follows each planned path, and control is released at first contact</td><td>Exactly the planned trajectories, interpolated to 30 frames per second</td></tr>
-      <tr><th>Road users</th><td>The CARLA model closest in size to each participant</td><td>Car A is the recording car itself; car B is a HUGSIM car model with rolling wheels</td></tr>
+      <tr><th>Road users</th><td>The CARLA model closest in size to each participant</td><td>Car A is the recording car itself; car B is inserted as a 3D car model with rolling wheels</td></tr>
       <tr><th>Weather and light</th><td>Sun position, cloud, rain and fog from the scenario file; headlights below 5° sun altitude; tyre grip lowered on wet or icy roads</td><td>As recorded</td></tr>
       <tr><th>Views</th><td>Six cameras of the ego car and a top-down view with planned and simulated paths</td><td>Front camera of car A, case trajectories and the original recording side by side</td></tr>
       <tr><th>Outputs</th><td>Trajectories (planned and simulated), contact events, six camera videos, top-down video</td><td>One composed video per case</td></tr>
@@ -261,7 +261,7 @@ table.trace tbody th{width:13%}
   <div class="ds-head">
     <div>
       <h2>Scenarios on real roads<span class="method gs">3D Gaussian splatting</span></h2>
-      <p class="intro">A concrete scenario is laid onto a real road recorded in KITScenes-LongTail. Car A is the recording car, so its hood and camera view are real. Car B is a real car scanned all round, a 3D Gaussian splatting car model from HUGSIM, inserted along its planned trajectory.</p>
+      <p class="intro">A concrete scenario is laid onto a real road recorded in KITScenes-LongTail. Car A is the recording car, so its hood and camera view are real. Car B is a 3D model of a real car, inserted along its planned trajectory.</p>
     </div>
     <ul class="facts">
       <li>Both cars follow the OpenSCENARIO trajectories exactly</li>
@@ -277,7 +277,7 @@ table.trace tbody th{width:13%}
     <li><b>Re-time</b><span>Recorded frames are re-timed to car A's planned speed.</span></li>
     <li><b>Fill frames</b><span>Frames between the 5 Hz recordings are re-projected with depth; real moving objects follow optical flow.</span></li>
     <li><b>Fill gaps</b><span>Areas never seen are filled from other frames, then with LaMa.</span></li>
-    <li><b>Insert car B</b><span>HUGSIM car model on the road surface, rolling wheels, hidden correctly behind real objects.</span></li>
+    <li><b>Insert car B</b><span>3D car model on the road surface, rolling wheels, hidden correctly behind real objects.</span></li>
     <li><b>Compose</b><span>Car A's view, the case trajectories, and the original recording in one video.</span></li>
   </ol>
 
