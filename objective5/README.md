@@ -91,12 +91,6 @@ output/<logical_scenario>/<parameter_group>/<number>/
 
   `cameras.mp4`                       All six camera views combined into
                                       a 3 × 2 layout.
-
-  `satellite.mp4`                     A straight-down view from 120 m
-                                      above the scene. White lines show
-                                      planned paths; colored lines show
-                                      CARLA trajectories; speeds are
-                                      annotated.
   -----------------------------------------------------------------------
 
 ## Scenario Execution
