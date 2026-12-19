@@ -12,7 +12,7 @@
   // Objectives 3 and 4 share one scenario address; app.js keeps those two menu links on the selected scenario.
   const shared = page.dataset.objective === '3' || page.dataset.objective === '4';
   const current = Number(page.dataset.objective);
-  const names = ['Camera observations', 'Crash records', 'Simulation API', 'Sampling & replay', 'Coming soon'];
+  const names = ['Camera observations', 'Crash records', 'Simulation API', 'Sampling & replay', 'Simulation & visualisation'];
   const paths = ['objective1/', 'objective2/', 'objective3/', 'objective4/', 'objective5/'];
   document.addEventListener('DOMContentLoaded', () => {
     const menu = document.createElement('div');
