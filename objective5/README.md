@@ -38,13 +38,13 @@ E:\env\carla_env\Scripts\python.exe run_carla.py --xodr road.xodr --xosc scenari
 ### A single NN.zip package
 
 ``` powershell
-E:\env\carla_env\Scripts\python.exe run_carla.py --zip 测试场景\cases\<逻辑场景>\<参数组>\01.zip
+E:\env\carla_env\Scripts\python.exe run_carla.py --zip test_scenarios\cases\<logical_scenario>\<parameter_set>\01.zip
 ```
 
 ### Batch processing, or a random sample of k scenarios
 
 ``` powershell
-E:\env\carla_env\Scripts\python.exe run_carla.py --cases 测试场景\cases --random 5 --seed 1
+E:\env\carla_env\Scripts\python.exe run_carla.py --cases test_scenarios\cases --random 5 --seed 1
 ```
 
 Other options:

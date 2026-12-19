@@ -7,7 +7,7 @@ Static page for AI-BOOST Challenge 4, Component 2, Objective 2. It shows how fun
 - **Approach:** the five steps from crash type to parameterised logical scenario, a running example, the back-calculation of the start state, and the evidence behind every range.
 - **Results:** coverage of the crash records, the scenario attributes and their confidence, the checks every range passed, an explorer of all 349 behaviour variants, and replays of concrete scenarios to first contact.
 
-The companion page for Objective 1 is at https://robosafe-lab.github.io/aiboost/.
+The companion page for Objective 1 is at https://robosafe-lab.github.io/aiboost/objective1/.
 
 ## Files
 

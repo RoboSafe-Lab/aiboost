@@ -1,172 +1,172 @@
-# Objective 3 和 4 · 从逻辑场景到可模拟的碰撞场景
+# Objectives 3 and 4 · From logical scenarios to crash scenarios that can be simulated
 
-- **Objective 3（模拟接口）**：用 OpenDRIVE 描述地图，用 OpenSCENARIO 模板和参数分布表示逻辑场景。
-- **Objective 4（采样）**：从逻辑场景的分布中抽取具体场景，展示可行性检查、回放和仿真文件。
+- **Objective 3 (simulation API):** a logical scenario is represented by an OpenDRIVE map, an OpenSCENARIO template and its parameter distributions.
+- **Objective 4 (sampling):** concrete scenarios are drawn from the distributions of a logical scenario, with the feasibility checks, replays and simulation files.
 
-[O3](index.html) 和 [O4](index.html?objective=4) 共用英文页面，通过 HTTP 读取 `data/` 中的静态文件。直接双击打开 `index.html` 无法加载数据。Python、SQLite、CSV、仿真器都留在离线端。
+Pages: [O3](https://robosafe-lab.github.io/aiboost/objective3/) and [O4](https://robosafe-lab.github.io/aiboost/objective4/). Both use the page in this folder and read the static files in `data/` over HTTP; opening `index.html` directly from disk cannot load the data. Python, SQLite, CSV files and the simulators stay offline.
 
-## 页面结构
+## Page structure
 
-| 部分 | 内容 |
+| Part | Content |
 |---|---|
-| Overview | 每个视图分别展示三个步骤，链接到对应部分 |
-| Logical scenarios | 选择逻辑场景，显示描述和地图；参数表；车辆相遇和环境两个联合分布的原理与图；如何写入 OpenSCENARIO |
-| Sampling | 如何从两个联合分布中抽取；可行性检查、成功率和失败原因；附着系数的依据 |
-| Concrete scenarios | 碰撞回放；单个具体场景的文件如何组成 |
+| Overview | Three steps per view, each linking to its section |
+| Logical scenarios | Choose a logical scenario and see its description and map; the parameter table; how the two joint distributions (encounter and environment) work, with plots; how they are written to OpenSCENARIO |
+| Sampling | How values are drawn from the two joint distributions; feasibility checks, success rates and reasons for rejection; the basis for the friction coefficients |
+| Concrete scenarios | Collision replay; how the files of one concrete scenario fit together |
 
-页面不展示 esmini 和 XSD 的核验结果。这些核验仍在导出时进行，结果保存在数据文件中。
+The page does not show the esmini and XSD validation results. These checks still run at export, and their results are kept in the data files.
 
-## 标准地图（Objective 3）
+## Standard maps (Objective 3)
 
-每个逻辑场景对应一张标准地图，由 `standard_maps.py` 定义，共 17 张，同类逻辑场景共用。车道数、角度、半径和长度都是预设，不随样本变化。路口各条道路至少约 140 m，主路进口约 300 m，无路口的道路为 1.2 到 1.8 km。导出时会检查每个可规划样本都不驶出地图。
+Each logical scenario has one standard map, defined in `standard_maps.py`. There are 17 maps, shared by logical scenarios of the same type. Lane counts, angles, radii and lengths are preset and do not change with the sample. At junctions every road is at least about 140 m long, the main-road approach about 300 m; roads without a junction are 1.2 to 1.8 km long. The export checks that no plannable sample leaves the map.
 
-没有填充数据的逻辑场景暂时没有指定地图。
+Logical scenarios without filled data do not have a map yet.
 
-## 参数范围（Objective 3）
+## Parameter ranges (Objective 3)
 
-上游逻辑场景模板中的参数分三类：
+The parameters in the upstream logical scenario templates fall into three groups:
 
-| 参数 | 上游提供的内容 | 是否写入 OpenSCENARIO |
+| Parameters | What upstream provides | Written to OpenSCENARIO? |
 |---|---|---|
-| 速度、车身尺寸、时间等 | 范围（样本的 1% 到 99% 分位）和样本文件 | 写入成套取值，不写范围 |
-| 交叉角、转弯半径、车道宽、横向偏移等几何量 | 部分场景有范围和样本 | 不写入，道路和路径使用预设值 |
-| 路面附着系数、照度 | 只有参数名和单位，范围为空 | 附着系数不写入，规划和检查时按路面取文献值；照度由太阳高度和天气按预设算出 |
+| Speeds, body sizes, times, etc. | A range (1st to 99th percentile of the samples) and a sample file | Written as complete value sets, not as ranges |
+| Geometry: crossing angle, turn radius, lane width, lateral offset, etc. | Ranges and samples for some scenarios | Not written; roads and paths use preset values |
+| Road friction coefficient, illuminance | Only the name and unit; the range is empty | Friction is not written; planning and checks use literature values for the road surface. Illuminance is computed from sun altitude and weather by preset rules |
 
-`template.xosc` 的 `ParameterDeclarations` 只有名称、类型和默认值。
+The `ParameterDeclarations` of `template.xosc` hold only names, types and default values.
 
-页面的参数表先分为给定和计算所得两部分，再按所属对象（车辆 A、B、C，相遇，道路，环境）着色。最后一列的含义：
+The page's parameter table is split first into given and derived parameters, then coloured by the object they belong to (vehicle A, B, C, encounter, road, environment). The last column means:
 
-| 标注 | 含义 |
+| Label | Meaning |
 |---|---|
-| Joint distribution | 与其他参数一起抽取，或在给定某个参数后抽取 |
-| Independent distribution | 单独抽取 |
-| Fixed value | 预设值，或在全部样本中相同 |
-| Range | 由其他参数算出，或按交通参与者类型、天气预设，只有范围 |
+| Joint distribution | Drawn together with other parameters, or drawn given another parameter |
+| Independent distribution | Drawn on its own |
+| Fixed value | A preset value, or the same in all samples |
+| Range | Computed from other parameters, or preset by road-user type or weather; only a range is given |
 
-表中的范围取自逻辑场景模板。模板没有列出的参数显示全部样本的范围，不另作标注。环境参数直接显示全部可能的取值范围。
+Ranges in the table come from the logical scenario template. Parameters the template does not list show the range over all samples, without a separate mark. Environment parameters show the full range of possible values.
 
-所有会变化的抽取参数（联合、条件、独立）都出现在相关系数表中，任意两个都可以查看二维分布。计算所得的参数不画图，因为它们由给定的参数决定。
+Every drawn parameter that varies (joint, conditional or independent) appears in the correlation table, and any two of them can be viewed as a 2D distribution. Derived parameters are not plotted, because they are determined by the given ones.
 
-## 环境分布（Objective 3）
+## Environment distribution (Objective 3)
 
-每个功能场景有一个天气、路面和太阳位置的联合分布，其下的逻辑场景共用：
+Each functional scenario has one joint distribution of weather, road surface and sun position, shared by its logical scenarios:
 
 ```text
-P(天气, 路面) × p(太阳高度角 | 天气, 路面) × p(太阳方位角 | 太阳高度角)
+P(weather, road surface) × p(sun altitude | weather, road surface) × p(sun azimuth | sun altitude)
 ```
 
-- 来自英国、法国和比利时的 858,476 起警方事故记录，不使用巴塞罗那和 CISS。
-- 太阳位置由事故的时间和坐标计算，高度角用核密度估计平滑。样本少的部分与全部事故混合。
-- 写入 OpenSCENARIO：模板中一个 `EnvironmentAction` 引用 `Env_…` 参数；`logical.zip` 中的 `environment.xosc` 用 256 套等权重的取值表示这个分布。
-- 云、能见距离、降水强度和照度是每种天气的预设。1.1 版没有湿路面字段，路面写成属性。附着系数只用于规划，不写入文件，`frictionScaleFactor` 固定为 1。
-- 描述的是被记录的事故，不是道路上的一般情况。
+- Built from 858,476 police crash records from the UK, France and Belgium. Barcelona and CISS are not used.
+- Sun position is computed from the time and coordinates of each crash; the altitude is smoothed with kernel density estimation. Parts with few samples are mixed with the distribution over all crashes.
+- In OpenSCENARIO: one `EnvironmentAction` in the template refers to the `Env_…` parameters; `environment.xosc` in `logical.zip` represents the distribution as 256 equally weighted value sets.
+- Cloud, visibility, precipitation intensity and illuminance are presets per weather type. Version 1.1 has no wet-road field, so the road surface is written as a property. The friction coefficient is used only for planning and is not written to the files; `frictionScaleFactor` is fixed at 1.
+- The distribution describes recorded crashes, not conditions on the road in general.
 
-方法细节和预设数值见 `CrashScenarioReconstruction/simulationAPI/README.md`。
+Method details and preset values are in `CrashScenarioReconstruction/simulationAPI/README.md`.
 
-## 样本如何抽取（Objective 4）
+## How samples are drawn (Objective 4)
 
-使用 `functional2abstractv2/implementation/src/logical_to_concrete/concrete` 的方法，由 `scenario_sampler.py` 直接调用，设置和种子不变。前 128 个编号（`concrete_id`）与 `outputs/06_concrete_scenarios` 相同，之后的编号是补抽的场景。
+The method of `functional2abstractv2/implementation/src/logical_to_concrete/concrete` is used, called directly by `scenario_sampler.py` with unchanged settings and seeds. The first 128 identifiers (`concrete_id`) match `outputs/06_concrete_scenarios`; later identifiers are additional draws.
 
-输入是已填充的逻辑场景、冻结的 EVT 模型和上游的过程参数。在概率空间中取加扰 Sobol 点，用逆变换得到自由参数，其余数值由运动学公式算出。每个参数组都抽到有 128 个有效场景为止。
+The inputs are the filled logical scenarios, the frozen EVT models and the upstream process parameters. Scrambled Sobol points are taken in probability space, the free parameters are obtained by inverse transform, and the remaining values are computed with kinematic formulas. Each parameter set is drawn until it has 128 valid scenarios.
 
-| 方法 | 适用的组 | 自由参数 | 能否产生新组合 |
+| Method | Sets it applies to | Free parameters | Can it produce new combinations? |
 |---|---|---|---|
-| EVT 模型加 t copula | highD 追尾、三车连撞（18 组） | 临界 TTC 和两车速度联合抽取，车头时距或制动、车身尺寸按 highD 抽取 | 能 |
-| 条件组合 | inD 跟驰、highD 侧擦（4 组） | 一个真实状态，加一个速度相近的真实动作 | 能 |
-| 真实案例 | 其余 27 组（按谁撞谁拆分后 29 组） | 一条真实记录。全部用完后换一个顺序再抽，并配上新的环境 | 不能，等于重放 |
+| EVT model with a t copula | highD rear-end and three-vehicle chain collisions (18 sets) | Critical TTC and both vehicles' speeds drawn jointly; time headway or braking and body sizes drawn from highD | Yes |
+| Conditional combination | inD car following, highD sideswipe (4 sets) | One real state plus one real action at a similar speed | Yes |
+| Real cases | The other 27 sets (29 after splitting by who strikes whom) | One real record. When all have been used, they are drawn again in a new order with a new environment | No; equivalent to replay |
 
-- 样本少的组会重复使用记录，重复的场景只有环境不同。`sampling.different` 为用到的不同记录数，最少的组只有 1 条。重复不增加碰撞信息，统计时不能当作独立样本。
-- 同一组数据中两种撞法都有时（KITScenes 的自行车与车辆），抽取后按谁撞谁拆成两个参数组。
-- 每个抽出的场景都在自己的路面上检查，不通过就记录原因，再抽一个新的场景（车辆和环境都重抽），见下一节。
-- 页面列出抽出的场景与逻辑场景全部有效样本的最大差距和检验结果。检验不显著不等于分布相同。
-- 有 4 组检验显著：highD 车道偏移侧擦（最大差 36%）、前车制动追尾的 TTC 低于 1.0 s 和 0.5 s、后车先撞的三车连撞 TTC 低于 0.5 s（17% 到 19%）。上游生成样本文件时，每个危险状态最多尝试 20 种动作；Sobol 抽样每点只试一次，难以匹配的状态因此被抽中得较少。
-- 每个场景另外抽取天气、路面和太阳位置，同样使用 Sobol 点和逆变换。环境与车速相互独立，这是假定。重放的场景也使用抽出的环境，不是原事故的环境。
-- 抽样结果表示“在这个数据来源中哪些数值一起出现”，不表示真实道路上的事故频率。
+- Sets with few samples reuse records; the repeated scenarios differ only in their environment. `sampling.different` is the number of distinct records used; the smallest set has only 1. Repeats add no information about the collision and must not be counted as independent samples in statistics.
+- When the data of one set contain both directions of impact (KITScenes bicycle and vehicle), the draws are split by who strikes whom into two parameter sets.
+- Every drawn scenario is checked on its own road surface. If it fails, the reason is recorded and a new scenario is drawn (both vehicles and environment); see the next section.
+- The page lists the largest difference between the drawn scenarios and all valid samples of the logical scenario, with the test result. A test that is not significant does not mean the distributions are the same.
+- 4 sets are significantly different: highD lane-drift sideswipe (largest difference 36%), lead-vehicle braking rear-end with TTC below 1.0 s and below 0.5 s, and rear-first three-vehicle chain collision with TTC below 0.5 s (17% to 19%). When upstream generated the sample files, it tried up to 20 actions for each dangerous state; Sobol sampling tries each point once, so states that are hard to match are drawn less often.
+- Each scenario also gets a drawn weather, road surface and sun position, again with Sobol points and inverse transform. Environment and vehicle speed are assumed to be independent. Replayed scenarios also use the drawn environment, not that of the original crash.
+- The samples show which values occur together in this data source, not how often crashes occur on real roads.
 
-## 可行性检查和重抽（Objective 4）
+## Feasibility checks and redraws (Objective 4)
 
-| 步骤 | 检查内容 |
+| Step | What is checked |
 |---|---|
-| 1 数值可能 | 上游生成器的条件，例如车头时距不低于数据中的水平。真实案例全部通过 |
-| 2 附着力 | 规划出的制动和转弯所需加速度不超过附着系数 × g 的 95%，并且两车按计划相撞 |
-| 3 车辆模型 | CommonRoad 单轨漂移模型在抽到的路面上沿规划行驶，仍须撞上对方，且撞前偏离规划不超过 0.5 m |
+| 1 Possible values | The upstream generator's conditions, for example time headway no lower than seen in the data. All real cases pass |
+| 2 Friction | The braking and cornering acceleration the plan needs is at most 95% of friction coefficient × g, and the two vehicles collide as planned |
+| 3 Vehicle model | The CommonRoad single-track drift model drives the plan on the drawn road surface; it must still hit the other vehicle and stay within 0.5 m of the plan before contact |
 
-- 成功率 = 有效场景 / 进入第 2 步的抽样。第 1 步的通过情况另行统计，两者不要混用。
-- 车辆模型只覆盖小客车和厢式车。卡车、摩托车、自行车、行人，以及匀速直行的车按规划运动。
-- 被拒绝的多为湿滑路面上的场景，所以有效场景的环境比原分布略偏向好路面。
-- 数字在 `data/index.json`（`rejected`、`by_surface`、`points`）和各参数组的 `sampling` 中。
+- Success rate = valid scenarios / draws that reach step 2. Passing step 1 is counted separately; do not mix the two.
+- The vehicle model covers only passenger cars and vans. Trucks, motorcycles, bicycles, pedestrians and vehicles driving straight at constant speed move as planned.
+- Most rejected draws are on slippery surfaces, so the environment of valid scenarios leans slightly towards good surfaces compared with the original distribution.
+- The numbers are in `data/index.json` (`rejected`, `by_surface`, `points`) and in each parameter set's `sampling`.
 
-附着系数：
+Friction coefficients:
 
-| 路面 | 取值 | 范围 | 依据 |
+| Surface | Value | Range | Basis |
 |---|---|---|---|
-| 干 | 0.8 | 0.7–1.0 | UN R13-H 附件 6（防抱死制动）：干路约 0.8；VTI 911A：0.8–1.0；Wong：0.8–0.9 |
-| 湿 | 0.7 | 0.5–0.8 | 欧盟 228/2011 附件 V（轮胎湿地抓地力）试验路面：0.7 ± 0.1；VTI：0.7–0.8；Wong：沥青 0.5–0.7 |
-| 冰雪 | 0.2 | 0.1–0.3 | UN R13-H 低附着路面：不超过 0.3；VTI：压实雪 0.20–0.30，黑冰 0.15–0.30；Wong：雪 0.2，冰 0.1 |
+| Dry | 0.8 | 0.7–1.0 | UN R13-H Annex 6 (anti-lock braking): dry road about 0.8; VTI 911A: 0.8–1.0; Wong: 0.8–0.9 |
+| Wet | 0.7 | 0.5–0.8 | EU 228/2011 Annex V (tyre wet grip) test surface: 0.7 ± 0.1; VTI: 0.7–0.8; Wong: asphalt 0.5–0.7 |
+| Ice or snow | 0.2 | 0.1–0.3 | UN R13-H low-friction surface: at most 0.3; VTI: packed snow 0.20–0.30, black ice 0.15–0.30; Wong: snow 0.2, ice 0.1 |
 
-文献：Wallman 与 Åström，VTI meddelande 911A（2001），第 36 页；Wong，*Theory of Ground Vehicles*（1993）峰值，经网页转引，未核对原书。事故数据把冰和雪合为一类，0.2 是折中值，湿的黑冰只有 0.05–0.10。法规数值描述试验路面，不是普通道路的统计值。
+References: Wallman and Åström, VTI meddelande 911A (2001), p. 36; Wong, *Theory of Ground Vehicles* (1993), peak values, cited from a web source and not checked against the book. Crash data combine ice and snow into one class, so 0.2 is a compromise; wet black ice is only 0.05–0.10. Regulatory values describe test surfaces, not statistics of ordinary roads.
 
-## 碰撞轨迹如何生成
+## How collision trajectories are generated
 
-轨迹由 `collision_planner.py` 规划，不使用任何记录轨迹。
+Trajectories are planned by `collision_planner.py`; no recorded trajectory is used.
 
-1. **取自样本**：初速度、车身尺寸、到接触的时间。另外，跟驰组使用前车的制动过程，CISS 使用记录的碰撞速度，highD 侧擦使用横向速度。
-2. **预设**：只有路径形状和相遇地点，每种碰撞类型一种。
-3. **起点由样本推出**：按样本速度算出接触前行驶的距离，从相遇地点往回量。因此各实例的起点不同。
-4. **速度**：默认匀速。CISS 从记录的初速度均匀变化到记录的碰撞速度。唯一的调整是转弯：样本速度在预设弯道上过快时，均匀减速到该路面允许的速度。时间允许时，在进弯前完成减速。CISS 的碰撞速度不调整。
-5. **路面**：附着系数取干 0.8、湿 0.7、冰雪 0.2，依据见上一节。规划只用其中 80%，并且转弯不超过 5 m/s²、换道不超过 3 m/s²。路面越滑，转弯越慢，换道越长；时间不够时，车辆在开始时已经处于换道途中。需要的加速度仍超过附着力 95% 的样本会重抽。
-6. **接近过程**：匀速接近超过 15 s 时，从接触前 15 s 开始，碰撞不变。
-7. **核对**：用旋转矩形接触引擎核对首次接触的时刻和接触面。有速度变化时，接近速度至少为其变化量的 1/8，否则接触时刻会随模拟器的步长明显偏移。
+1. **From the sample:** initial speeds, body sizes and time to contact. In addition, car-following sets use the lead vehicle's braking, CISS uses the recorded impact speed, and highD sideswipe uses the lateral speed.
+2. **Preset:** only the path shapes and the meeting point, one per collision type.
+3. **Start position from the sample:** the distance travelled before contact is computed from the sampled speeds and measured back from the meeting point, so each instance starts at a different place.
+4. **Speed:** constant by default. CISS changes speed uniformly from the recorded initial speed to the recorded impact speed. The only adjustment is for turns: if the sampled speed is too fast for the preset curve, the vehicle slows uniformly to the speed the road surface allows, finishing before the curve when time permits. CISS impact speeds are not adjusted.
+5. **Road surface:** friction coefficients are dry 0.8, wet 0.7 and ice or snow 0.2 (basis in the previous section). Planning uses only 80% of it, with at most 5 m/s² when turning and 3 m/s² when changing lanes. The more slippery the road, the slower the turn and the longer the lane change; if there is not enough time, the vehicle is already partway through the lane change at the start. Samples that still need more than 95% of the available friction are redrawn.
+6. **Approach:** if the constant-speed approach is longer than 15 s, the scenario starts 15 s before contact; the collision is unchanged.
+7. **Check:** a rotated-rectangle contact engine checks the time and the faces of first contact. When speeds change, the approach speed is at least 1/8 of the change; otherwise the contact time shifts noticeably with the simulator's time step.
 
-**三车连撞**的两次接触时刻都取自样本。碰后两车重叠 5 cm 时改为共同速度，按等质量完全非弹性碰撞计算，与样本模型一致。5 cm 是为了让接触可靠地被检测到：间隙恰好为 0 时，esmini 会漏报。
+In **three-vehicle chain collisions**, both contact times come from the sample. When two vehicles overlap by 5 cm after contact, they take a common speed, computed as a perfectly inelastic collision of equal masses, as in the sample model. The 5 cm makes sure the contact is detected reliably: with a gap of exactly 0, esmini misses it.
 
-没有使用的样本信息：交叉角、转弯半径、横向偏移、行人相对车辆的行走方向。这些几何量仍为预设。
+Sample information not used: crossing angle, turn radius, lateral offset, and the pedestrian's walking direction relative to the vehicle. These geometric quantities are still preset.
 
-## 道路和场景文件
+## Roads and scenario files
 
-- **道路**：标准地图，OpenDRIVE 1.7。路口写成 junction，每个转向一条连接道路，车道前后相连。
-- **人行横道**：`<object type="crosswalk">` 加轮廓，条纹另写为 `roadMark` 对象。
-- **标志和信号灯**：`<signal>`，用 `country` 和 `type` 表示含义。让路标志为德国编号 205，人行横道标志为 350，信号灯为 OpenDRIVE 通用编号 1000001。它们是预设，数据中没有交通控制信息。信号灯为黄灯闪烁，不表示谁有路权。
-- **外观**：两个标准都不规定图案，每个模拟器用自己的模型。不认识某个编号的模拟器会显示替代物或不显示，不影响车辆运动。
-- **场景**：OpenSCENARIO 1.1。单个实例的文件不含参数，所有数值直接写出。信号灯状态的写法（`off;flashing;off`）由各模拟器自己解释，标准没有统一。
+- **Roads:** standard maps, OpenDRIVE 1.7. Junctions are written as `junction` elements with one connecting road per turn, and lanes linked end to end.
+- **Pedestrian crossings:** `<object type="crosswalk">` with an outline; the stripes are separate `roadMark` objects.
+- **Signs and traffic lights:** `<signal>`, with `country` and `type` giving the meaning. Give-way signs use German code 205, pedestrian-crossing signs 350, and traffic lights the generic OpenDRIVE code 1000001. They are presets; the data contain no information on traffic control. Traffic lights flash amber and do not decide who has right of way.
+- **Appearance:** neither standard defines how these look; each simulator uses its own models. A simulator that does not know a code shows a substitute or nothing, which does not affect vehicle motion.
+- **Scenarios:** OpenSCENARIO 1.1. The files of a single instance contain no parameters; all values are written out. How the traffic-light state (`off;flashing;off`) is interpreted is up to each simulator; the standard does not define it.
 
-## 数据文件
+## Data files
 
-全部由导出器一次生成，不要手工修改。在 `CrashScenarioReconstruction` 仓库的根目录运行：
+All are generated in one run by the exporter; do not edit them by hand. Run from the root of the `CrashScenarioReconstruction` repository:
 
 ```powershell
 .venv\Scripts\python.exe simulationAPI\run.py all --site ..\aiboost-web\objective3
 ```
 
-| 路径 | 内容 |
+| Path | Content |
 |---|---|
-| `data/index.json` | 各阶段数量、功能场景、全部逻辑场景及状态 |
-| `data/logical/{id}.json` | 参与者、参数组、地图编号、实例列表、XML 摘录。`columns` 为每个参数的名称、所属对象、依赖、样本范围和模板范围；`drawn_columns` 为参与联合分布的参数 |
-| `data/environment/{功能场景}.json` | 环境联合分布，1° 一格 |
-| `data/maps/{map}.xodr`、`{map}.json` | 标准地图文件，以及页面绘图用的坐标和核验结果 |
-| `data/stats/{id}/{set}/{scope}.json` | `drawn_columns` 中每两个参数的二维计数、Pearson 与 Spearman。scope 为 `drawn`（抽出的样本）或 `source`（逻辑场景的全部有效样本） |
-| `data/cases/{id}/{set}/` | `road.xodr`、`template.xosc`、`distribution.xosc`、`logical.zip`（以上三个文件加 `environment.xosc`） |
-| 同目录 `NN.xosc`、`NN.zip`、`NN.json` | 单个实例的场景文件、独立压缩包、环境、核验结果，以及三条轨迹：规划（`reference`）、esmini 和车辆模型（`commonroad`，含首次接触时刻和最大偏离） |
+| `data/index.json` | Counts per stage, functional scenarios, all logical scenarios and their status |
+| `data/logical/{id}.json` | Participants, parameter sets, map identifier, list of instances and XML excerpts. `columns` gives each parameter's name, object, dependencies, sample range and template range; `drawn_columns` lists the parameters in the joint distribution |
+| `data/environment/{functional scenario}.json` | Joint environment distribution in 1° cells |
+| `data/maps/{map}.xodr`, `{map}.json` | Standard map files, and the coordinates and validation results the page uses for drawing |
+| `data/stats/{id}/{set}/{scope}.json` | For every pair in `drawn_columns`: 2D counts, Pearson and Spearman correlation. `scope` is `drawn` (the drawn samples) or `source` (all valid samples of the logical scenario) |
+| `data/cases/{id}/{set}/` | `road.xodr`, `template.xosc`, `distribution.xosc`, `logical.zip` (these three files plus `environment.xosc`) |
+| `NN.xosc`, `NN.zip`, `NN.json` in the same folder | Scenario file of one instance, its stand-alone archive, environment, validation results, and three trajectories: planned (`reference`), esmini, and vehicle model (`commonroad`, with first-contact time and largest deviation) |
 
-`data/example/` 提供一个参数组（highD 追尾，TTC 低于 2.76 s）的完整文件：`example.zip` 的 `distribution.xosc` 含全部 128 套参数值，`example.json` 为它的编号和数量。OpenSCENARIO 1.1 的随机分布只能描述单个参数，没有相关性的写法，所以联合分布以成套取值（`ParameterValueSet`）写入。128 套都经模板加参数集在 esmini 中运行过。其余参数组只发布展示的最多 8 套。
+`data/example/` holds the complete files of one parameter set (highD rear-end, TTC below 2.76 s): the `distribution.xosc` in `example.zip` contains all 128 value sets, and `example.json` gives its identifier and counts. OpenSCENARIO 1.1 stochastic distributions describe single parameters only and cannot express correlation, so joint distributions are written as complete value sets (`ParameterValueSet`). All 128 sets have been run in esmini as template plus value set. Other parameter sets publish only the up to 8 sets shown.
 
-`{id}` 中的 `+` 换成 `-`。实例以 `concrete_id` 标识，取最先通过检查的 8 个。
+In `{id}`, `+` is replaced by `-`. Instances are identified by `concrete_id`; the first 8 to pass the checks are shown.
 
-完整样本不发布，保存在 `simulationAPI/output/samples/{id}/{set}/`：`samples.csv`（每个样本的数值、环境和状态），以及包含全部可行样本的 `distribution.xosc`、`environment.xosc`、`template.xosc` 和 `road.xodr`。
+The full samples are not published. They are kept in `simulationAPI/output/samples/{id}/{set}/`: `samples.csv` (each sample's values, environment and status), and `distribution.xosc`, `environment.xosc`, `template.xosc` and `road.xodr` covering all feasible samples.
 
-没有发布的内容：记录轨迹、记录编号、本机路径、日志。公开发布前仍需由项目成员确认各数据集许可允许发布这些统计量和实例参数。
+Not published: recorded trajectories, recording identifiers, local paths and logs. Before public release, a project member still needs to confirm that each dataset's licence allows publishing these statistics and instance parameters.
 
-## 核验
+## Validation
 
-- 每个 ZIP 先解压到空目录，再用 esmini 3.12.2 以 0.001 s 步长运行。模板加参数值集合也逐个运行。
-- 未展示的样本也逐个在 esmini 中运行，只核对接触时刻。
-- 通过条件：接触对正确，每次接触的时刻差 ≤ 0.005 s，最后一次接触之前的中心位置差 ≤ 0.02 m。
-- 结果写在 `NN.json` 的 `checks` 中，页面不展示。
-- OpenSCENARIO 文件通过 1.1 XSD，OpenDRIVE 文件通过 1.7 XSD。
-- SUMO 不能播放 OpenSCENARIO。这里只用它检查道路：导入路网，再让它自己的车辆走完每个转向。这不算场景通过。
+- Each ZIP is first unpacked into an empty folder, then run in esmini 3.12.2 with a 0.001 s step. Template plus value set is also run for each set.
+- Samples not shown on the page are also run in esmini one by one; only the contact times are checked.
+- Pass conditions: the right pair of road users makes contact, each contact time differs by at most 0.005 s, and centre positions before the last contact differ by at most 0.02 m.
+- Results are written to `checks` in `NN.json` and are not shown on the page.
+- OpenSCENARIO files pass the 1.1 XSD; OpenDRIVE files pass the 1.7 XSD.
+- SUMO cannot play OpenSCENARIO. It is used here only to check the roads: the network is imported and SUMO's own vehicles drive every turn. This does not count as the scenario passing.
 
-## 尚未完成
+## Not yet done
 
-- [ ] 第二款完整仿真工具（候选 IPG CarMaker 或 VTD，需要授权）。
-- [ ] 真实道路上各类场景的发生频率。没有这项数据，抽样结果不能换算成事故概率。
-- [ ] 推送后在 GitHub Pages 的子路径和真实手机上确认。
+- [ ] A second full simulation tool (candidates: IPG CarMaker or VTD; licences needed).
+- [ ] How often each type of scenario occurs on real roads. Without these data, the samples cannot be converted into crash probabilities.
+- [ ] Confirm the pages on the GitHub Pages sub-path and on a real phone after pushing.
