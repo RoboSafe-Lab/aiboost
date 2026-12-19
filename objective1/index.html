@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en" data-objective="1">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Positions, velocities and interactions from video</title>
+<meta name="description" content="AI-BOOST Challenge 4, Component 2, Objective 1: road users' positions, velocities and interactions extracted from camera video on KITScenes-LongTail, PREPER and CycleCrash.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,400;0,700;1,400&family=Barlow+Semi+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --asphalt:#2E3236;      /* same grey as the bird's-eye renders */
+  --asphalt-2:#3A3F44;
+  --paper:#F7F8F9;
+  --ink:#1B1F23;
+  --muted:#5A636B;
+  --rule:#D6DADE;
+  --marking:#E8B422;      /* road-marking yellow: evidence figures only */
+  --car:#3B82C4; --person:#D9473B; --bicycle:#2E9E6B; --truck:#E39A2B;
+  --head:"Barlow Semi Condensed", "Arial Narrow", sans-serif;
+  --body:"Public Sans", "Segoe UI", system-ui, sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 var(--body)}
+a{color:#1F5F99}
+a:focus-visible,button:focus-visible,video:focus-visible{outline:3px solid var(--marking);outline-offset:2px}
+h1,h2,h3{font-family:var(--head);line-height:1.1;margin:0}
+h1{font-size:clamp(2.2rem,5vw,3.6rem);font-weight:700;letter-spacing:-.01em}
+h2{font-size:2.1rem;font-weight:700;margin-bottom:.6rem}
+h3{font-size:1.4rem;font-weight:600;margin-bottom:.4rem}
+p{margin:0 0 1rem;max-width:70ch}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+
+/* navigation */
+
+/* hero: the bird's-eye view is the subject, so it carries the page */
+.hero{background:var(--asphalt);color:#EEF0F2;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;left:0;right:0;bottom:22px;height:4px;
+  background:repeating-linear-gradient(90deg,rgba(255,255,255,.18) 0 46px,transparent 46px 86px)}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px;align-items:center;padding-top:56px;padding-bottom:56px}
+.hero p{color:#C9CED3;font-size:1.1rem}
+.hero .lede{font-size:1.25rem;color:#fff}
+.hero video{width:100%;display:block;border:1px solid #000;background:#000}
+.hero figcaption{color:#AEB5BB;font-size:.9rem;margin-top:.5rem}
+.legend{display:flex;flex-wrap:wrap;gap:.9rem;margin-top:1.2rem;font-size:.95rem;color:#C9CED3}
+.legend span::before{content:"";display:inline-block;width:.8em;height:.8em;margin-right:.35em;vertical-align:-.05em;background:var(--c)}
+
+section{padding:64px 0;border-bottom:1px solid var(--rule)}
+.intro{color:var(--muted);font-size:1.08rem}
+
+/* tables */
+.tablewrap{overflow-x:auto;margin:1.4rem 0}
+table{border-collapse:collapse;width:100%;font-size:.95rem;min-width:760px}
+th,td{padding:.55rem .7rem;text-align:left;vertical-align:top;border-bottom:1px solid var(--rule)}
+thead th{font:600 1.05rem var(--head);border-bottom:2px solid var(--ink)}
+tbody th{font-weight:700;width:17%}
+td.num,th.num{font-variant-numeric:tabular-nums}
+caption{caption-side:bottom;text-align:left;color:var(--muted);font-size:.88rem;padding-top:.5rem}
+
+/* pipeline: a real sequence, so the stages are numbered */
+.pipeline{list-style:none;margin:2rem 0 1rem;padding:0;display:grid;grid-template-columns:repeat(7,1fr);gap:0;counter-reset:stage;position:relative}
+.pipeline::before{content:"";position:absolute;left:0;right:0;top:22px;height:3px;
+  background:repeating-linear-gradient(90deg,var(--asphalt) 0 22px,transparent 22px 36px)}
+.pipeline li{position:relative;padding:0 12px 0 0;counter-increment:stage}
+.pipeline li::before{content:counter(stage);display:grid;place-items:center;width:46px;height:46px;border-radius:50%;
+  background:var(--asphalt);color:#fff;font:700 1.3rem var(--head);position:relative;margin-bottom:.8rem}
+.pipeline b{display:block;font:600 1.15rem var(--head)}
+.pipeline span{display:block;font-size:.9rem;color:var(--muted);line-height:1.45}
+
+/* dataset sections */
+.ds-head{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:40px;align-items:start;margin-bottom:1.6rem}
+.facts{margin:0;padding:0;list-style:none;font-size:.95rem;border-left:3px solid var(--asphalt);padding-left:16px}
+.facts li{margin-bottom:.35rem}
+.aspect{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:36px;padding:28px 0;border-top:1px solid var(--rule);align-items:start}
+.aspect video,.aspect img.fig{width:100%;display:block;background:#000;border:1px solid #000}
+.aspect img.fig{background:#fff;border-color:var(--rule);max-height:480px;object-fit:contain}
+.aspect figure{margin:0}
+.aspect figcaption{font-size:.88rem;color:var(--muted);margin-top:.45rem}
+.tag{font:600 .95rem var(--head);color:var(--muted);margin-bottom:.2rem}
+.evidence{list-style:none;padding:0;margin:.6rem 0 1rem}
+.evidence li{display:grid;grid-template-columns:7.2rem 1fr;gap:.8rem;padding:.45rem 0;border-bottom:1px dotted var(--rule)}
+.evidence .v{font:700 1.35rem/1.15 var(--head);font-variant-numeric:tabular-nums;color:var(--ink);
+  border-left:4px solid var(--marking);padding-left:.5rem}
+.evidence .k{font-size:.93rem;color:var(--ink)}
+.limits{background:#ECEEF0;padding:14px 16px;font-size:.93rem;margin-top:.4rem;max-width:70ch}
+.limits b{font-family:var(--head);font-size:1.05rem}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+
+footer{padding:48px 0 64px;font-size:.92rem;color:var(--muted)}
+footer h2{font-size:1.6rem;color:var(--ink)}
+footer ul{padding-left:1.1rem;max-width:80ch}
+
+@media (max-width:900px){
+  .hero .wrap,.ds-head,.aspect{grid-template-columns:1fr}
+  .pipeline{grid-template-columns:1fr 1fr;row-gap:1.4rem}
+  .pipeline::before{display:none}
+  .pair{grid-template-columns:1fr}
+}
+</style>
+<link rel="stylesheet" href="../site.css">
+<script src="../site.js"></script>
+</head>
+<body>
+
+<nav aria-label="Sections"><div class="section-links">
+<a href="#datasets">Datasets</a>
+<a href="#pipeline">Pipeline</a>
+<a href="#kit">KITScenes</a>
+<a href="#preper">PREPER</a>
+<a href="#cyclecrash">CycleCrash</a>
+<a href="#credits">Credits</a>
+</div></nav>
+
+<header class="hero" id="top"><div class="wrap">
+  <div>
+    <h1>Road users' positions, speeds and interactions from camera video</h1>
+    <p>Every road user a camera sees is outlined, tracked, placed on a metric bird's-eye map, given a speed, and paired with the others it comes close to. The same pipeline runs on three public datasets: 999 KITScenes scenarios, 160 PREPER sequences with GPS truth, and 2,747 CycleCrash dashcam clips.</p>
+    <div class="legend" aria-label="Colours used in the videos">
+      <span style="--c:var(--car)">car, van, bus</span>
+      <span style="--c:var(--person)">person</span>
+      <span style="--c:var(--bicycle)">bicycle</span>
+      <span style="--c:var(--truck)">truck</span>
+    </div>
+  </div>
+  <figure style="margin:0">
+    <video src="media/KITLongTail_0000404.mp4" poster="media/KITLongTail_0000404.jpg" autoplay muted loop playsinline controls
+      aria-label="KITScenes scenario 0000404: front and rear camera with tracked road users, and the bird's-eye view with speeds"></video>
+    <figcaption>KITScenes 0000404, motorway overtaking at 70 km/h. Left: front and rear camera with SAM 3 outlines. Right: the same road users on a metric bird's-eye map with speed.</figcaption>
+  </figure>
+</div></header>
+
+<main>
+
+<section id="datasets"><div class="wrap">
+  <h2>Three datasets, three kinds of evidence</h2>
+  <p class="intro">KITScenes gives calibrated cameras and the recording car's path. PREPER gives measured truth for the other car, so errors can be computed. CycleCrash gives neither, only uncalibrated internet video with human labels of who crashed into what and when.</p>
+  <div class="tablewrap">
+  <table>
+    <caption>PREPER timestamps are warped by the dataset authors. The tests were driven slower and the times rescaled so the camera car appears at the planned pre-crash speed, so every PREPER speed and time on this page is in warped time. CYCLANDS, a collection of geolocated cycling crash records from 30 cities, regions and countries, was considered but not used. Its police and city records give where and when a crash happened and how severe it was, with no video or motion data, so it cannot provide trajectories or the speeds, gaps and times needed to enrich logical scenarios.</caption>
+    <thead><tr><th></th><th>KITScenes-LongTail</th><th>PREPER</th><th>CycleCrash</th></tr></thead>
+    <tbody>
+      <tr><th>What it is</th><td>Long-tail urban, rural and motorway driving around Karlsruhe</td><td>Staged pre-crash manoeuvres on the AstaZero test track, Sweden</td><td>Cyclist crashes, near misses and safe riding from YouTube</td></tr>
+      <tr><th>Processed</th><td class="num">999 of 1,000 scenarios</td><td class="num">160 of 160 sequences</td><td class="num">2,747 of 2,748 obtainable clips</td></tr>
+      <tr><th>Cameras</th><td>6 calibrated cameras, 3504 × 2272</td><td>Front camera, plus a right camera at junctions; 2048 × 1536, calibrated</td><td>One unknown dashcam or helmet camera per clip, mostly 1280 × 720</td></tr>
+      <tr><th>Frame rate used</th><td class="num">5 Hz, 4 s or 9 s</td><td class="num">33.95 Hz, 3.9–7.6 s</td><td class="num">10 Hz, mostly 3–6 s</td></tr>
+      <tr><th>Camera motion</th><td>Recording car's path from the dataset</td><td>Estimated from the video (visual odometry)</td><td>Estimated from the video; set to zero when the recording camera itself is standing still</td></tr>
+      <tr><th>Truth for other road users</th><td>None</td><td>GPS/IMU pose of the target car, every frame</td><td>Labels: cyclist box, crash partner, impact time</td></tr>
+      <tr><th>Conditions</th><td>Day, dusk, night; rain, heavy rain, snow, fog</td><td>Winter: cloudy, snow, wet roads</td><td>Day and night, many countries, rain</td></tr>
+      <tr><th>Used here to show</th><td>Scale: many road users and conditions</td><td>Accuracy: errors against measured truth</td><td>Generality: arbitrary cameras, real crashes</td></tr>
+      <tr><th>Licence</th><td>CC BY-NC 4.0</td><td>ODC-By 1.0</td><td>Dataset labels by the authors; footage remains its YouTube owners'</td></tr>
+    </tbody>
+  </table>
+  </div>
+</div></section>
+
+<section id="pipeline"><div class="wrap">
+  <h2>One pipeline from pixels to interactions</h2>
+  <p class="intro">Only two steps differ by dataset: how the camera is calibrated (step 1) and how its own motion is found (step 4).</p>
+  <ol class="pipeline">
+    <li><b>Calibrate</b><span>KITScenes and PREPER: published calibration. CycleCrash: lens self-calibrated from the clip (structure from motion), else GeoCalib.</span></li>
+    <li><b>Outline and track</b><span>SAM 3 with text prompts: car, van, truck, bus, motorcycle, bicycle, person. Riders merged with their bicycle.</span></li>
+    <li><b>Depth</b><span>Metric3D v2 per frame; scale checked against known camera height or typical object heights.</span></li>
+    <li><b>Camera motion</b><span>Dataset path where given; otherwise estimated from the static background (visual odometry). If the recording camera itself is standing still, its motion is set to zero.</span></li>
+    <li><b>Place on the map</b><span>Each outline's direction (from the camera calibration) and distance (from the depth model) give a ground position in metres on a top-down map. When two cameras see the same road user, their two tracks are merged into one.</span></li>
+    <li><b>Smooth</b><span>Kalman smoother per road user: position, velocity, heading and their uncertainty.</span></li>
+    <li><b>Interactions</b><span>For every pair: gap, closing speed, time to collision, crossing time, relation such as crossing, oncoming or cut-in.</span></li>
+  </ol>
+  <p>Outputs per scenario: <code>tracks_smooth.json</code> (every road user, every frame), <code>interactions.json</code>, <code>encounters.csv</code> (one row per close interaction, with conflict type and matched crash-scenario class) and the bird's-eye video shown on this page.</p>
+</div></section>
+
+<!-- ============ KITScenes ============ -->
+<section id="kit"><div class="wrap">
+  <div class="ds-head">
+    <div>
+      <h2>KITScenes-LongTail</h2>
+      <p class="intro">The scale test: up to six cameras, dozens of road users per scene, and every lighting and weather condition in the dataset. There is no truth for other road users, so accuracy here is shown through consistency checks; measured errors are on PREPER below.</p>
+    </div>
+    <ul class="facts">
+      <li>999 of 1,000 scenarios completed (one failed in tracking)</li>
+      <li>Median 12 road users kept per scenario, up to 125</li>
+      <li>2,067 interactions of the recording car in 579 scenarios</li>
+      <li>686 day, 139 dusk, 158 night; 106 rain, 65 heavy rain, 72 snow, 29 fog</li>
+      <li>40 GPU-hours on one RTX 5090, median 163 s per scenario</li>
+    </ul>
+  </div>
+
+  <div class="aspect">
+    <figure><video src="media/KITLongTail_0000714.mp4" poster="media/KITLongTail_0000714.jpg" controls muted playsinline preload="none"></video>
+      <figcaption>0000714: residential junction, 61 road users. Each outline on the left appears as a box at its measured position on the right. All road users the cameras see are shown, including oncoming and parked vehicles; only pairs that come close count as interactions.</figcaption></figure>
+    <div>
+      <p class="tag">Positions</p>
+      <h3>Every road user on a metric map</h3>
+      <p>The map is built from depth, so its geometry can be checked against things whose size is known.</p>
+      <ul class="evidence">
+        <li><span class="v">3.50 m</span><span class="k">median lane width measured on motorways (middle half 3.20–3.65 m), in 885 scenarios with usable lane markings; standard German motorway lanes are 3.50–3.75 m</span></li>
+        <li><span class="v">3.1–3.3 m</span><span class="k">median urban, residential and rural lane widths</span></li>
+        <li><span class="v">1.91 m</span><span class="k">camera height recovered from the road surface; the middle half of all scenarios lies within 1.84–1.97 m, as expected for one fixed camera rig</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="aspect">
+    <figure><video src="media/KITLongTail_0000404.mp4" poster="media/KITLongTail_0000404.jpg" controls muted playsinline preload="none"></video>
+      <figcaption>0000404: motorway at 70 km/h. Overtaken cars show their own speed, not the speed relative to the camera.</figcaption></figure>
+    <div>
+      <p class="tag">Velocities</p>
+      <h3>Speeds over the ground, with uncertainty</h3>
+      <p>The recording car's own path comes from the dataset, so each road user's speed is its own speed over the ground. Every track carries a speed uncertainty from the smoother; road users more than 50 m away are flagged as less reliable.</p>
+      <p>Speed accuracy against measured truth is shown on PREPER.</p>
+    </div>
+  </div>
+
+  <div class="aspect">
+    <div class="pair">
+      <figure><video src="media/KITLongTail_0000000.mp4" poster="media/KITLongTail_0000000.jpg" controls muted playsinline preload="none"></video>
+        <figcaption>0000000: cyclists and pedestrians at roadworks.</figcaption></figure>
+      <figure><video src="media/KITLongTail_0000596.mp4" poster="media/KITLongTail_0000596.jpg" controls muted playsinline preload="none"></video>
+        <figcaption>0000596: pedestrian at a zebra crossing.</figcaption></figure>
+    </div>
+    <div>
+      <p class="tag">Interactions</p>
+      <h3>2,067 interactions of the recording car, each with a crash-scenario class</h3>
+      <p>A pair of the recording car and another road user is recorded when its time to collision drops below 6 s or its gap below 1.5 m. Each is given a conflict type and matched to a pre-crash scenario class.</p>
+      <ul class="evidence">
+        <li><span class="v">693</span><span class="k">sideswipe</span></li>
+        <li><span class="v">603</span><span class="k">crossing paths (side impact)</span></li>
+        <li><span class="v">301</span><span class="k">vehicle and pedestrian</span></li>
+        <li><span class="v">248</span><span class="k">rear-end</span></li>
+        <li><span class="v">222</span><span class="k">head-on</span></li>
+        <li><span class="v">145</span><span class="k">interactions with a bicycle, in 85 scenarios; 20 with a motorcycle</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="aspect">
+    <figure><video src="media/KITLongTail_0000735.mp4" poster="media/KITLongTail_0000735.jpg" controls muted playsinline preload="none"></video>
+      <figcaption>0000735: night, rain on the lens, 38 road users including 7 cyclists, 11 pedestrians and a truck.</figcaption></figure>
+    <div>
+      <p class="tag">Robustness</p>
+      <h3>The same pipeline at night and in bad weather</h3>
+      <p>No settings change between conditions. Night, rain, snow and fog scenarios are processed and reported alongside daytime ones, and each scenario's conditions are recorded with the result.</p>
+    </div>
+  </div>
+</div></section>
+
+<!-- ============ PREPER ============ -->
+<section id="preper"><div class="wrap">
+  <div class="ds-head">
+    <div>
+      <h2>PREPER</h2>
+      <p class="intro">The accuracy test. Two cars drive staged pre-crash manoeuvres on a test track. The dataset gives the target car's GPS/IMU position relative to the camera car in every frame, but not the camera car's own path, which the pipeline estimates from the video. One global speed-scale factor for that estimate (×1.09) was fitted on frames where the target stands still in the 11 crossing sequences, each half checked against a fit from the other half; otherwise the truth is used for scoring only.</p>
+    </div>
+    <ul class="facts">
+      <li>160 sequences, 8 manoeuvres: straight, curve left and right, four junction crossings, turn</li>
+      <li>27,011 frames with the target in view scored</li>
+      <li>Camera motion estimated from video (the camera car's path is not released)</li>
+      <li>154 interactions: 121 head-on, 32 crossing, 1 rear-end</li>
+    </ul>
+  </div>
+
+  <div class="aspect">
+    <figure><video src="media/PREPER_cross1_03.mp4" poster="media/PREPER_cross1_03.jpg" controls muted playsinline preload="none"></video>
+      <figcaption>cross1_03: junction crossing in snow. In the bird's-eye view the measured target is drawn with a white outline beside the estimate.</figcaption></figure>
+    <div>
+      <p class="tag">Positions</p>
+      <h3>About 1 m error up to 30 m</h3>
+      <ul class="evidence">
+        <li><span class="v">0.9 m</span><span class="k">median position error at 0–20 m</span></li>
+        <li><span class="v">1.2 m</span><span class="k">at 20–30 m</span></li>
+        <li><span class="v">1.8 m</span><span class="k">at 30–50 m</span></li>
+        <li><span class="v">2.7 m</span><span class="k">at 50–80 m</span></li>
+        <li><span class="v">0.99</span><span class="k">estimated / true distance, median over all frames (middle half 0.95–1.03)</span></li>
+      </ul>
+      <p>The target is tracked in 83–97% of frames up to 80 m.</p>
+    </div>
+  </div>
+
+  <div class="aspect">
+    <figure><video src="media/PREPER_turn_29.mp4" poster="media/PREPER_turn_29.jpg" controls muted playsinline preload="none"></video>
+      <figcaption>turn_29: oncoming target during a turn manoeuvre. A second oncoming car (car 1) passes first; it has no ground truth and is drawn from the estimate.</figcaption></figure>
+    <div>
+      <p class="tag">Velocities</p>
+      <h3>Closing speed within 1 m/s at 10–50 m</h3>
+      <ul class="evidence">
+        <li><span class="v">+0.8 m/s</span><span class="k">median closing-speed error at 10–20 m</span></li>
+        <li><span class="v">+0.2 m/s</span><span class="k">at 20–30 m</span></li>
+        <li><span class="v">−0.6 m/s</span><span class="k">at 30–50 m</span></li>
+        <li><span class="v">2–5°</span><span class="k">median heading error beyond 10 m</span></li>
+      </ul>
+      <p>Below 10 m the target fills the image and errors rise (median +1.8 m/s). Single frames can be far off (90th percentile 4–8 m/s), which is why every speed is reported with its uncertainty.</p>
+    </div>
+  </div>
+</div></section>
+
+<!-- ============ CycleCrash ============ -->
+<section id="cyclecrash"><div class="wrap">
+  <div class="ds-head">
+    <div>
+      <h2>CycleCrash</h2>
+      <p class="intro">The generality test: internet video from unknown cameras on cars and bicycles, with real crashes. Lens and camera motion are estimated from each clip itself. Where the dataset's human labels say who the cyclist is and what they hit, the pipeline's result is checked against them.</p>
+    </div>
+    <ul class="facts">
+      <li>2,747 of 2,748 obtainable clips completed (one would not decode)</li>
+      <li>Lens: 627 self-calibrated from the clip, 2,120 from GeoCalib</li>
+      <li>Motion of the recording camera: 2,163 clips estimated from the video, 513 standing still, 71 not measurable (flagged and excluded)</li>
+      <li>60 GPU-hours, median 64 s per clip</li>
+    </ul>
+  </div>
+
+  <div class="aspect">
+    <figure><video src="media/CycleCrash_u22_247.mp4" poster="media/CycleCrash_u22_247.jpg" controls muted playsinline preload="none"></video>
+      <figcaption>u22_247: filmed from the bicycle, collision with a car. The closest approach (0.03 m) is found 0.1 s before the labelled impact.</figcaption></figure>
+    <div>
+      <p class="tag">Interactions, checked against labels</p>
+      <h3>Crashes found where the labels put them</h3>
+      <p>In 159 crash clips the pipeline finds both the labelled cyclist and the road user the label says they hit. For these pairs:</p>
+      <ul class="evidence">
+        <li><span class="v">117 of 159</span><span class="k">closest approach within 1 s of the labelled impact time (75 within 0.5 s; median 0.57 s)</span></li>
+        <li><span class="v">120 of 159</span><span class="k">measured gap closes to 0.5 m or less</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="aspect">
+    <div class="pair">
+      <figure><video src="media/CycleCrash_u111_1.mp4" poster="media/CycleCrash_u111_1.jpg" controls muted playsinline preload="none"></video>
+        <figcaption>u111_1: dooring. Contact found 0.17 s after the labelled impact.</figcaption></figure>
+      <figure><video src="media/CycleCrash_u22_383.mp4" poster="media/CycleCrash_u22_383.jpg" controls muted playsinline preload="none"></video>
+        <figcaption>u22_383: two cyclists crossing, filmed from a bicycle.</figcaption></figure>
+    </div>
+    <div>
+      <p class="tag">Positions and velocities</p>
+      <h3>Plausible speeds from uncalibrated cameras</h3>
+      <ul class="evidence">
+        <li><span class="v">13.5 km/h</span><span class="k">median speed of the labelled cyclist in crash clips (middle half 7–22 km/h); 13.4 km/h in no-crash clips</span></li>
+        <li><span class="v">−3.3 km/h</span><span class="k">median error of the camera car's speed against the speed printed on the footage, in the 9 clips where it is readable and the car moves</span></li>
+      </ul>
+      <p>Distances are scaled from typical heights of cars, people and ridden bicycles, so CycleCrash positions and speeds are less certain than on the two calibrated datasets. Times to collision do not depend on that scale.</p>
+    </div>
+  </div>
+
+  <div class="aspect">
+    <figure><video src="media/CycleCrash_s25_56.mp4" poster="media/CycleCrash_s25_56.jpg" controls muted playsinline preload="none"></video>
+      <figcaption>s25_56: no crash. The camera car passes the labelled cyclist at 0.38 m.</figcaption></figure>
+    <div>
+      <p class="tag">Interactions without a crash</p>
+      <h3>Close passes as a baseline</h3>
+      <p>In clips labelled "no crash", only the interaction between the camera car and the labelled cyclist is kept, so both road users are known.</p>
+      <ul class="evidence">
+        <li><span class="v">235</span><span class="k">camera car and labelled cyclist pairs: 60 in crash clips, 175 in no-crash clips</span></li>
+        <li><span class="v">2.9 / 4.3 m</span><span class="k">median closest gap, crash clips / no-crash clips</span></li>
+      </ul>
+      <div class="limits"><b>What was left out, and why.</b> Every clip was graded for reliability (lens, scale, camera motion, track jitter, size against depth). 2,260 clips passed. Of those, only clips with a labelled cyclist and a pair whose both road users are certain are kept: 357 clips and 385 interactions. As in the other datasets, interactions are recorded for the camera vehicle; here the labelled cyclist&#39;s interactions are recorded too, because the labels name its partner.</div>
+    </div>
+  </div>
+</div></section>
+
+</main>
+
+<footer id="credits"><div class="wrap">
+  <h2>Credits and licences</h2>
+  <ul>
+    <li><b>KITScenes-LongTail</b>, KIT-MRT, <a href="https://huggingface.co/datasets/KIT-MRT/KITScenes-LongTail">huggingface.co/datasets/KIT-MRT/KITScenes-LongTail</a>. CC BY-NC 4.0 with the dataset's additional terms. Shown for non-commercial research.</li>
+    <li><b>PREPER</b>, Bakker, J. PREPER dataset for safety evaluation of AI object perception systems, Asymptotic AB, 2022, <a href="https://github.com/AsymptoticAI/PREPER">github.com/AsymptoticAI/PREPER</a>; SAE Int. J. CAV 8(1):7–20, 2025, <a href="https://doi.org/10.4271/12-08-01-0002">doi.org/10.4271/12-08-01-0002</a>. ODC-By 1.0.</li>
+    <li><b>CycleCrash</b>, Desai, Etemad and Greenspan, WACV 2025, <a href="https://github.com/DeSinister/CycleCrash">github.com/DeSinister/CycleCrash</a>. Footage belongs to its YouTube owners and is shown in short excerpts for research commentary. Sources:
+      <a href="https://www.youtube.com/watch?v=vYrxbdhLEN0&amp;t=3302">u22_247</a>,
+      <a href="https://www.youtube.com/watch?v=SWJioMfIuLQ&amp;t=17">u111_1</a>,
+      <a href="https://www.youtube.com/watch?v=vYrxbdhLEN0&amp;t=7003">u22_383</a>,
+      <a href="https://www.youtube.com/watch?v=xgs5hOEzseI&amp;t=191">s25_56</a>.</li>
+    <li><b>Models</b>: SAM 3 (Meta, SAM License) for outlines and tracking; Metric3D v2 for depth; GeoCalib for lens estimation; Qwen3-VL-8B for weather and lighting labels.</li>
+  </ul>
+</div></footer>
+
+</body>
+</html>

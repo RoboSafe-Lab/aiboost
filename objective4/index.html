@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en" data-objective="4" data-shared="../objective3/">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Objective 4 · Sampling and concrete scenarios | AI-BOOST</title>
+<meta name="description" content="Explore logical scenarios in OpenDRIVE and OpenSCENARIO, sample concrete cases and replay planned encounters.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Public+Sans:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="../objective3/style.css">
+<script defer src="../objective3/app.js"></script>
+<link rel="stylesheet" href="../site.css">
+<script src="../site.js"></script>
+</head>
+<body>
+<nav aria-label="Sections"><div class="section-links">
+<a href="#pipeline">Overview</a><a href="#logical">Scenario</a>
+<a class="api" href="#parameters">Parameters</a><a class="api" href="#encounter">Distributions</a><a class="api" href="#openscenario">OpenSCENARIO</a>
+<a class="sample" href="#sampling">Sampling</a><a class="sample" href="#check">Feasibility</a><a class="sample" href="#replay">Replay</a><a class="sample" href="#files">Files</a>
+</div></nav>
+<header class="hero band"><div class="wrap">
+<div>
+<div class="api">
+<div class="ptag">Objective 3 · Simulation API</div>
+<h1>Represent a logical scenario</h1>
+<p>One road layout and a set of rules can describe many encounters. Explore how the simulation API links an OpenDRIVE map to an OpenSCENARIO template and its parameter distributions.</p>
+</div>
+<div class="sample">
+<div class="ptag">Objective 4 · Sampling</div>
+<h1>From distributions to concrete scenarios</h1>
+<p>Explore how Sobol sampling pairs road users with weather and road conditions. Select a point to inspect its values and replay the encounter.</p>
+</div>
+<p class="herofoot"><span id="counts">Loading…</span></p>
+</div>
+<div class="stage api schema">
+<div class="between"><b>OpenSCENARIO 1.1</b><a href="#openscenario">Explore files ↓</a></div>
+<h3>How a speed enters the template</h3>
+<small>1 &nbsp; Declare the speed parameter in template.xosc</small>
+<pre class="json">&lt;ParameterDeclaration
+  name="<span>A_seg00_v_mps</span>" parameterType="double"
+  value="3.63545" /&gt;</pre>
+<small>2 &nbsp; Reference it in a SpeedAction</small>
+<pre class="json">&lt;AbsoluteTargetSpeed value="<span>$A_seg00_v_mps</span>" /&gt;</pre>
+<small>3 &nbsp; Override the default for one run in distribution.xosc</small>
+<pre class="json">&lt;ParameterAssignment
+  parameterRef="<span>A_seg00_v_mps</span>" value="5.0" /&gt;</pre>
+<small>Illustrative example · Speed in metres per second</small>
+</div>
+<div class="stage sample">
+<div class="between"><b id="heroName"></b><a href="#replay">View replay ↓</a></div>
+<svg id="heroRoad" viewBox="0 0 660 230" role="img" aria-label="Positions at first contact, seen from above"></svg>
+<pre class="json"><span>OpenDRIVE     .xodr</span>   road &amp; lanes
+<span>OpenSCENARIO  .xosc</span>   actors &amp; actions
+<span>Value set          </span>   <b id="heroValues"></b></pre>
+</div>
+</div></header>
+<main>
+<section class="band" id="pipeline"><div class="wrap">
+<h2 class="api">How the API represents an encounter</h2>
+<h2 class="sample">How a sample becomes a replay</h2>
+<div id="steps" class="steps"></div>
+<div id="explain" aria-live="polite"></div>
+</div></section>
+
+<section class="band" id="logical"><div class="wrap">
+<h2>Choose a logical scenario</h2>
+<div class="controls">
+<label>Search<input id="search" type="search" placeholder="e.g. turning, bicycle"></label>
+<label>Functional scenario<select id="family"></select></label>
+<label>Logical scenario<select id="variant"></select></label>
+<label>Data source<select id="group"></select></label>
+</div>
+<p id="description" aria-live="polite"></p>
+<div class="split reverse maprow withdata api"><div>
+<h3 id="mapTitle"></h3>
+<p id="mapText"></p>
+<table class="tbl"><tbody id="mapFacts"></tbody></table>
+<div id="mapLinks"></div>
+</div><div>
+<div id="mapTabs" class="tabs"></div>
+<svg id="map" viewBox="0 0 660 400" role="img" aria-label="Standard map seen from above"></svg>
+<small>The ring marks the place where the road users meet. Lanes, angles and lengths are presets, not data.</small>
+</div></div>
+</div></section>
+
+<div class="api">
+<section class="band alt withdata" id="parameters"><div class="wrap">
+<h2>Parameters</h2>
+<p class="lead">Colours show what a parameter describes. The last column shows how its values are defined.</p>
+<div id="legend" class="legend"></div>
+<h3>Given parameters</h3>
+<p>These have a distribution or a preset value. Together they define a scenario.</p>
+<div class="scroll"><table class="tbl params"><thead><tr><th>Belongs to</th><th>Parameter</th><th>Range</th><th>Defined by</th></tr></thead><tbody id="given"></tbody></table></div>
+<h3>Calculated parameters</h3>
+<p>These follow from the given parameters, so they have a range but no distribution of their own.</p>
+<div class="scroll"><table class="tbl params"><thead><tr><th>Belongs to</th><th>Parameter</th><th>Range</th><th>Calculated from</th><th>Defined by</th></tr></thead><tbody id="calculated"></tbody></table></div>
+<small>The range is the one stored in the logical scenario template. It covers the middle 98% of the samples, or all of them for single-vehicle crashes. Where the template does not list a parameter, it is the range of all samples. Environment ranges cover all possible values. Road friction is named in the template but has no data. It follows from the road surface, with values from standards and literature.</small>
+</div></section>
+
+<section class="band withdata" id="encounter"><div class="wrap">
+<h2>Distribution of the encounter</h2>
+<p id="encounterLead" class="lead"></p>
+<div class="scroll"><table class="tbl method"><tbody id="encounterMethod"></tbody></table></div>
+<div class="split even" id="encounterCharts"><div>
+<h3>Which values belong together</h3>
+<p>The table has every parameter with a distribution that varies. Each number is a rank correlation: blue values rise together, red ones move against each other. Choose a cell to see the two parameters.</p>
+<div class="scroll"><table id="matrix"></table></div>
+</div><div>
+<h3 id="pairTitle"></h3>
+<svg id="pairPlot" class="chart" viewBox="0 0 610 400" role="img" aria-label="Joint distribution of the two chosen parameters"></svg>
+<small id="pairNote"></small>
+</div></div>
+</div></section>
+
+<section class="band alt withdata" id="environment"><div class="wrap">
+<h2>Distribution of the environment</h2>
+<p class="lead">Weather, road surface and sun position belong together: rain makes the road wet, and the sun sets earlier in winter, when it snows. One joint distribution describes them. All logical scenarios of a functional scenario share it.</p>
+<div class="scroll"><table class="tbl method"><tbody id="envMethod"></tbody></table></div>
+<div class="split even"><div>
+<h3>Weather and road surface</h3>
+<div class="scroll"><table id="conditions"></table></div>
+<small>Share of the crashes. Choose a cell to see the sun position in that condition.</small>
+</div><div>
+<h3 id="sunTitle"></h3>
+<svg id="sun" class="chart" viewBox="0 0 610 400" role="img" aria-label="Joint distribution of sun azimuth and elevation"></svg>
+<small>Darker means more likely. Below 0° the sun is under the horizon.</small>
+</div></div>
+</div></section>
+
+<section class="band withdata" id="openscenario"><div class="wrap">
+<h2>From distributions to OpenSCENARIO</h2>
+<p class="lead">OpenSCENARIO 1.1 can give a random distribution to one parameter at a time, but it cannot say how parameters depend on each other. Both joint distributions are therefore written as complete sets of values. A combination that is more likely appears in more sets.</p>
+<div class="split even"><div>
+<table class="tbl method"><tbody id="mapping"></tbody></table>
+<div id="logicalLinks"></div>
+</div><div>
+<div id="setTabs" class="tabs"></div>
+<div class="stage"><div class="between"><b id="setName"></b><small>Excerpt</small></div><pre id="setXml" class="json code"></pre></div>
+<small>Colours match the parameter table.</small>
+</div></div>
+</div></section>
+
+</div>
+<div class="sample">
+<div class="part withdata" id="sampling"><div class="wrap"><div class="ptag">Objective 4 · Method</div>
+<h2>Sampling</h2>
+<p>Sampling turns the distributions into concrete scenarios, each with one value for every parameter.</p></div></div>
+<section class="band withdata"><div class="wrap">
+<h2>Draw the encounter</h2>
+<p id="drawLead" class="lead"></p>
+<div class="scroll"><table class="tbl method"><tbody id="drawMethod"></tbody></table></div>
+<p id="replayNotice" class="notice" hidden></p>
+<div class="split">
+<div>
+<div class="controls" id="axes"><label>Horizontal axis<select id="x"></select></label><label>Vertical axis<select id="y"></select></label><label>Shading<select id="scope"><option value="source">Logical scenario</option><option value="drawn">Drawn scenarios</option></select></label></div>
+<svg id="plot" class="chart" viewBox="0 0 610 400" role="img" aria-label="Drawn scenarios on the joint distribution"></svg>
+<small id="plotNote"></small>
+</div>
+<aside>
+<div class="ptag" id="count"></div>
+<label>Selected scenario<select id="row"></select></label>
+<div class="tall"><table class="tbl"><tbody id="values"></tbody></table></div>
+<a id="toReplay" href="#concrete">Replay this scenario ↓</a>
+</aside></div>
+</div></section>
+<section class="band alt withdata"><div class="wrap">
+<h2>Draw the environment</h2>
+<p class="lead">Every drawn scenario also gets its own weather, road surface and sun position, from the environment distribution.</p>
+<div class="scroll"><table class="tbl method"><tbody id="envDraw"></tbody></table></div>
+<div class="split even"><div>
+<svg id="sunDrawn" class="chart" viewBox="0 0 610 400" role="img" aria-label="Sun position of the scenarios shown, on the distribution"></svg>
+<small>Each dot is the sun position of one scenario that can be replayed below. The shading is the distribution for all weather conditions.</small>
+</div><div class="scroll"><table class="tbl"><thead><tr><th>Condition</th><th>Distribution</th><th id="envDrawn"></th></tr></thead><tbody id="envCompare"></tbody></table></div></div>
+</div></section>
+
+<section class="band withdata" id="check"><div class="wrap">
+<h2>Check that the collision can happen</h2>
+<p class="lead">A drawn speed may be too high for a drawn icy road. Each scenario is therefore tested on its own road surface. If the collision cannot happen, the reason is recorded and a new scenario is drawn. Every data source ends with the same number of valid scenarios.</p>
+<div class="scroll"><table class="tbl method"><tbody id="checkMethod"></tbody></table></div>
+<div class="split even"><div>
+<h3>Results</h3>
+<div class="scroll"><table class="tbl"><thead><tr><th></th><th>This data source</th><th>All data sources</th></tr></thead><tbody id="checkResult"></tbody></table></div>
+<small id="checkNote"></small>
+</div><div>
+<h3>Friction coefficients</h3>
+<div class="scroll"><table class="tbl"><thead><tr><th>Road surface</th><th>Value</th><th>Basis</th></tr></thead><tbody id="friction"></tbody></table></div>
+<small>Sources: <a href="https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:42023X0401">UN Regulation 13-H</a>, Annex 6, on anti-lock brakes. <a href="https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32011R0228">Regulation (EU) 228/2011</a>, Annex V, on wet grip of tyres. <a href="https://www.diva-portal.org/smash/get/diva2:673366/FULLTEXT01.pdf">Wallman and Åström 2001</a>, VTI, page 36. Wong 1993, Theory of Ground Vehicles, peak values, as <a href="https://hpwizard.com/tire-friction-coefficient.html">cited here</a>.</small>
+</div></div>
+</div></section>
+
+<div id="instance">
+<div class="part" id="concrete"><div class="wrap"><div class="ptag">Objective 4 · Results</div>
+<h2>Concrete scenario</h2>
+<p>A concrete scenario fixes every value. The road users then follow planned paths that lead to the collision.</p></div></div>
+<section class="band" id="replay"><div class="wrap">
+<h2>Follow the road users to first contact</h2>
+<p class="lead">Each collision is planned, not recorded. Speeds, body sizes, timing and environment come from the drawn scenario. The start positions are calculated back from the contact. The path shapes are preset. On a slippery road, vehicles turn more slowly and change lanes over a longer distance.</p>
+<p>Motion offers three views. <b>Plan</b> is the planned path. <b>esmini run</b> is the path that the simulator plays from the scenario file. <b>Vehicle model</b> is the path of a car with tyres, steering and brakes that tries to follow the plan on this road surface. It can differ from the plan.</p>
+<div class="between"><h3 id="caseName"></h3><a href="#logical">Change scenario ↑</a></div>
+<div class="split">
+<div class="stage">
+<div class="between"><b id="clock"></b><label class="inline">Motion<select id="source"><option value="reference">Plan</option><option value="esmini">esmini run</option><option value="commonroad">Vehicle model (CommonRoad)</option></select></label></div>
+<div id="conditionsNow" class="badges"></div>
+<svg id="road" viewBox="0 0 660 380" role="img" aria-label="Top view of the road users approaching contact"></svg>
+<div class="between"><span id="readout"></span><span><button id="zoomOut" aria-label="Zoom out">−</button> <button id="zoomIn" aria-label="Zoom in">+</button> <button id="follow">Follow</button> <button id="fit">Fit</button></span></div>
+<small id="motionNote"></small>
+<input type="range" min="0" max="1000" value="0" id="seek" step="any" aria-label="Replay position">
+<div class="between"><button id="play">Play</button><button id="reset">Start</button><button id="end">Contact</button>
+<select id="rate" aria-label="Playback speed"><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select></div>
+</div>
+<div><div class="between"><button id="prev">← Previous</button><b id="position"></b><button id="next">Next →</button></div>
+<div id="details"></div></div>
+</div></div></section>
+<section id="files" class="band alt"><div class="wrap">
+<h2>How the files fit together</h2>
+<p class="lead">A simulator can load this scenario in two ways. Either one OpenSCENARIO file holds all values, or the template is combined with one value set. Both link to the same OpenDRIVE map.</p>
+<div class="split even"><div>
+<div id="tabs" class="tabs"></div>
+<p id="fileText"></p>
+<h3>Run it in esmini</h3>
+<pre id="command" class="cmd"></pre>
+<div id="concreteLinks"></div>
+<small>Keep the files in one folder. They refer to each other by name.</small>
+</div>
+<div class="stage"><div class="between"><b id="filename"></b><small>Excerpt</small></div><pre id="xml" class="json code"></pre></div>
+</div></div></section>
+</div>
+</div>
+</main>
+<div class="handoff"><div class="wrap">
+<a class="api" data-view="4" href="../objective4/">Sample this scenario in Objective 4 →</a>
+<a class="sample" data-view="3" href="../objective3/">← Inspect this logical scenario in Objective 3</a>
+</div></div>
+<footer class="band"><div class="wrap"><h3>AI-BOOST · Challenge 4 · Component 2</h3><p><a href="../objective1/">Objective 1 · Camera observations</a> &nbsp; / &nbsp; <a href="../objective2/">Objective 2 · Logical scenarios</a></p>
+<small>Planned collisions based on sampled or recorded speeds. They are not reconstructions, and no recorded trajectories are included. Parameters derive from highD, inD, uniD, CISS, 100-Car, KITScenes-LongTail and PREPER. Environment distributions derive from UK STATS19, French BAAC and Belgian Statbel crash records.</small></div></footer>
+</body></html>
+

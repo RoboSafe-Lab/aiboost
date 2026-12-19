@@ -3,15 +3,17 @@
   const root = new URL('.', document.currentScript.src);
   const page = document.documentElement;
   const query = new URLSearchParams(location.search);
-  const shared = page.dataset.objective === '3';
-  if (shared && (query.get('objective') === '4' ||
+  // Old links (objective3/?objective=4 or a sampling section) now go to the Objective 4 folder.
+  if (page.dataset.objective === '3' && (query.get('objective') === '4' ||
       (!query.has('objective') && /^#(sampling|check|concrete|replay|files)$/.test(location.hash)))) {
-    page.dataset.objective = '4';
-    document.title = 'Objective 4 · Sampling and concrete scenarios | AI-BOOST';
+    query.delete('objective');
+    location.replace(new URL('objective4/?' + query + location.hash, root));
   }
+  // Objectives 3 and 4 share one scenario address; app.js keeps those two menu links on the selected scenario.
+  const shared = page.dataset.objective === '3' || page.dataset.objective === '4';
   const current = Number(page.dataset.objective);
   const names = ['Camera observations', 'Crash records', 'Simulation API', 'Sampling & replay', 'Coming soon'];
-  const paths = ['./', 'objective2/', 'objective3/', 'objective3/?objective=4', 'objective5/'];
+  const paths = ['objective1/', 'objective2/', 'objective3/', 'objective4/', 'objective5/'];
   document.addEventListener('DOMContentLoaded', () => {
     const menu = document.createElement('div');
     menu.id = 'objectives';

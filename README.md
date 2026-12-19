@@ -1,19 +1,15 @@
 # AI-BOOST · Challenge 4 · Component 2
 
-Serve the repository root over HTTP. All pages use the objective menu in site.js and site.css.
+Each objective has its own folder and page. The site is published with GitHub Pages at <https://robosafe-lab.github.io/aiboost/>; the root address opens Objective 1.
 
-| Objective | Entry | Content |
-|---|---|---|
-| O1 | ./ | Camera observations |
-| O2 | objective2/ | Crash records and logical scenarios |
-| O3 | objective3/ | Simulation API, maps, parameters and templates |
-| O4 | objective3/?objective=4 | Sampling, feasibility, replays and files |
-| O5 | objective5/ | Placeholder pending content |
+| Objective | Folder | Page | Content |
+|---|---|---|---|
+| O1 | [objective1/](objective1/) | <https://robosafe-lab.github.io/aiboost/objective1/> | Camera observations: positions, velocities and interactions from video |
+| O2 | [objective2/](objective2/) | <https://robosafe-lab.github.io/aiboost/objective2/> | Crash records and logical scenarios |
+| O3 | [objective3/](objective3/) | <https://robosafe-lab.github.io/aiboost/objective3/> | Simulation API, maps, parameters and templates |
+| O4 | [objective4/](objective4/) | <https://robosafe-lab.github.io/aiboost/objective4/> | Sampling, feasibility, replays and files |
+| O5 | [objective5/](objective5/) | <https://robosafe-lab.github.io/aiboost/objective5/> | Physics simulation and multimodal visualisation |
 
-O3 and O4 share the same static explorer and data. The URL preserves the logical scenario, data source and selected case when switching between them.
+All pages use the objective menu in `site.js` and `site.css`. To view the site locally, serve the repository root over HTTP.
 
-## Objective 1: positions, velocities and interactions from camera video
-
-Static page for AI-BOOST Challenge 4, Component 2, Objective 1. Open `index.html`, or view it on GitHub Pages.
-
-Videos in `media/` are bird's-eye renders produced by our pipeline, with short excerpts of the source footage. Dataset credits and licences are listed at the bottom of the page.
+O3 and O4 use the same explorer: `objective4/index.html` loads the script, style and data of `objective3/`. Switching between them keeps the selected logical scenario, data source and case. Old addresses of the form `objective3/?objective=4` forward to `objective4/`.

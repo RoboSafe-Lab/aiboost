@@ -7,6 +7,8 @@ const COLORS = ["#479cea", "#e8b422", "#e07a5f"];
 
 // ---------------------------------------------------------------- pipeline
 const samplingView = document.documentElement.dataset.objective === "4";
+// Objective 4 lives in its own folder and reads the data of objective3/.
+const DATA = (document.documentElement.dataset.shared || "") + "data/";
 const steps = samplingView ? [
   ["Select a source", "Choose the population to sample", "Select a logical scenario and a data source. The source determines whether the encounter comes from a fitted distribution or a recorded case.", "logical"],
   ["Sample values", "Pair an encounter with an environment", "Explore how Sobol points select values from the distributions. For recorded encounters, only the environment is sampled. Choose a dot to see the resulting values.", "sampling"],
@@ -37,7 +39,7 @@ $("steps").firstChild.click();
 let index, logical, group, map, stats, axes, environment, scene, row, tab = 0, setTab = 0, frame, last, view, follow = false, request = 0;
 const cache = new Map();
 function load(path, type = "json") {
-  if (!cache.has(path)) cache.set(path, fetch("data/" + path).then(r => {
+  if (!cache.has(path)) cache.set(path, fetch(DATA + path).then(r => {
     if (!r.ok) throw Error(`${r.status} ${path}`);
     return r[type]();
   }).catch(e => { cache.delete(path); throw e; }));
@@ -73,13 +75,10 @@ function remember(push) {
   const q = new URLSearchParams({logical: logical.logical_id});
   if (group) q.set("set", group.set_id);
   if (row) q.set("case", row.id);
-  // 两个视图共用场景地址，切换时只改变目标编号。
+  // Objectives 3 and 4 share the scenario address; the links switch folder and keep the selection.
   for (const link of document.querySelectorAll("[data-view]")) {
-    const target = new URLSearchParams(q);
-    if (link.dataset.view === "4") target.set("objective", "4");
-    link.href = "?" + target;
+    link.href = new URL(`../objective${link.dataset.view}/?${q}`, location.href);
   }
-  if (samplingView) q.set("objective", "4");
   const url = `?${q}${location.hash}`;
   if (url !== location.search + location.hash) history[push ? "pushState" : "replaceState"](null, "", url);
 }
@@ -174,7 +173,7 @@ async function selectGroup(caseId, push = true, ticket = ++request) {
   }
   if (group.cases.length) {
     downloads("logicalLinks", {"Template and value sets (ZIP)": "logical.zip"});
-    $("logicalLinks").insertAdjacentHTML("beforeend", `<a class="download" href="data/environment/${logical.environment_file}" download="environment_${logical.environment_file}">Environment distribution (JSON) ↓</a>`);
+    $("logicalLinks").insertAdjacentHTML("beforeend", `<a class="download" href="${DATA}environment/${logical.environment_file}" download="environment_${logical.environment_file}">Environment distribution (JSON) ↓</a>`);
     const [first, full] = await Promise.all([load(`${caseDir()}${group.cases[0].id}.json`), load("example/example.json")]);
     if (ticket !== request) return;
     openScenario(first, full);
@@ -301,7 +300,7 @@ function openScenario(first, full) {
     ["Calculated parameters", "Start positions, times and illuminance are calculated first and stored in the same sets."],
     ["Presets", "Cloud state, visual range and precipitation are fixed per weather. Version 1.1 has no field for a wet road, so the surface is a named property. The friction factor stays 1. Grip is considered when the paths and speeds are planned."],
     ["Not written", "The road users follow standard paths on the standard map. Recorded positions, distances and headings are therefore not in the files."]]);
-  $("logicalLinks").insertAdjacentHTML("beforeend", `<small>The archive of one scenario has all its value sets: <a href="data/example/example.zip" download="full_example.zip">car closing in on a slower car, ${full.value_sets} sets (ZIP)</a>.</small>`);
+  $("logicalLinks").insertAdjacentHTML("beforeend", `<small>The archive of one scenario has all its value sets: <a href="${DATA}example/example.zip" download="full_example.zip">car closing in on a slower car, ${full.value_sets} sets (ZIP)</a>.</small>`);
   const parts = [["template.xosc", group.excerpts.template], ["distribution.xosc", valueSet(first)],
     ["environment.xosc", group.excerpts.environment.replace(/" value=/g, '"\n      value=')]];
   buttons("setTabs", ["Template", "Encounter sets", "Environment sets"], setTab, i => {
@@ -369,7 +368,7 @@ function showMap() {
     ["Equipment", [m.traffic_lights && `${m.traffic_lights} traffic lights`, m.crosswalks && "crosswalk and sidewalks", m.furniture.signals.some(s => s.kind === "give_way") && "give-way sign"].filter(Boolean).join(", ") || "None"],
     ["Used by", `${users} logical scenario${users === 1 ? "" : "s"}`]
   ].map(([k, v]) => `<tr><td>${k}</td><td>${esc(v)}</td></tr>`).join("");
-  $("mapLinks").innerHTML = `<a class="download" href="data/maps/${m.id}.xodr" download="${m.id}.xodr">OpenDRIVE map (.xodr) ↓</a>`;
+  $("mapLinks").innerHTML = `<a class="download" href="${DATA}maps/${m.id}.xodr" download="${m.id}.xodr">OpenDRIVE map (.xodr) ↓</a>`;
   const ends = m.roads.flatMap(r => [roadPoint(r, 0, 0), roadPoint(r, r.length, 0)]);
   const views = [bounds([m.meeting], 660 / 400, 0, 130), bounds(ends, 660 / 400, 15, 130)];
   buttons("mapTabs", ["Meeting place", "Whole map"], 0, i => {
@@ -555,7 +554,7 @@ function downloads(id, links) {
     const a = document.createElement("a");
     a.className = "download";
     a.textContent = name + " ↓";
-    a.href = "data/" + caseDir() + file;
+    a.href = DATA + caseDir() + file;
     // the XML files refer to each other by name, so only archives get a longer one
     a.download = file.endsWith(".zip") ? prefix + file : name === "scenario.xosc" ? name : file;
     return a;
