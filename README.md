@@ -12,4 +12,4 @@ Each objective has its own folder and page. The site is published with GitHub Pa
 
 All pages use the objective menu in `site.js` and `site.css`. To view the site locally, serve the repository root over HTTP.
 
-O3 and O4 use the same explorer: `objective4/index.html` loads the script, style and data of `objective3/`. Switching between them keeps the selected logical scenario, data source and case. Old addresses of the form `objective3/?objective=4` forward to `objective4/`.
+O3 and O4 use the same explorer: `objective4/index.html` loads the script, style and data of `objective3/`. Switching between them keeps the selected logical scenario, data source and case.
