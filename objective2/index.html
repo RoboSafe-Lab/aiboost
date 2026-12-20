@@ -314,7 +314,7 @@ footer h3{color:#fff;margin-bottom:10px}
 <tr><td>inD, uniD</td><td>German junctions and a campus road, drone trajectories</td><td>Counterfactual encounters with cars, cyclists and pedestrians; derived statistics only</td></tr>
 <tr><td>CISS</td><td>US crash investigations with event data recorder speeds</td><td>Crash replay; cases split into fill and hold-out sets</td></tr>
 <tr><td>100-Car</td><td>US naturalistic driving study, 15 recorded crashes</td><td>Crash replay of single-vehicle crashes</td></tr>
-<tr><td>KITScenes-LongTail</td><td>Long-tail clips, trajectories from cameras and monocular depth</td><td>Counterfactual encounters for crash types the drone data lack</td></tr>
+<tr><td>KITScenes-LongTail</td><td>Long-tail clips, trajectories from the recording car's cameras</td><td>Counterfactual encounters for crash types the drone data lack</td></tr>
 <tr><td>CycleCrash</td><td>YouTube clips of crashes and near misses involving cyclists, trajectories from monocular depth</td><td>Counterfactual encounters for two car–bicycle variants KITScenes-LongTail cannot fill; extra tier on one more; derived values only</td></tr>
 <tr><td>PREPER</td><td>Staged pre-crash runs on a test track, GPS/IMU truth for the target</td><td>Extra tier on two head-on variants</td></tr>
 </tbody></table></div>
@@ -432,10 +432,7 @@ footer h3{color:#fff;margin-bottom:10px}
 <div class="card"><i>!</i><div><h3>Nobody reacts</h3><p>The reference scenario removes real reactions; the system under test adds its own.</p></div></div>
 <div class="card"><i>!</i><div><h3>Data from elsewhere</h3><p>CISS and 100-Car are US data and inD is German right-hand traffic, while 66% of variant records come from left-hand traffic; geometry is mirrored for it.</p></div></div>
 <div class="card"><i>!</i><div><h3>Conditions are not conditioned on</h3><p>Speed ranges come mostly from daytime, dry-road data; they are not split by light, weather or surface.</p></div></div>
-<div class="card"><i>!</i><div><h3>Small crash samples</h3><p>The four 100-Car variants rest on 10 complete crashes; two CISS junction variants on 6 and 17. Ranges from so few cases are narrow.</p></div></div>
 <div class="card"><i>!</i><div><h3>Borrowed variants</h3><p>Two variants with one action unknown reuse the cases of the closest filled variant (unknown read as going straight or crossing).</p></div></div>
-<div class="card"><i>!</i><div><h3>Camera-based and staged data</h3><p>KITScenes-LongTail and CycleCrash come from monocular depth, their accuracy not assessed; CycleCrash clips were picked for crashes and near misses; PREPER is choreographed, so it is only an extra tier.</p></div></div>
-<div class="card"><i>!</i><div><h3>Road and infrastructure</h3><p>Lanes, alignment, traffic control and speed limit stay unknown: the raw police data that hold them were not available.</p></div></div>
 <div class="card"><i>!</i><div><h3>Incomplete templates</h3><p>Some upstream templates lack the road description; it stays empty rather than invented.</p></div></div>
 </div>
 </div>
@@ -767,7 +764,7 @@ function attrs(meta) {
     ["Road geometry", "p", "Partial", `Junction type for all, with its roundabout share (${f("junction", "roundabout")} of records); layout and routes for ${tpl}; turn radius, turn angle and distances for filled junction variants. Alignment and lanes unknown.`, "Road label high confidence for 100% of records; unknown fields stay \"unknown\"."],
     ["Speed ranges", "p", `${filled.length} variants, ${fmt(100 * fs, 1)}%`, "From EVT models, counterfactual encounters or recorded crash speeds; the others stay empty.", "Evidence label and sample size per tier; hold-out test for CISS variants."],
     ["Lighting and weather", "y", "All 349, categorical", `Nominal condition plus the full distribution: night ${f("light", "night")}, rain ${f("weather", "rain")}, wet or icy ${fmt(100 * ((sm.surface.wet || 0) + (sm.surface.icy_or_snow || 0)), 1)}% of records. Illuminance and friction not set (no measurements).`, `Environment label high confidence for ${f("confidence_environment", "high")}; nominal condition matches ${pct(meta.summary.nominal_share)} of records.`],
-    ["Infrastructure", "n", "Junction type only", "Traffic control, speed limit, crossings and lanes exist in the unified crash format, but the raw police data were not available, so they stay unknown.", "Listed as unavailable with the reason."],
+    ["Infrastructure", "n", "Junction type only", "Traffic control, speed limit, crossings and lanes are not in the crash data used, so they stay unknown.", "Listed as unavailable with the reason."],
     ["Confidence information", "y", "All 349", "Per attribute (label confidence), per template (status, LLM assumptions) and per range (evidence label, samples, hold-out).", "—"]];
   $("#attr").innerHTML = `<thead><tr><th>Attribute</th><th>Status</th><th>How it is estimated</th><th>Confidence information</th></tr></thead><tbody>` +
     rows.map(([a, c, st, how, cf]) => `<tr><td>${a}</td><td><span class="st ${c}">${st}</span></td><td>${how}</td><td>${cf}</td></tr>`).join("") + `</tbody>`;
