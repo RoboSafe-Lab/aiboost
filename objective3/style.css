@@ -154,6 +154,7 @@ h3+p{margin-top:8px}
 .schema h3{margin:24px 0 16px}
 .schema .json{border-left:2px solid var(--mark);padding-left:12px;margin:6px 0 18px}
 .handoff{background:#ffca44;padding:24px max(5vw,16px);font:600 21px var(--head)}
+.handoff .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px}
 .handoff a{text-decoration:none}
 .handoff a:hover{text-decoration:underline}
 #logical .controls{padding:18px;background:white;border:1px solid var(--line);border-radius:10px}
